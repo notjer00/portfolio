@@ -3,347 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeremy M. Nemenzo — BSIT Developer</title>
-  <meta name="description" content="Portfolio of Jeremy M. Nemenzo — 3rd-year BSIT student building Laravel, React, and MySQL web applications." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111113' stroke='%2327272a'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafafa' font-family='monospace' font-weight='700' font-size='14'>JN</text></svg>" />
+  <title>Jeremy M. Nemenzo — Web &amp; Backend Developer</title>
+  <meta name="description" content="Portfolio of Jeremy M. Nemenzo, 3rd-year BSIT student building Laravel, React, and MySQL web applications." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23121215'/><circle cx='16' cy='16' r='5' fill='%2338bdf8'/></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="container navbar-inner">
-      <a href="#hero" class="navbar-logo">&lt;JN /&gt;</a>
+  <!-- Mobile Topbar -->
+  <header class="mobile-header">
+    <a href="#top" class="brand-name">Jeremy Nemenzo</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="mobile-nav" id="mobile-nav">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Education</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-      <div class="navbar-links">
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#stack" class="nav-link">Stack</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </div>
+  <div class="page-shell" id="top">
+    <!-- Left Sticky Rail -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <img src="assets/profile.png.jpg" alt="Jeremy M. Nemenzo" class="avatar" draggable="false" />
 
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-      </button>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu">
-      <div class="container mobile-menu-links">
-        <a href="#projects" class="mobile-link">Projects</a>
-        <a href="#about" class="mobile-link">About</a>
-        <a href="#stack" class="mobile-link">Stack</a>
-        <a href="#contact" class="mobile-link">Contact</a>
-      </div>
-    </div>
-  </nav>
-
-  <main>
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="container hero-inner">
-        <div class="hero-meta reveal">
-          <span class="status-dot"></span>
-          <span>BSIT 3rd Year · Davao del Sur State College</span>
+        <div class="identity">
+          <h1 class="name">Jeremy M. Nemenzo</h1>
+          <p class="role">BSIT 3rd Year · Web &amp; Backend Developer</p>
+          <p class="location">Digos City, Davao del Sur</p>
         </div>
 
-        <h1 class="hero-title reveal">Jeremy M. Nemenzo</h1>
-
-        <p class="hero-subtitle reveal">
-          Full-stack web developer building practical database-driven systems with Laravel, React, and MySQL—from retail POS and inventory engines to K-Means joiner grouping for Mt. Apo tour operations.
+        <p class="bio">
+          Building practical, database-backed web systems with Laravel, React, and MySQL—from retail POS software to K-Means joiner grouping for Mt. Apo tour operations.
         </p>
 
-        <div class="hero-actions reveal">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
-          <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (@notjer00)</a>
+        <div class="availability">
+          <span class="pulse-dot"></span>
+          <span>Open to OJT &amp; system projects</span>
         </div>
+
+        <nav class="side-nav" aria-label="Section navigation">
+          <a href="#projects" class="side-link">01 — Projects &amp; Prototypes</a>
+          <a href="#experience" class="side-link">02 — Education &amp; Coursework</a>
+          <a href="#stack" class="side-link">03 — Technical Stack</a>
+          <a href="#contact" class="side-link">04 — Contact</a>
+        </nav>
       </div>
-    </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">01 / Selected Work</span>
-          <h2 class="section-title">Projects &amp; Prototypes</h2>
+      <div class="sidebar-bottom">
+        <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>/</span>
+        <a href="mailto:nemenzojeremyy@gmail.com">Email</a>
+        <span>/</span>
+        <a href="https://www.facebook.com/jeremy.nemenzo.16" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </aside>
+
+    <!-- Right Content Stream -->
+    <main class="main-stream">
+
+      <!-- SECTION 01: PROJECTS -->
+      <section class="stream-section" id="projects">
+        <div class="section-bar">
+          <span class="section-index">01</span>
+          <h2 class="section-heading">Selected Projects &amp; Prototypes</h2>
         </div>
 
-        <!-- Featured Project 1: Proposed Capstone (Pending) -->
-        <article class="project-card project-featured reveal">
-          <div class="project-content">
-            <div class="project-top-meta">
-              <span class="badge badge-pending">Proposed Capstone Project (Pending)</span>
-              <span class="project-year">2026</span>
-            </div>
+        <!-- Project 1: Proposed Capstone (Pending) -->
+        <article class="work-item">
+          <div class="work-meta">
+            <span class="status-pill status-pending">Proposed Capstone Project (Pending)</span>
+            <span class="year-label">2026</span>
+          </div>
 
-            <h3 class="project-title">Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping System</h3>
-            <p class="project-desc">
-              Web-based booking and joiner-grouping decision support system built for <strong>Arn'z Mountain Tour</strong> in Kapatagan, Digos City. Uses K-Means clustering on preferred climb dates, party sizes, and date flexibility to group solo hikers and small parties into balanced schedules, paired with an automated inquiry chatbot.
-            </p>
+          <h3 class="work-title">Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping System</h3>
+          <p class="work-summary">
+            Web-based reservation and decision-support platform designed for <strong>Arn'z Mountain Tour</strong> in Kapatagan, Digos City. Applies K-Means clustering on preferred climb dates, party sizes, and schedule flexibility to organize solo joiners and small groups into coordinated climb batches, paired with an automated inquiry chatbot.
+          </p>
 
-            <ul class="project-highlights">
-              <li><strong>Joiner Grouping Engine:</strong> K-Means clustering algorithm to organize hiker reservations into coordinated climb batches.</li>
-              <li><strong>Tour Operations Dashboard:</strong> Single-organizer portal for managing climb schedules, package rates, and climber rosters.</li>
-              <li><strong>Automated Inquiry Bot:</strong> Botpress assistant answering package pricing, trail inclusions, and pre-climb permit FAQs.</li>
-            </ul>
+          <ul class="work-points">
+            <li><strong>Joiner Grouping:</strong> Clusters hiker bookings by schedule proximity and group size to assist tour organizer planning.</li>
+            <li><strong>Single-Organizer Operations:</strong> Centralized dashboard for package rates, climb schedules, and participant rosters.</li>
+            <li><strong>Automated Inquiry Assistant:</strong> Botpress chatbot configured with trail inclusions, rates, and pre-climb permit guidelines.</li>
+          </ul>
 
-            <div class="tag-row">
-              <span class="tag">Laravel</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">Python / K-Means</span>
-              <span class="tag">Botpress</span>
-            </div>
+          <div class="tech-list">
+            <span>Laravel</span>
+            <span>MySQL</span>
+            <span>Python / K-Means</span>
+            <span>Botpress</span>
+          </div>
 
-            <div class="project-links">
-              <!-- Replace # with your Figma prototype link or hosted capstone preview -->
-              <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                Open Interactive Prototype
-              </a>
-              <!-- Optional: Replace # with your Botpress shareable webchat URL -->
-              <a href="#contact" class="btn btn-secondary btn-sm">
-                Request System Demo
-              </a>
-            </div>
+          <div class="action-row">
+            <!-- Replace with your playable Figma prototype or hosted preview URL -->
+            <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="action-primary">
+              Launch Interactive Prototype &rarr;
+            </a>
+            <a href="#contact" class="action-secondary">
+              Request Walkthrough
+            </a>
           </div>
         </article>
 
-        <!-- Featured Project 2: POS System -->
-        <article class="project-card project-split reveal">
-          <div class="project-content">
-            <div class="project-top-meta">
-              <span class="badge badge-live">Functional Web System</span>
-              <span class="project-year">2026</span>
-            </div>
-
-            <h3 class="project-title">Tribu Pakaras POS &amp; Inventory System</h3>
-            <p class="project-desc">
-              Full-stack point-of-sale and variant-based inventory system built to replace manual spreadsheets for a local apparel store, featuring role-based access control, checkout receipts, and staff commission tracking.
-            </p>
-
-            <ul class="project-highlights">
-              <li><strong>Role-Based Access:</strong> Separate permissions for administrators and cashiers.</li>
-              <li><strong>Variant Inventory:</strong> Tracks stock across color, fit, and size attributes with low-stock visibility.</li>
-              <li><strong>Checkout &amp; Commissions:</strong> Cart processing, receipt generation, and automated sales commission logs.</li>
-            </ul>
-
-            <!-- Update once Railway / InfinityFree URL and demo seeder are live -->
-            <div class="demo-credentials">
-              <span>Demo Login:</span> <code>admin@demo.com</code> / <code>password</code>
-            </div>
-
-            <div class="tag-row">
-              <span class="tag">Laravel 13</span>
-              <span class="tag">React</span>
-              <span class="tag">Inertia.js</span>
-              <span class="tag">MySQL</span>
-            </div>
-
-            <div class="project-links">
-              <!-- Replace with your deployed Railway / InfinityFree URL -->
-              <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                Live Demo
-              </a>
-              <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                Source Code
-              </a>
-            </div>
+        <!-- Project 2: Functional Web System (POS) -->
+        <article class="work-item">
+          <div class="work-meta">
+            <span class="status-pill status-live">Functional Web System</span>
+            <span class="year-label">2026</span>
           </div>
 
-          <div class="project-media">
-            <div class="window-frame">
-              <div class="window-bar">
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-                <span class="window-dot"></span>
-                <span class="window-url">pos-system.app</span>
-              </div>
-              <img src="assets/pos-mockup.png" alt="Tribu Pakaras POS Dashboard" loading="lazy" />
+          <h3 class="work-title">Tribu Pakaras POS &amp; Inventory System</h3>
+          <p class="work-summary">
+            Full-stack point-of-sale and variant-based inventory system built to replace manual spreadsheets for a local apparel store. Supports role-based access control, checkout receipts, low-stock tracking, and staff commission logs.
+          </p>
+
+          <div class="preview-box">
+            <div class="preview-topbar">
+              <span>tribu-pakaras-pos</span>
+              <span>Laravel 13 · React · MySQL</span>
             </div>
+            <img src="assets/pos-mockup.png" alt="Tribu Pakaras POS Dashboard" loading="lazy" />
+          </div>
+
+          <ul class="work-points">
+            <li><strong>Role-Based Access:</strong> Separate permissions and views for administrators and cashiers.</li>
+            <li><strong>Variant Stock Engine:</strong> Tracks inventory across product color, fit, and size combinations.</li>
+            <li><strong>POS &amp; Commissions:</strong> Cart checkout, receipt generation, and automated sales commission calculation.</li>
+          </ul>
+
+          <!-- Update credentials once deployed on Railway or InfinityFree -->
+          <div class="cred-strip">
+            <span class="cred-label">Evaluator Login:</span>
+            <code>admin@demo.com</code>
+            <span class="cred-sep">/</span>
+            <code>password</code>
+          </div>
+
+          <div class="tech-list">
+            <span>Laravel 13</span>
+            <span>React</span>
+            <span>Inertia.js</span>
+            <span>MySQL</span>
+          </div>
+
+          <div class="action-row">
+            <!-- Replace with your deployed Railway / InfinityFree URL -->
+            <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="action-primary">
+              Open Live System &rarr;
+            </a>
+            <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="action-secondary">
+              GitHub Repository
+            </a>
           </div>
         </article>
 
-        <!-- Secondary Grid: Prototypes & Additional Systems -->
-        <div class="project-subgrid">
-          <article class="project-card reveal">
-            <div class="project-top-meta">
-              <span class="badge badge-proto">UI/UX Prototype</span>
-              <span class="project-year">2026</span>
+        <!-- Two-Column Smaller Projects -->
+        <div class="compact-grid">
+          <article class="work-item work-compact">
+            <div class="work-meta">
+              <span class="status-pill status-proto">UI/UX Prototype</span>
+              <span class="year-label">2026</span>
             </div>
-            <h3 class="project-title">LTO LTMS Portal Redesign</h3>
-            <p class="project-desc">
+            <h3 class="work-title">LTO LTMS Portal Redesign</h3>
+            <p class="work-summary">
               Interactive Figma interface redesign of the Land Transportation Management System portal focused on clearer navigation for license renewal and vehicle registration workflows.
             </p>
-            <div class="tag-row">
-              <span class="tag">Figma</span>
-              <span class="tag">UI/UX</span>
-              <span class="tag">Wireframing</span>
+            <div class="tech-list">
+              <span>Figma</span>
+              <span>UI/UX</span>
+              <span>Prototyping</span>
             </div>
-            <div class="project-links">
+            <div class="action-row">
               <!-- Paste your Figma /proto/ presentation link here -->
-              <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                View Figma Prototype
+              <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="action-primary">
+                Open Figma Prototype &rarr;
               </a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="project-top-meta">
-              <span class="badge badge-live">Web Application</span>
-              <span class="project-year">2026</span>
+          <article class="work-item work-compact">
+            <div class="work-meta">
+              <span class="status-pill status-live">Web Application</span>
+              <span class="year-label">2026</span>
             </div>
-            <h3 class="project-title">Core Banking Transaction System</h3>
-            <p class="project-desc">
-              Database-backed banking simulation handling account creation, deposits, withdrawals, fund transfers, and transaction audit histories with server-side validation.
+            <h3 class="work-title">Core Banking Transaction System</h3>
+            <p class="work-summary">
+              Database-driven banking application handling account creation, deposits, withdrawals, fund transfers, and transaction audit histories with server-side validation.
             </p>
-            <div class="tag-row">
-              <span class="tag">PHP</span>
-              <span class="tag">Laravel</span>
-              <span class="tag">MySQL</span>
+            <div class="tech-list">
+              <span>PHP</span>
+              <span>Laravel</span>
+              <span>MySQL</span>
             </div>
-            <div class="project-links">
-              <!-- Replace with live URL or repository link -->
-              <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-                View Project
+            <div class="action-row">
+              <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="action-secondary">
+                View Project &rarr;
               </a>
             </div>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">02 / Background</span>
-          <h2 class="section-title">About &amp; Education</h2>
+      <!-- SECTION 02: EDUCATION & COURSEWORK -->
+      <section class="stream-section" id="experience">
+        <div class="section-bar">
+          <span class="section-index">02</span>
+          <h2 class="section-heading">Education &amp; Coursework</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="card profile-box reveal">
-            <img src="assets/profile.png.jpg" alt="Jeremy M. Nemenzo" class="profile-avatar" draggable="false" />
-            <div>
-              <h3 class="card-title">Jeremy M. Nemenzo</h3>
-              <p class="muted-text">Digos City, Davao del Sur, Philippines</p>
-              <p class="about-bio">
-                I am a 3rd-year Bachelor of Science in Information Technology (BSIT) student at Davao del Sur State College. I focus on building end-to-end web applications—designing normalized relational databases, structuring clean backend controllers, and shipping responsive interfaces.
-              </p>
+        <div class="entry-list">
+          <div class="entry-row">
+            <div class="entry-date">2023 — Present</div>
+            <div class="entry-body">
+              <h3>Bachelor of Science in Information Technology (3rd Year)</h3>
+              <p class="entry-org">Davao del Sur State College · Digos City</p>
+              <p>Focusing on full-stack web development, relational database normalization, and applied machine learning workflows.</p>
             </div>
           </div>
 
-          <div class="card reveal">
-            <h3 class="card-title">Academic Timeline</h3>
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-head">
-                  <strong>BS in Information Technology (3rd Year)</strong>
-                  <span class="mono-meta">2023 – Present</span>
-                </div>
-                <p class="muted-text">Davao del Sur State College · Developing the Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping capstone system.</p>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-head">
-                  <strong>Systems Architecture &amp; MIS Design</strong>
-                  <span class="mono-meta">Apr 2025</span>
-                </div>
-                <p class="muted-text">Designed conceptual frameworks, entity-relationship diagrams, and data flow models for business information systems.</p>
-              </div>
-
-              <div class="timeline-item">
-                <div class="timeline-head">
-                  <strong>Network Infrastructure Labs</strong>
-                  <span class="mono-meta">2025</span>
-                </div>
-                <p class="muted-text">Configured inter-VLAN routing, DHCP servers, and relay agents in Cisco Packet Tracer.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TECH STACK -->
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">03 / Capabilities</span>
-          <h2 class="section-title">Technical Stack</h2>
-        </div>
-
-        <div class="stack-grid">
-          <div class="card reveal">
-            <h3 class="stack-heading">Backend &amp; Databases</h3>
-            <div class="tag-row">
-              <span class="tag">PHP 8</span>
-              <span class="tag">Laravel 9 / 13</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">REST APIs</span>
+          <div class="entry-row">
+            <div class="entry-date">Apr 2025</div>
+            <div class="entry-body">
+              <h3>Systems Architecture &amp; MIS Design</h3>
+              <p class="entry-org">Academic Project</p>
+              <p>Designed conceptual frameworks, entity-relationship diagrams (ERDs), and data flow models prior to system implementation.</p>
             </div>
           </div>
 
-          <div class="card reveal">
-            <h3 class="stack-heading">Frontend &amp; Design</h3>
-            <div class="tag-row">
-              <span class="tag">HTML5 / CSS3</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">React</span>
-              <span class="tag">Inertia.js</span>
-              <span class="tag">Livewire</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">Figma</span>
-            </div>
-          </div>
-
-          <div class="card reveal">
-            <h3 class="stack-heading">Data, Tools &amp; Workflow</h3>
-            <div class="tag-row">
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">Python (Pandas / Scikit-learn)</span>
-              <span class="tag">Botpress</span>
-              <span class="tag">Docker</span>
-              <span class="tag">VS Code</span>
+          <div class="entry-row">
+            <div class="entry-date">2025</div>
+            <div class="entry-body">
+              <h3>Network Infrastructure &amp; Routing Labs</h3>
+              <p class="entry-org">Cisco Packet Tracer</p>
+              <p>Configured inter-VLAN routing, DHCP servers, and relay agents across multi-subnet topologies.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CONTACT -->
-    <section class="section section-last" id="contact">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div>
-            <span class="section-kicker">04 / Contact</span>
-            <h2 class="section-title">Get in touch</h2>
-            <p class="muted-text">Open to OJT opportunities, system collaborations, and project feedback.</p>
+      <!-- SECTION 03: TECHNICAL STACK -->
+      <section class="stream-section" id="stack">
+        <div class="section-bar">
+          <span class="section-index">03</span>
+          <h2 class="section-heading">Technical Stack</h2>
+        </div>
+
+        <div class="stack-table">
+          <div class="stack-row">
+            <span class="stack-cat">Backend &amp; Data</span>
+            <div class="tech-list">
+              <span>PHP 8</span>
+              <span>Laravel 9 / 13</span>
+              <span>MySQL</span>
+              <span>SQLite</span>
+              <span>REST APIs</span>
+            </div>
           </div>
 
-          <div class="contact-links">
-            <a href="mailto:nemenzojeremyy@gmail.com" class="btn btn-primary">nemenzojeremyy@gmail.com</a>
-            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-            <a href="https://www.facebook.com/jeremy.nemenzo.16" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Facebook</a>
-            <a href="https://www.instagram.com/jeremynemenzo/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
+          <div class="stack-row">
+            <span class="stack-cat">Frontend &amp; UI</span>
+            <div class="tech-list">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>React</span>
+              <span>Inertia.js</span>
+              <span>Livewire</span>
+              <span>Tailwind CSS</span>
+              <span>Figma</span>
+            </div>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-cat">ML &amp; Tooling</span>
+            <div class="tech-list">
+              <span>Python (Pandas / Scikit-learn)</span>
+              <span>Botpress</span>
+              <span>Git &amp; GitHub</span>
+              <span>Docker</span>
+              <span>VS Code</span>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Jeremy M. Nemenzo</span>
-      <span class="mono-meta">Digos City, PH</span>
-    </div>
-  </footer>
+      <!-- SECTION 04: CONTACT -->
+      <section class="stream-section stream-last" id="contact">
+        <div class="section-bar">
+          <span class="section-index">04</span>
+          <h2 class="section-heading">Contact</h2>
+        </div>
 
-  <script src="script.js"></script>
+        <p class="contact-copy">
+          Available for OJT placement, freelance web systems, or technical discussions. Direct email is the fastest way to reach me.
+        </p>
+
+        <div class="contact-grid">
+          <a href="mailto:nemenzojeremyy@gmail.com" class="contact-card">
+            <span class="contact-type">Email</span>
+            <span class="contact-val">nemenzojeremyy@gmail.com</span>
+          </a>
+          <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-type">GitHub</span>
+            <span class="contact-val">github.com/notjer00</span>
+          </a>
+          <a href="https://www.facebook.com/jeremy.nemenzo.16" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-type">Facebook</span>
+            <span class="contact-val">Jeremy Nemenzo</span>
+          </a>
+          <a href="https://www.instagram.com/jeremynemenzo/?hl=en" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-type">Instagram</span>
+            <span class="contact-val">@jeremynemenzo</span>
+          </a>
+        </div>
+
+        <footer class="site-footer">
+          <span>Jeremy M. Nemenzo</span>
+          <span>Updated 2026</span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+        menuBtn.textContent = isOpen ? 'Close' : 'Menu';
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('is-open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+          menuBtn.textContent = 'Menu';
+        });
+      });
+    }
+  </script>
 </body>
 </html>
