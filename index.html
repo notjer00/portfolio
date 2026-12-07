@@ -1,559 +1,2195 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeremy M. Nemenzo — Full-Stack Web &amp; Backend Developer</title>
-  <meta name="description" content="Portfolio of Jeremy M. Nemenzo — 3rd-year BSIT student at Davao del Sur State College building Laravel, React, MySQL, and machine learning systems." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2315803d'/><circle cx='16' cy='16' r='5' fill='%23faf9f6'/></svg>" />
+  <title>Jeremy M. Nemenzo — BSIT Student & Full-Stack Web Developer</title>
+  <meta name="description" content="Portfolio of Jeremy M. Nemenzo, 3rd-year BSIT student at Davao del Sur State College (DSSC), specializing in full-stack web development (Laravel, React, MySQL) and UI/UX design." />
+  
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jeremy M. Nemenzo — BSIT Student & Full-Stack Web Developer" />
+  <meta property="og:description" content="Portfolio of Jeremy M. Nemenzo, 3rd-year BSIT student at Davao del Sur State College (DSSC), specializing in full-stack web development (Laravel, React, MySQL) and UI/UX design." />
+  <meta property="og:image" content="assets/pos-preview.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <!-- Minimalist Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='bold' fill='%23f4f4f6' text-anchor='middle'%3EJ.%3C/text%3E%3C/svg%3E">
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            dark: {
+              bg: '#121215',
+              card: '#1A1A1E',
+              elevated: '#222227',
+              text: '#F4F4F6',
+              muted: '#9A9AA2',
+              border: '#27272C',
+            },
+            light: {
+              bg: '#EDEDEF',
+              card: '#FFFFFF',
+              elevated: '#F6F6F8',
+              text: '#111113',
+              muted: '#5A5A64',
+              border: '#D8D8DE',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #121215;
+      --bg-card: #1A1A1E;
+      --bg-elevated: #222227;
+      --text-primary: #F4F4F6;
+      --text-muted: #9A9AA2;
+      --border-color: #27272C;
+      --stroke-color: rgba(244, 244, 246, 0.28);
+      --pill-bg: rgba(26, 26, 30, 0.82);
+      --cta-bg: #F4F4F6;
+      --cta-text: #121215;
+      --grid-line: rgba(255, 255, 255, 0.025);
+    }
+
+    html.light {
+      --bg-primary: #EDEDEF;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F6F6F8;
+      --text-primary: #111113;
+      --text-muted: #5A5A64;
+      --border-color: #D8D8DE;
+      --stroke-color: rgba(17, 17, 19, 0.34);
+      --pill-bg: rgba(255, 255, 255, 0.86);
+      --cta-bg: #111113;
+      --cta-text: #FFFFFF;
+      --grid-line: rgba(0, 0, 0, 0.03);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-x: hidden;
+    }
+
+    /* Subtle editorial background grid */
+    .editorial-grid {
+      background-image: 
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      transition: background-color 0.45s ease, border-color 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .theme-elevated {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-color);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+
+    .theme-border {
+      border-color: var(--border-color);
+      transition: border-color 0.45s ease;
+    }
+
+    .theme-muted {
+      color: var(--text-muted);
+      transition: color 0.45s ease;
+    }
+
+    .theme-cta {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .theme-cta:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* Floating Pill Navbar */
+    .floating-nav {
+      background-color: var(--pill-bg);
+      border-color: var(--border-color);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    /* Outlined Hero Marquee */
+    .marquee-outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--stroke-color);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      user-select: none;
+      transition: -webkit-text-stroke 0.45s ease;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+
+    .hero-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Blinking Typing Cursor */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background-color: currentColor;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: blinkCursor 1s infinite;
+    }
+
+    /* Vertical rotated micro-label */
+    .vertical-edge-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    /* Overlapping Carousel Transitions */
+    .carousel-card {
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ELEVATION POS Screenshots Lightbox */
+    .pos-lightbox-backdrop {
+      background-color: rgba(9, 9, 11, 0.78);
+      animation: posLightboxFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light .pos-lightbox-backdrop {
+      background-color: rgba(17, 17, 19, 0.55);
+    }
+
+    @keyframes posLightboxFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-stage-dark {
+      background-color: #0b0b0d;
+    }
+
+    html.light .lightbox-stage-dark {
+      background-color: #16161a;
+    }
+
+    .lightbox-nav {
+      background-color: var(--pill-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .lightbox-nav:hover {
+      border-color: var(--text-muted);
+    }
+
+    .pos-lightbox-image {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .pos-lightbox-image.is-changing {
+      opacity: 0;
+      transform: scale(0.992);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pos-lightbox-backdrop {
+        animation: none;
+      }
+      .pos-lightbox-image {
+        transition: none;
+      }
+    }
+
+    /* Mt. Apo "In Development" status pill (on screenshot thumbnail) */
+    .mt-apo-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fcd34d;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .mt-apo-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f59e0b;
+      animation: mtApoPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes mtApoPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mt-apo-status::before { animation: none; }
+    }
+
+    /* Design project screenshot thumbnails (View More overlay) */
+    .design-card-thumb {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+    }
+
+    .design-card-thumb img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .design-card-thumb:hover img {
+      transform: scale(1.03);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .design-card-thumb img { transition: none; }
+      .design-card-thumb:hover img { transform: none; }
+    }
+
+    /* Subtle technical highlight pills on main work cards */
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s ease, border-color 0.3s ease, background-color 0.45s ease;
+    }
+
+    .tech-pill::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      opacity: 0.55;
+    }
+
+    .tech-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--stroke-color);
+    }
+
+    /* Minimalist chatbot preview (archive card) */
+    .chat-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .chat-bubble {
+      max-width: 86%;
+      padding: 0.5rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .chat-bubble-bot {
+      align-self: flex-start;
+      border-top-left-radius: 0.25rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .chat-bubble-user {
+      align-self: flex-end;
+      border-top-right-radius: 0.25rem;
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    .chat-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      align-self: flex-start;
+      padding: 0.5rem 0.75rem;
+      border-radius: 1rem;
+      border-top-left-radius: 0.25rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+    }
+
+    .chat-typing span {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--text-muted);
+      animation: chatTyping 1.2s infinite ease-in-out;
+    }
+
+    .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+    .chat-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes chatTyping {
+      0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+      30% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .chat-typing span { animation: none; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Print Resume Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableResumeArea, #printableResumeArea * {
+        visibility: visible;
+      }
+      #printableResumeArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 24px !important;
+      }
+    }
+  </style>
 </head>
-<body>
+<body class="editorial-grid antialiased selection:bg-zinc-500 selection:text-white">
 
-  <!-- TOP NAVIGATION -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="site-brand">Jeremy M. Nemenzo</a>
+  <!-- ==================== FLOATING PILL NAVBAR ==================== -->
+  <header class="fixed top-5 left-0 right-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <nav class="floating-nav max-w-5xl mx-auto rounded-2xl border px-3 sm:px-5 py-2.5 shadow-xl shadow-black/10 pointer-events-auto flex items-center justify-between gap-2">
+      <!-- Left: Monogram Badge + Name -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-lg theme-cta flex items-center justify-center font-mono text-xs font-bold tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
+          JN
+        </span>
+        <span class="font-mono text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase">
+          JEREMY
+        </span>
+      </a>
 
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#ai-data">AI &amp; Data</a>
-        <a href="#about">Education</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <!-- Center Navigation Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-6 lg:gap-8">
+        <a href="#work" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">WORK</a>
+        <a href="#capabilities" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">WHAT I CAN DO</a>
+        <a href="#about" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">ABOUT</a>
+        <a href="#milestones" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">MILESTONES</a>
+        <a href="#journey" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">JOURNEY</a>
+      </div>
 
-      <div class="header-cta">
-        <!-- SWAP: Place your PDF resume in assets/Jeremy-Nemenzo-CV.pdf -->
-        <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Resume / CV</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      <!-- Right Controls: Theme Toggle + Hire Me CTA + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="themeToggleBtn" aria-label="Toggle Dark/Light Theme" class="w-9 h-9 rounded-full border theme-border flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer" title="Toggle Theme">
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4 hidden"></i>
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4"></i>
+        </button>
+
+        <a href="#contact" class="theme-cta px-4 sm:px-5 py-2 rounded-xl text-xs font-semibold tracking-wide shadow-sm">
+          Hire Me
+        </a>
+
+        <button id="mobileMenuBtn" aria-label="Open Navigation Menu" class="md:hidden w-9 h-9 rounded-xl border theme-border flex items-center justify-center">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenuPanel" class="hidden md:hidden max-w-5xl mx-auto mt-2 floating-nav rounded-2xl border p-4 shadow-2xl pointer-events-auto">
+      <div class="flex flex-col gap-3">
+        <a href="#work" class="mobile-nav-link font-mono text-xs tracking-[0.18em] uppercase py-2 px-3 rounded-lg hover:bg-zinc-500/10">01 — WORK</a>
+        <a href="#capabilities" class="mobile-nav-link font-mono text-xs tracking-[0.18em] uppercase py-2 px-3 rounded-lg hover:bg-zinc-500/10">02 — WHAT I CAN DO</a>
+        <a href="#about" class="mobile-nav-link font-mono text-xs tracking-[0.18em] uppercase py-2 px-3 rounded-lg hover:bg-zinc-500/10">03 — ABOUT</a>
+        <a href="#milestones" class="mobile-nav-link font-mono text-xs tracking-[0.18em] uppercase py-2 px-3 rounded-lg hover:bg-zinc-500/10">04 — MILESTONES</a>
+        <a href="#journey" class="mobile-nav-link font-mono text-xs tracking-[0.18em] uppercase py-2 px-3 rounded-lg hover:bg-zinc-500/10">05 — JOURNEY</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="hero-wrapper relative min-h-screen w-full flex flex-col justify-end items-center overflow-hidden pt-28">
+    
+    <!-- Giant Background Outlined Scrolling Marquee -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+      <div class="animate-marquee whitespace-nowrap">
+        <span class="marquee-outline-text text-[21vw] sm:text-[18vw] lg:text-[15.5vw] leading-none pr-10">
+          JEREMY MACANERAS NEMENZO • JEREMY MACANERAS NEMENZO • 
+        </span>
+        <span class="marquee-outline-text text-[21vw] sm:text-[18vw] lg:text-[15.5vw] leading-none pr-10">
+          JEREMY MACANERAS NEMENZO • JEREMY MACANERAS NEMENZO • 
+        </span>
       </div>
     </div>
 
-    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-      <div class="container mobile-drawer-inner">
-        <a href="#projects">Projects</a>
-        <a href="#ai-data">AI &amp; Data</a>
-        <a href="#about">Education</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-        <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer">Download Resume / CV</a>
+    <!-- Centered Foreground Cutout Portrait Container (z-10 in front of marquee) -->
+    <div class="relative z-10 w-full max-w-lg sm:max-w-xl px-4 flex flex-col items-center justify-end mt-auto">
+      <div class="group relative w-[290px] sm:w-[360px] md:w-[410px] h-[410px] sm:h-[490px] md:h-[540px] flex items-end justify-center">
+        <!-- Permanent Hero Portrait -->
+        <img
+          src="assets/f37af285-7676-4090-a757-41949eb31474.png"
+          alt="Jeremy Macaneras Nemenzo Portrait"
+          class="w-full h-full object-cover object-[top_center] drop-shadow-[0_24px_35px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-[1.015]"
+          style="-webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%); mask-image: linear-gradient(to bottom, black 82%, transparent 100%);"
+        />
       </div>
-    </nav>
-  </header>
+    </div>
 
-  <main>
-    <!-- EDITORIAL HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="portrait-mat">
-          <img src="assets/profile.png.jpg" alt="Jeremy M. Nemenzo" class="portrait-img" draggable="false" />
-        </div>
+    <!-- Bottom-Left Floating Status Pill -->
+    <div class="hidden sm:flex items-center gap-2.5 fixed sm:absolute bottom-6 left-6 z-20 floating-nav border px-3.5 py-2 rounded-full shadow-md">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      <span class="font-mono text-[11px] tracking-wider theme-muted">Open to BSIT Internship &amp; Web Projects</span>
+    </div>
 
-        <div class="hero-copy">
-          <p class="eyebrow">BSIT 3rd Year · Davao del Sur State College</p>
-          <h1 class="hero-title">Jeremy M. Nemenzo</h1>
-          <p class="hero-role">Full-Stack Web &amp; Backend Developer · Digos City, Davao del Sur</p>
-          <p class="hero-bio">
-            I design and build database-driven web applications with Laravel, React, Inertia.js, and MySQL—focusing on operational systems for local organizations, from retail POS and inventory management to K-Means joiner grouping for Mt. Apo tour operations.
-          </p>
+    <!-- Bottom-Right Vertical Rotated Micro-Label -->
+    <div class="hidden sm:flex flex-col items-center gap-3 absolute bottom-7 right-6 z-20 pointer-events-none">
+      <div class="w-[1px] h-10 bg-current opacity-25"></div>
+      <span class="vertical-edge-text font-mono text-[10px] tracking-[0.26em] uppercase theme-muted">
+        DIGOS CITY • BSIT 2026
+      </span>
+    </div>
+  </section>
 
-          <div class="hero-links">
-            <a href="#projects" class="btn btn-primary">View Linked Projects</a>
-            <!-- SWAP: Link your PDF CV in assets/Jeremy-Nemenzo-CV.pdf -->
-            <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download CV (PDF)</a>
-            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (@notjer00) &rarr;</a>
-          </div>
-        </div>
+  <!-- ==================== SELECTED WORK / WORK GALLERY ==================== -->
+  <section id="work" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div>
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">SELECTED WORK</p>
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+          Work Gallery<span class="typing-cursor"></span>
+        </h2>
+        <p class="theme-muted text-sm sm:text-base mt-3 max-w-xl">
+          A collection of systems, web applications, and digital projects I've built.
+        </p>
       </div>
-    </section>
 
-    <!-- SECTION 01: PROJECTS & REHANG INDEX -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">01 / Selected Work</p>
-          <h2 class="section-title">Functional Systems &amp; Interactive Prototypes</h2>
-        </div>
+      <button id="openArchiveBtn" class="self-start sm:self-end theme-card border px-5 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer shadow-sm">
+        <span>View More Projects</span>
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </button>
+    </div>
 
-        <!-- REHANG Evaluator Quick-Access Table -->
-        <div class="index-wrapper">
-          <div class="index-header">
-            <span>REHANG Portfolio Submission Index</span>
-            <span>All entries linked to active prototypes or hosted apps</span>
-          </div>
-          <div class="table-scroll">
-            <table class="index-table">
-              <thead>
-                <tr>
-                  <th>Project</th>
-                  <th>Classification</th>
-                  <th>Core Stack</th>
-                  <th>Direct Access</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Mt. Apo Tour Reservation &amp; K-Means System</strong></td>
-                  <td><span class="badge badge-pending">Proposed Capstone (Pending)</span></td>
-                  <td>Laravel · MySQL · K-Means</td>
-                  <td><a href="#project-capstone" class="table-link">Inspect &amp; Launch &darr;</a></td>
-                </tr>
-                <tr>
-                  <td><strong>POS &amp; Inventory Management System</strong></td>
-                  <td><span class="badge badge-live">Functional Web System</span></td>
-                  <td>Laravel 13 · React · Inertia.js</td>
-                  <td><a href="#project-pos" class="table-link">Inspect &amp; Launch &darr;</a></td>
-                </tr>
-                <tr>
-                  <td><strong>LTO LTMS Portal UI/UX Redesign</strong></td>
-                  <td><span class="badge badge-proto">Interactive Prototype</span></td>
-                  <td>Figma · UI/UX Design</td>
-                  <td><a href="#project-lto" class="table-link">Inspect &amp; Launch &darr;</a></td>
-                </tr>
-                <tr>
-                  <td><strong>Core Banking Transaction System</strong></td>
-                  <td><span class="badge badge-live">Functional Web System</span></td>
-                  <td>PHP · Laravel · MySQL</td>
-                  <td><a href="#project-bank" class="table-link">Inspect &amp; Launch &darr;</a></td>
-                </tr>
-                <tr>
-                  <td><strong>Arn'z Mountain Tour Inquiry Chatbot</strong></td>
-                  <td><span class="badge badge-proto">Interactive Prototype</span></td>
-                  <td>Botpress · Knowledge Base</td>
-                  <td><a href="#ai-data" class="table-link">Inspect &amp; Launch &darr;</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
+    <!-- Overlapping Perspective Carousel -->
+    <div class="relative max-w-5xl mx-auto">
+      <div id="carouselStage" class="relative h-[320px] sm:h-[410px] md:h-[450px] flex items-center justify-center select-none">
+        <!-- Cards injected & positioned dynamically via JS -->
+      </div>
 
-        <!-- DETAILED ALTERNATING PROJECT CASE STUDIES -->
-        <div class="project-list">
+      <!-- Carousel Navigation Controls -->
+      <div class="flex items-center justify-center gap-3 mt-6">
+        <button id="prevProjectBtn" aria-label="Previous Project" class="w-10 h-10 rounded-full theme-card border flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <div id="carouselDots" class="flex items-center gap-2 px-2"></div>
+        <button id="nextProjectBtn" aria-label="Next Project" class="w-10 h-10 rounded-full theme-card border flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-          <!-- CASE STUDY 1: MT. APO CAPSTONE (PENDING) -->
-          <article class="project-row" id="project-capstone">
-            <div class="project-media">
-              <div class="browser-card">
-                <div class="browser-chrome">
-                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">arnz-mountain-tour.vercel.app</span>
-                </div>
-                <!-- SWAP: Save screenshot as assets/mt-apo-preview.png -->
-                <div class="media-slot" data-label="Drop screenshot at assets/mt-apo-preview.png">
-                  <img src="assets/mt-apo-preview.png" alt="Mt. Apo Tour Reservation and K-Means Joiner Grouping System" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
-                </div>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <div class="meta-line">
-                <span class="badge badge-pending">Proposed Capstone Project (Pending)</span>
-                <span class="year">2026</span>
-              </div>
-              <h3 class="project-title">Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping System</h3>
-              <p class="project-desc">
-                Web-based reservation and decision-support platform developed with capstone partner <strong>Melque John Cavan</strong> for <strong>Arn'z Mountain Tour</strong> (Sherill Macaneras) in Kapatagan and Digos City. Replaces manual message-thread booking logs with structured reservation tracking and K-Means clustering to organize joiner climbers into balanced tour schedules.
-              </p>
-
-              <ul class="case-points">
-                <li><strong>K-Means Joiner Clustering:</strong> Groups solo hikers and small parties into coordinated climb batches based on schedule parameters.</li>
-                <li><strong>Single-Organizer Operations:</strong> Unified Tour Organizer workspace for package rates, climb schedules, payment tracking, and climber document verification.</li>
-                <li><strong>Administrative Reporting:</strong> Generates booking summaries and pending tour monitoring logs for Kapatagan climb operations.</li>
-              </ul>
-
-              <div class="tag-group">
-                <span class="tag">Laravel</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">K-Means Clustering</span>
-                <span class="tag">UI/UX Prototype</span>
-              </div>
-
-              <div class="button-row">
-                <!-- SWAP: Replace href with your Vercel prototype URL or Figma /proto/ link -->
-                <a href="https://arnz-mountain-tour.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Interactive Prototype
-                </a>
-                <!-- SWAP: Link your Botpress chatbot or secondary walkthrough -->
-                <a href="#ai-data" class="text-link">Test Tour Inquiry Bot &rarr;</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE STUDY 2: POS & INVENTORY SYSTEM -->
-          <article class="project-row project-row-reverse" id="project-pos">
-            <div class="project-media">
-              <div class="browser-card">
-                <div class="browser-chrome">
-                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">pos-system.up.railway.app</span>
-                </div>
-                <div class="media-slot" data-label="Drop screenshot at assets/pos-mockup.png">
-                  <img src="assets/pos-mockup.png" alt="POS and Inventory Management System Dashboard" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
-                </div>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <div class="meta-line">
-                <span class="badge badge-live">Functional Web System</span>
-                <span class="year">2026</span>
-              </div>
-              <h3 class="project-title">Point of Sale (POS) &amp; Inventory Management System</h3>
-              <p class="project-desc">
-                Full-stack retail POS and stock control system built to replace manual spreadsheet tracking with real-time checkout processing, barcode/SKU scanning, and automated staff commission logging.
-              </p>
-
-              <ul class="case-points">
-                <li><strong>Three-Tier Role Access:</strong> Dedicated permissions and interfaces for <strong>Superadmin</strong>, <strong>Admin</strong>, and <strong>Cashier</strong> accounts.</li>
-                <li><strong>Barcode &amp; Variant Inventory:</strong> Supports barcode/SKU lookup, product attribute variants, and stock level monitoring.</li>
-                <li><strong>Sales &amp; Commission Analytics:</strong> Tracks daily checkout receipts, revenue summaries, and per-staff sales commissions.</li>
-              </ul>
-
-              <!-- SWAP: Update with your actual seeded Railway/InfinityFree test account -->
-              <div class="demo-box">
-                <span>Evaluator Login:</span> <code>superadmin@pos.test</code> / <code>password</code>
-              </div>
-
-              <div class="tag-group">
-                <span class="tag">Laravel 13</span>
-                <span class="tag">React</span>
-                <span class="tag">Inertia.js</span>
-                <span class="tag">Tailwind CSS</span>
-                <span class="tag">MySQL</span>
-              </div>
-
-              <div class="button-row">
-                <!-- SWAP: Replace href with your live Railway or InfinityFree URL -->
-                <a href="https://pos-system.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Live System
-                </a>
-                <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="text-link">
-                  Source Code (GitHub) &rarr;
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE STUDY 3: LTO LTMS REDESIGN -->
-          <article class="project-row" id="project-lto">
-            <div class="project-media">
-              <div class="browser-card">
-                <div class="browser-chrome">
-                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">figma.com/proto/lto-ltms-redesign</span>
-                </div>
-                <!-- SWAP: Save Figma screen export as assets/lto-preview.png -->
-                <div class="media-slot" data-label="Drop screenshot at assets/lto-preview.png">
-                  <img src="assets/lto-preview.png" alt="LTO LTMS Portal UI/UX Redesign Prototype" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
-                </div>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <div class="meta-line">
-                <span class="badge badge-proto">Interactive UI/UX Prototype</span>
-                <span class="year">2026</span>
-              </div>
-              <h3 class="project-title">LTO LTMS Portal UI/UX Redesign</h3>
-              <p class="project-desc">
-                Multi-screen interactive Figma prototype reimagining the Land Transportation Management System (LTMS) citizen portal to simplify navigation across driver's license applications, renewals, and vehicle registration workflows.
-              </p>
-
-              <ul class="case-points">
-                <li><strong>Streamlined Information Architecture:</strong> Reorganizes dense government portal menus into clear task-driven cards and status trackers.</li>
-                <li><strong>Guided Transaction Flows:</strong> Interactive screen transitions covering appointment scheduling, requirement checklists, and profile verification.</li>
-              </ul>
-
-              <div class="tag-group">
-                <span class="tag">Figma</span>
-                <span class="tag">UI/UX Design</span>
-                <span class="tag">Interactive Prototyping</span>
-              </div>
-
-              <div class="button-row">
-                <!-- SWAP: Replace href with your playable Figma /proto/ share link -->
-                <a href="https://www.figma.com/proto/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Figma Prototype
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CASE STUDY 4: BANK SYSTEM -->
-          <article class="project-row project-row-reverse" id="project-bank">
-            <div class="project-media">
-              <div class="browser-card">
-                <div class="browser-chrome">
-                  <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">core-bank-system.app</span>
-                </div>
-                <!-- SWAP: Save screenshot as assets/bank-preview.png -->
-                <div class="media-slot" data-label="Drop screenshot at assets/bank-preview.png">
-                  <img src="assets/bank-preview.png" alt="Core Banking Transaction System" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
-                </div>
-              </div>
-            </div>
-
-            <div class="project-details">
-              <div class="meta-line">
-                <span class="badge badge-live">Functional Web System</span>
-                <span class="year">2026</span>
-              </div>
-              <h3 class="project-title">Core Banking Transaction System</h3>
-              <p class="project-desc">
-                Database-backed financial transaction system handling customer account records, deposits, withdrawals, inter-account transfers, and timestamped ledger histories with strict server-side balance validation.
-              </p>
-
-              <ul class="case-points">
-                <li><strong>Account &amp; Balance Integrity:</strong> Validates sufficient funds, prevents negative transfers, and records every ledger movement.</li>
-                <li><strong>Audit History:</strong> Displays filterable deposit, withdrawal, and transfer logs per customer account.</li>
-              </ul>
-
-              <div class="tag-group">
-                <span class="tag">PHP</span>
-                <span class="tag">Laravel</span>
-                <span class="tag">MySQL</span>
-              </div>
-
-              <div class="button-row">
-                <!-- SWAP: Replace href with your hosted Bank System URL or GitHub repo -->
-                <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Live Demo
-                </a>
-                <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="text-link">
-                  GitHub Profile &rarr;
-                </a>
-              </div>
-            </div>
-          </article>
-
+      <!-- Active Project Details Below Carousel -->
+      <div id="activeProjectMeta" class="text-center max-w-2xl mx-auto mt-8 transition-all duration-300">
+        <span id="activeProjectTag" class="inline-block font-mono text-[10px] tracking-[0.2em] uppercase px-3 py-1 rounded-full theme-card border theme-muted mb-3">
+          CAPSTONE DECISION-SUPPORT SYSTEM
+        </span>
+        <h3 id="activeProjectTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">
+          Mt. Apo Tour Reservation System with K-Means Joiner Grouping
+        </h3>
+        <p id="activeProjectDesc" class="theme-muted text-sm sm:text-base mt-3 leading-relaxed">
+          BSIT Capstone decision-support and tour reservation web application built for Arn'z Mountain Tour, featuring Rule-Based Filtering, K-Means climber grouping, tour organizer dashboard, and booking management.
+        </p>
+        <div id="activeProjectPills" class="flex flex-wrap items-center justify-center gap-2 mt-4"></div>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <button id="viewProjectDetailBtn" class="theme-cta px-6 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm">
+            <span>View Project</span>
+            <span>→</span>
+          </button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 02: APPLIED AI, DATA & AUTOMATION -->
-    <section class="section" id="ai-data">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">02 / Applied AI &amp; Data</p>
-          <h2 class="section-title">Chatbots &amp; Machine Learning Workflows</h2>
-        </div>
+  <!-- ==================== WHAT I CAN DO (MY CAPABILITIES) ==================== -->
+  <section id="capabilities" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+      
+      <!-- Left Column: Intro + 4x4 Interactive Tech Stack Icon Grid -->
+      <div class="lg:col-span-5">
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">MY CAPABILITIES</p>
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+          What I Can Do
+        </h2>
+        <p class="theme-muted text-sm sm:text-base mt-4 leading-relaxed">
+          I combine full-stack web engineering, relational database design, and machine learning workflows to build practical systems and clean user experiences.
+        </p>
 
-        <div class="two-col-cards">
-          <!-- Botpress Chatbot -->
-          <div class="paper-card flex-card">
-            <div>
-              <div class="meta-line">
-                <span class="badge badge-proto">Live Chatbot Prototype</span>
-                <span class="year">Dec 2026</span>
-              </div>
-              <h3 class="card-heading">Arn'z Mountain Tour Inquiry Assistant</h3>
-              <p class="card-body">
-                Conversational customer-support prototype built in <strong>Botpress</strong> for Mt. Apo tour inquiries. Configured with structured knowledge bases covering package rates, trail inclusions, itinerary schedules, and pre-climb gear checklists to automate repetitive organizer FAQs.
-              </p>
-              <div class="tag-group" style="margin-top: 1.1rem;">
-                <span class="tag">Botpress</span>
-                <span class="tag">Knowledge Base Design</span>
-                <span class="tag">Tour Automation</span>
-              </div>
-            </div>
-            <div class="button-row">
-              <!-- SWAP: Paste your shareable Botpress webchat URL here -->
-              <a href="https://cdn.botpress.cloud/webchat/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                Test Live Chatbot
-              </a>
-            </div>
+        <!-- Interactive 4x4 Tech Stack & Tool Grid -->
+        <div class="mt-8">
+          <div class="flex items-center justify-between mb-3">
+            <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">CORE STACK &amp; TOOLS (16)</span>
+            <span id="stackTooltipDisplay" class="font-mono text-[11px] font-medium truncate max-w-[200px] text-right">Hover a tool</span>
           </div>
-
-          <!-- German Credit ML Study -->
-          <div class="paper-card flex-card">
-            <div>
-              <div class="meta-line">
-                <span class="badge badge-live">ITEL 601 ML Lab</span>
-                <span class="year">Oct 2026</span>
-              </div>
-              <h3 class="card-heading">Credit Risk Classification (German Credit Dataset)</h3>
-              <p class="card-body">
-                End-to-end supervised machine learning pipeline implemented in <strong>Google Colab</strong> using <strong>Python</strong>, <strong>Pandas</strong>, and <strong>Scikit-learn</strong>. Preprocessed borrower attributes and benchmarked <strong>Logistic Regression</strong>, <strong>Decision Tree</strong>, and <strong>Random Forest</strong> classifiers to evaluate credit default risk.
-              </p>
-              <div class="tag-group" style="margin-top: 1.1rem;">
-                <span class="tag">Python</span>
-                <span class="tag">Pandas</span>
-                <span class="tag">Scikit-learn</span>
-                <span class="tag">Google Colab</span>
-              </div>
-            </div>
-            <div class="button-row">
-              <!-- SWAP: Paste your Google Colab share link or GitHub notebook URL here -->
-              <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                View Colab Notebook &rarr;
-              </a>
-            </div>
+          <div id="techGrid" class="grid grid-cols-4 gap-3">
+            <!-- 16 Interactive Tool Tiles populated by JS -->
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- SECTION 03: EDUCATION & ENGINEERING WORKFLOW -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">03 / Background</p>
-          <h2 class="section-title">Education &amp; Engineering Approach</h2>
-        </div>
-
-        <div class="two-col-cards">
-          <div class="paper-card">
-            <h3 class="card-heading">Development Workflow</h3>
-            <p class="card-body">
-              I am a 3rd-year Bachelor of Science in Information Technology (BSIT) student at <strong>Davao del Sur State College</strong>. My focus is building complete, maintainable web applications—from designing normalized relational schemas in <strong>MySQL Workbench</strong> to developing backend logic in <strong>Laravel Herd</strong> and interactive interfaces in <strong>React</strong> and <strong>Tailwind CSS</strong>.
-            </p>
-            <p class="card-body" style="margin-top: 0.9rem;">
-              For UI/UX planning, I wireframe and prototype multi-screen user flows in <strong>Figma</strong> before writing application code, and use <strong>Git/GitHub</strong> for version control across team and solo repositories.
-            </p>
-          </div>
-
-          <div class="paper-card">
-            <h3 class="card-heading">Education &amp; Academic Milestones</h3>
-            <div class="milestone-list">
-              <div class="milestone">
-                <div class="milestone-top">
-                  <strong>BS in Information Technology (3rd Year)</strong>
-                  <span>2023 – Present</span>
-                </div>
-                <p>Davao del Sur State College (DSSC) · Digos City. Currently developing the Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping capstone system.</p>
-              </div>
-
-              <div class="milestone">
-                <div class="milestone-top">
-                  <strong>Systems Architecture &amp; MIS Design</strong>
-                  <span>Apr 2025</span>
-                </div>
-                <p>Designed conceptual frameworks, entity-relationship diagrams (ERDs), and data flow models for business management systems.</p>
-              </div>
-
-              <div class="milestone">
-                <div class="milestone-top">
-                  <strong>Network Infrastructure Labs (IT 623)</strong>
-                  <span>2025</span>
-                </div>
-                <p>Configured inter-VLAN routing, DHCP servers, and relay agents using Cisco Packet Tracer.</p>
-              </div>
-
-              <div class="milestone">
-                <div class="milestone-top">
-                  <strong>Senior High School</strong>
-                  <span>Graduated</span>
-                </div>
-                <p>Polytechnic College of Davao del Sur · Digos City.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 04: TECHNICAL STACK -->
-    <section class="section" id="stack">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">04 / Capabilities</p>
-          <h2 class="section-title">Technical Stack &amp; Environment</h2>
-        </div>
-
-        <div class="three-col-cards">
-          <div class="paper-card">
-            <h3 class="card-heading">Backend &amp; Databases</h3>
-            <div class="tag-group" style="margin-bottom: 0;">
-              <span class="tag">PHP 8</span>
-              <span class="tag">Laravel 9 / 13</span>
-              <span class="tag">MySQL</span>
-              <span class="tag">SQLite</span>
-              <span class="tag">REST APIs</span>
-              <span class="tag">MySQL Workbench</span>
-            </div>
-          </div>
-
-          <div class="paper-card">
-            <h3 class="card-heading">Frontend &amp; Design</h3>
-            <div class="tag-group" style="margin-bottom: 0;">
-              <span class="tag">HTML5 &amp; CSS3</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">React</span>
-              <span class="tag">Inertia.js</span>
-              <span class="tag">Livewire</span>
-              <span class="tag">Tailwind CSS</span>
-              <span class="tag">Bootstrap</span>
-              <span class="tag">Figma</span>
-            </div>
-          </div>
-
-          <div class="paper-card">
-            <h3 class="card-heading">Data, AI &amp; Dev Tools</h3>
-            <div class="tag-group" style="margin-bottom: 0;">
-              <span class="tag">Python (Pandas / Scikit-learn)</span>
-              <span class="tag">Google Colab</span>
-              <span class="tag">Botpress</span>
-              <span class="tag">Laravel Herd</span>
-              <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">VS Code</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 05: CONTACT -->
-    <section class="section section-contact" id="contact">
-      <div class="container">
-        <div class="contact-panel">
+      <!-- Right Column: Three Bordered Numbered Capability Pillars -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        
+        <!-- Card 01 -->
+        <div class="theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
           <div>
-            <p class="eyebrow">05 / Contact</p>
-            <h2 class="section-title">Get in touch</h2>
-            <p class="contact-sub">Open to OJT placements, web system projects, and technical collaborations in Digos City or remote.</p>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">01</span>
+              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+                <i data-lucide="code-2" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">
+              Full-Stack Web Development
+            </h3>
+            <p class="theme-muted text-sm leading-relaxed mb-6">
+              Building functional web applications, normalized MySQL schemas, and role-based access controls through hands-on student development and coursework.
+            </p>
           </div>
 
-          <div class="contact-actions">
-            <a href="mailto:nemenzojeremyy@gmail.com" class="btn btn-primary">nemenzojeremyy@gmail.com</a>
-            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub (@notjer00)</a>
-            <a href="https://www.facebook.com/jeremy.nemenzo.16" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
-            <a href="https://www.instagram.com/jeremynemenzo/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+          <div class="flex flex-wrap gap-2 pt-4 border-t theme-border">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Laravel 13</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">PHP</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">React</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Inertia.js</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">MySQL</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">HTML/CSS/JS</span>
+          </div>
+        </div>
+
+        <!-- Card 02 -->
+        <div class="theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">02</span>
+              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">
+              UI/UX Design &amp; Prototyping
+            </h3>
+            <p class="theme-muted text-sm leading-relaxed mb-6">
+              Designing clean interfaces, responsive wireframes, and interactive multi-screen prototypes for web portals and capstone systems.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t theme-border">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Figma</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Canva</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Wireframing</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Interactive Prototypes</span>
+          </div>
+        </div>
+
+        <!-- Card 03 -->
+        <div class="sm:col-span-2 theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">03</span>
+              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight mb-3">
+              Applied Clustering &amp; Automation
+            </h3>
+            <p class="theme-muted text-sm leading-relaxed mb-6">
+              Implementing K-Means clustering logic for decision-support grouping and configuring automated inquiry flows for student capstone prototypes.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t theme-border">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">K-Means Clustering Logic</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Botpress Chatbots</span>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono theme-elevated border">Python / Pandas</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ME SECTION ==================== -->
+  <section id="about" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
+    <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">ABOUT ME</p>
+    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-12">
+      Problem Solver. Full-Stack Builder.<span class="typing-cursor"></span>
+    </h2>
+
+    <!-- Main Profile Card -->
+    <div class="theme-card border rounded-3xl p-6 sm:p-10 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b theme-border">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <!-- Circular Monogram/Portrait Badge -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl theme-elevated border flex items-center justify-center shrink-0 overflow-hidden">
+            <span class="font-mono text-xl sm:text-2xl font-bold tracking-tighter">JN</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-lg sm:text-xl font-bold tracking-tight">JEREMY M. NEMENZO</h3>
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded-full theme-cta text-[10px]" title="Verified Student Developer">
+                <i data-lucide="check" class="w-3 h-3"></i>
+              </span>
+            </div>
+            <p class="font-mono text-xs theme-muted mt-1">BS Information Technology • Digos City, Davao del Sur</p>
+          </div>
+        </div>
+
+        <!-- 3 Stat Counters -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-8">
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-bold">02</div>
+            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">Featured Systems</div>
+          </div>
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-bold">3rd Yr</div>
+            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">BSIT Student</div>
+          </div>
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-bold">DSSC</div>
+            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">Davao del Sur</div>
           </div>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 Jeremy M. Nemenzo</span>
-      <span>Digos City, Davao del Sur, Philippines</span>
+      <!-- Bio & Download Resume CTA -->
+      <div class="pt-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <p class="theme-muted text-sm sm:text-base leading-relaxed max-w-3xl">
+          I'm a 3rd-year Bachelor of Science in Information Technology (BSIT) student at <strong class="text-current font-semibold">Davao del Sur State College (DSSC)</strong> in Digos City, Philippines, focused on building full-stack web applications (Laravel 13, React, Inertia.js, MySQL) and clean UI/UX prototypes in Figma.
+        </p>
+
+        <button id="openResumeModalBtn" class="self-start lg:self-end shrink-0 theme-elevated border hover:border-current px-5 py-3 rounded-xl font-mono text-xs tracking-wider uppercase font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+          <span>Download my resume</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Currently Strip (Left) + Interactive Trait Card (Right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left: CURRENTLY 3-Column Mini Status Strip -->
+      <div class="lg:col-span-8 theme-card border rounded-2xl p-6 flex flex-col justify-between">
+        <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted mb-5 block">CURRENTLY</span>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div class="theme-elevated border rounded-xl p-4">
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
+              <i data-lucide="hammer" class="w-3.5 h-3.5"></i>
+              <span>Building</span>
+            </div>
+            <p class="text-sm font-semibold">Mt. Apo Tour Capstone</p>
+          </div>
+          <div class="theme-elevated border rounded-xl p-4">
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              <span>Exploring</span>
+            </div>
+            <p class="text-sm font-semibold">K-Means Clustering</p>
+          </div>
+          <div class="theme-elevated border rounded-xl p-4">
+            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Learning</span>
+            </div>
+            <p class="text-sm font-semibold">Full-Stack Architecture</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Interactive TRAIT Card -->
+      <button id="traitCycleBtn" class="lg:col-span-4 theme-card border rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+        <div class="flex items-center justify-between w-full">
+          <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted">TRAIT • CLICK TO CYCLE</span>
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 theme-muted group-hover:rotate-180 transition-transform duration-500"></i>
+        </div>
+        <div class="my-6">
+          <p id="traitValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-300">
+            Problem Solver
+          </p>
+          <p id="traitSub" class="font-mono text-[11px] theme-muted mt-1.5">
+            Breaking complex requirements into clean modular logic.
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="trait-dot w-5 h-1 rounded-full theme-cta transition-all"></span>
+          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== MILESTONES & RECOGNITION SECTION ==================== -->
+  <section id="milestones" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
+    <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">RECOGNITION &amp; OUTPUTS</p>
+    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-12">
+      Milestones &amp; Recognition
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: 2x2 Photo / Visual Artifact Collage Grid -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">01 / DEFENSE</span>
+            <i data-lucide="presentation" class="w-4 h-4 theme-muted"></i>
+          </div>
+          <div class="my-auto py-2">
+            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
+              <span class="font-mono text-xs tracking-wider uppercase opacity-75">DSSC BSIT PANEL</span>
+            </div>
+          </div>
+          <p class="text-xs font-semibold">Capstone Proposal &amp; Concept Defense</p>
+        </div>
+
+        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">02 / DATA LAB</span>
+            <i data-lucide="cpu" class="w-4 h-4 theme-muted"></i>
+          </div>
+          <div class="my-auto py-2">
+            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
+              <span class="font-mono text-xs tracking-wider uppercase opacity-75">K-MEANS &amp; COLAB</span>
+            </div>
+          </div>
+          <p class="text-xs font-semibold">ITEL 601 Clustering &amp; Classification</p>
+        </div>
+
+        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">03 / FULL-STACK</span>
+            <i data-lucide="database" class="w-4 h-4 theme-muted"></i>
+          </div>
+          <div class="my-auto py-2">
+            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
+              <span class="font-mono text-xs tracking-wider uppercase opacity-75">LARAVEL 13 + REACT</span>
+            </div>
+          </div>
+          <p class="text-xs font-semibold">POS &amp; Inventory System Architecture</p>
+        </div>
+
+        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">04 / UI/UX</span>
+            <i data-lucide="sparkles" class="w-4 h-4 theme-muted"></i>
+          </div>
+          <div class="my-auto py-2">
+            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
+              <span class="font-mono text-xs tracking-wider uppercase opacity-75">FIGMA PROTOTYPES</span>
+            </div>
+          </div>
+          <p class="text-xs font-semibold">LTO LTMS Portal UI/UX Redesign</p>
+        </div>
+      </div>
+
+      <!-- Right: 3 Interactive Milestone Cards (Chronological) -->
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="BSIT Capstone Concept Paper — DSSC (Nov – Dec 2026)" data-desc="Developed a 3rd-year BSIT Capstone Concept Paper at Davao del Sur State College (Web-Based Mt. Apo Tour Reservation System with K-Means-Based Joiner Grouping Decision Support), alongside interactive web and Botpress prototypes.">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">NOV – DEC 2026 • DAVAO DEL SUR STATE COLLEGE</span>
+              <h3 class="text-lg font-bold mt-1">3rd-Year BSIT Capstone Concept Paper</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1.5">Mt. Apo Tour Reservation System with K-Means Joiner Grouping, web &amp; Botpress prototypes.</p>
+            </div>
+            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="ELEVATION POS & Inventory Management System (Aug – Oct 2026)" data-desc="Built ELEVATION POS & Inventory Management System (Laravel 13, React, Inertia.js, MySQL) with 3-tier RBAC (Superadmin, Admin, Cashier), SKU checkout, and commission reporting.">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">AUG – OCT 2026 • LARAVEL 13 + REACT</span>
+              <h3 class="text-lg font-bold mt-1">ELEVATION POS &amp; Inventory System</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1.5">3-tier RBAC, SKU checkout, and commission reporting.</p>
+            </div>
+            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+
+        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="LTO LTMS Portal UI/UX Redesign & Portfolio Launch (Sep 2026)" data-desc="Designed the LTO LTMS Portal UI/UX Redesign in Figma and published my personal developer portfolio on GitHub Pages.">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">SEP 2026 • FIGMA &amp; GITHUB PAGES</span>
+              <h3 class="text-lg font-bold mt-1">LTO LTMS UI/UX &amp; Portfolio Launch</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1.5">Designed the LTO LTMS Portal in Figma and published my portfolio on GitHub Pages.</p>
+            </div>
+            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION & TECHNICAL JOURNEY SECTION ==================== -->
+  <section id="journey" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
+    <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">GROWTH &amp; EXPERIENCE</p>
+    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+      Education &amp; Technical Journey
+    </h2>
+    <p class="theme-muted text-sm sm:text-base max-w-2xl mb-16">
+      Academic milestones, software engineering coursework, and practical systems built across my Information Technology journey in Digos City.
+    </p>
+
+    <div class="space-y-16">
+      <!-- Alternating Row 1: Text Left, Visual Frame Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-mono text-[11px] tracking-widest uppercase px-3 py-1 rounded-full theme-card border">2024 — PRESENT</span>
+            <span class="font-mono text-xs theme-muted">Digos City, Davao del Sur</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Bachelor of Science in Information Technology (BSIT)
+          </h3>
+          <p class="font-mono text-xs uppercase tracking-wider theme-muted">
+            Davao del Sur State College (DSSC)
+          </p>
+          <p class="theme-muted text-sm sm:text-base leading-relaxed">
+            3rd-year BSIT student focused on full-stack web development (Laravel, React, MySQL), machine learning (Python, Scikit-learn), and networking—developing the Web-Based Mt. Apo Tour Reservation System with K-Means Joiner Grouping Decision Support as my capstone project.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">CAPSTONE LEAD DEVELOPER</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">FULL-STACK &amp; AI/ML</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">NETWORKING</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b theme-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/50"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/25"></span>
+              </div>
+              <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">DSSC • BSIT CURRICULUM</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="theme-elevated border rounded-xl p-4">
+                <span class="font-mono text-[10px] theme-muted">CAPSTONE</span>
+                <p class="text-sm font-bold mt-1">K-Means Joiner Grouping</p>
+              </div>
+              <div class="theme-elevated border rounded-xl p-4">
+                <span class="font-mono text-[10px] theme-muted">SYSTEMS</span>
+                <p class="text-sm font-bold mt-1">Laravel 13 POS &amp; Inventory</p>
+              </div>
+              <div class="theme-elevated border rounded-xl p-4">
+                <span class="font-mono text-[10px] theme-muted">DATA MINING</span>
+                <p class="text-sm font-bold mt-1">Scikit-learn &amp; Python</p>
+              </div>
+              <div class="theme-elevated border rounded-xl p-4">
+                <span class="font-mono text-[10px] theme-muted">UI/UX</span>
+                <p class="text-sm font-bold mt-1">Figma &amp; Design Systems</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alternating Row 2: Visual Frame Left, Text Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1">
+          <div class="theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b theme-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/50"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/25"></span>
+              </div>
+              <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">SENIOR HIGH • STEM</span>
+            </div>
+            <div class="space-y-3">
+              <div class="theme-elevated border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold">Mathematics &amp; Analytical Reasoning</p>
+                  <p class="font-mono text-[11px] theme-muted mt-0.5">Algebra, statistics &amp; problem-solving rigor</p>
+                </div>
+                <i data-lucide="calculator" class="w-4 h-4 theme-muted"></i>
+              </div>
+              <div class="theme-elevated border rounded-xl p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-bold">Science &amp; Computing Foundations</p>
+                  <p class="font-mono text-[11px] theme-muted mt-0.5">STEM curriculum, research &amp; basic computing</p>
+                </div>
+                <i data-lucide="atom" class="w-4 h-4 theme-muted"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4 order-1 lg:order-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="font-mono text-[11px] tracking-widest uppercase px-3 py-1 rounded-full theme-card border">SENIOR HIGH SCHOOL (2024) → COLLEGE</span>
+            <span class="font-mono text-xs theme-muted">Digos City, Davao del Sur</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            Polytechnic College of Davao del Sur → DSSC
+          </h3>
+          <p class="font-mono text-xs uppercase tracking-wider theme-muted">
+            STEM Strand Graduate • BSIT Undergraduate
+          </p>
+          <p class="theme-muted text-sm sm:text-base leading-relaxed">
+            Graduated from the STEM strand at <strong class="text-current font-semibold">Polytechnic College of Davao del Sur</strong>—where we built an Arduino-based Automatic Object-Sensing Smart Dustbin for our Grade 12 Research Capstone—before enrolling in BSIT at <strong class="text-current font-semibold">Davao del Sur State College (DSSC)</strong>.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2">
+            <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">POLYTECHNIC COLLEGE OF DAVAO DEL SUR</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">GRADE 12 STEM CAPSTONE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GET IN TOUCH SECTION ==================== -->
+  <section id="contact" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- Left Column: Stacked Giant Display Headline -->
+      <div class="lg:col-span-7">
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-4">GET IN TOUCH</p>
+        <h2 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter leading-[0.94] uppercase">
+          LET'S<br />
+          WORK<br />
+          TOGETHER
+        </h2>
+        <p class="theme-muted text-sm sm:text-base mt-6 max-w-md leading-relaxed">
+          Open to web development collaborations, capstone feedback, and entry-level opportunities.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+            <span>GITHUB PROFILE</span>
+            <span>→</span>
+          </a>
+          <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+            <span>FACEBOOK</span>
+            <span>→</span>
+          </a>
+          <button id="copyEmailBtn" type="button" data-email="nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="copyEmailLabel">COPY EMAIL</span>
+          </button>
+          <a href="mailto:nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+            <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+            <span>nemenzojeremyy@gmail.com</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: 3 Numbered Contact Cards + Send Me A Message CTA -->
+      <div class="lg:col-span-5 flex flex-col gap-3.5">
+        <div class="theme-card border rounded-2xl p-5 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted block">LOCATION</span>
+              <span class="text-sm font-semibold">Digos City, Davao del Sur, PH</span>
+            </div>
+          </div>
+          <span class="font-mono text-xs theme-muted">01</span>
+        </div>
+
+        <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted block">GITHUB</span>
+              <span class="text-sm font-semibold group-hover:underline">github.com/notjer00</span>
+            </div>
+          </div>
+          <span class="font-mono text-xs theme-muted">02</span>
+        </a>
+
+        <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </div>
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted block">FACEBOOK</span>
+              <span class="text-sm font-semibold group-hover:underline">facebook.com/jeremy.nemenzo.16</span>
+            </div>
+          </div>
+          <span class="font-mono text-xs theme-muted">03</span>
+        </a>
+
+        <button id="openMessageWindowBtn" class="mt-2 w-full theme-cta py-4 px-6 rounded-2xl font-mono text-xs tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+          <span>SEND ME A MESSAGE</span>
+          <span>→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t theme-border py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span class="w-7 h-7 rounded-md theme-cta flex items-center justify-center font-mono text-[11px] font-bold">JN</span>
+      <span class="font-mono text-xs theme-muted">© 2026 Jeremy Macaneras Nemenzo. All rights reserved.</span>
+    </div>
+    <div class="flex items-center gap-6">
+      <div class="font-mono text-[11px] theme-muted">
+        Digos City • Davao del Sur State College
+      </div>
+      <a href="#about" class="font-mono text-[11px] tracking-widest uppercase hover:underline theme-muted inline-flex items-center gap-1">
+        <span>Back to Top</span>
+        <span>↑</span>
+      </a>
     </div>
   </footer>
 
+  <!-- ==================== FLOATING macOS MESSAGE WINDOW & DOCK ==================== -->
+  <div id="macMessageWindow" class="hidden fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] max-w-md theme-card border rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
+    <!-- Window Titlebar -->
+    <div class="theme-elevated border-b px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="font-mono text-xs font-semibold tracking-wide">Send Me a Message</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="minimizeMsgBtn" title="Minimize to Dock" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-xs cursor-pointer">−</button>
+        <button id="expandMsgBtn" title="Toggle Width" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-[10px] cursor-pointer">□</button>
+        <button id="closeMsgBtn" title="Close Window" class="w-6 h-6 rounded-md hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center font-mono text-xs cursor-pointer">×</button>
+      </div>
+    </div>
+
+    <!-- Window Form Body -->
+    <form id="contactForm" class="p-5 space-y-4">
+      <div>
+        <label for="senderName" class="block font-mono text-[10px] tracking-[0.2em] uppercase theme-muted mb-1.5">FULL NAME</label>
+        <input id="senderName" type="text" required placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-xl theme-elevated border text-sm focus:outline-none focus:ring-1 focus:ring-zinc-400" />
+      </div>
+      <div>
+        <label for="senderEmail" class="block font-mono text-[10px] tracking-[0.2em] uppercase theme-muted mb-1.5">EMAIL ADDRESS</label>
+        <input id="senderEmail" type="email" required placeholder="your.email@example.com" class="w-full px-3.5 py-2.5 rounded-xl theme-elevated border text-sm focus:outline-none focus:ring-1 focus:ring-zinc-400" />
+      </div>
+      <div>
+        <label for="senderMessage" class="block font-mono text-[10px] tracking-[0.2em] uppercase theme-muted mb-1.5">MESSAGE</label>
+        <textarea id="senderMessage" rows="3" required placeholder="Tell me about your project or opportunity..." class="w-full px-3.5 py-2.5 rounded-xl theme-elevated border text-sm focus:outline-none focus:ring-1 focus:ring-zinc-400 resize-none"></textarea>
+      </div>
+
+      <div id="formFeedback" class="hidden rounded-xl p-3 text-xs font-mono border theme-elevated"></div>
+
+      <button type="submit" class="w-full theme-cta py-3 px-5 rounded-xl font-mono text-xs tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 cursor-pointer">
+        <span>SEND MESSAGE</span>
+        <span>→</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Minimized Dock Bar at Bottom-Right -->
+  <button id="minimizedDockBar" class="hidden fixed bottom-6 right-6 z-50 theme-card border px-4 py-3 rounded-2xl shadow-2xl items-center gap-3 hover:scale-[1.02] transition-all cursor-pointer">
+    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+    <span class="font-mono text-xs font-semibold">Send Me a Message</span>
+    <i data-lucide="maximize-2" class="w-3.5 h-3.5 theme-muted"></i>
+  </button>
+
+  <!-- ==================== FULL-SCREEN "VIEW MORE PROJECTS" OVERLAY ==================== -->
+  <div id="projectsArchiveOverlay" class="hidden fixed inset-0 z-50 overflow-y-auto" style="background-color: var(--bg-primary);">
+    <!-- Sticky Overlay Navbar -->
+    <div class="sticky top-4 z-20 px-4 sm:px-6">
+      <div class="floating-nav max-w-5xl mx-auto rounded-2xl border px-4 py-2.5 shadow-xl flex items-center justify-between gap-2">
+        <button id="closeArchiveBtn" class="flex items-center gap-2.5 font-mono text-xs tracking-wider uppercase hover:opacity-75 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">BACK TO PORTFOLIO</span>
+        </button>
+
+        <!-- Tab Switcher: ALL | TECHNICAL | DESIGN -->
+        <div class="flex items-center gap-1 p-1 rounded-xl theme-elevated border">
+          <button id="tabAllBtn" class="px-3 py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-semibold theme-cta cursor-pointer transition-all">
+            ALL
+          </button>
+          <button id="tabTechnicalBtn" class="px-3 py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-semibold theme-muted hover:text-current cursor-pointer transition-all">
+            TECHNICAL
+          </button>
+          <button id="tabDesignBtn" class="px-3 py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase font-semibold theme-muted hover:text-current cursor-pointer transition-all">
+            DESIGN
+          </button>
+        </div>
+
+        <a href="#contact" id="archiveHireBtn" class="hidden sm:inline-block theme-cta px-4 py-2 rounded-xl text-xs font-semibold">
+          Hire Me
+        </a>
+      </div>
+    </div>
+
+    <!-- Archive Content Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+      
+      <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">ARCHIVE</p>
+      <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-3">More Projects</h2>
+      <p class="theme-muted text-sm sm:text-base mb-12">
+        A focused collection of UI/UX prototypes and conversational design work built alongside my full-stack systems.
+      </p>
+
+      <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- TECHNICAL: Automatic Object-Sensing Smart Dustbin -->
+        <div class="archive-card theme-card border rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between" data-category="technical">
+          <span class="absolute -bottom-4 right-4 font-mono text-8xl font-extrabold opacity-[0.06] pointer-events-none select-none">00</span>
+
+          <!-- Screenshot thumbnail -->
+          <div class="design-card-thumb theme-elevated border rounded-2xl overflow-hidden mb-6 relative">
+            <img
+              src="assets/smart-dustbin.jpg"
+              alt="Automatic Object-Sensing Smart Dustbin prototype"
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-white/85">GRADE 12 HARDWARE CAPSTONE</span>
+            </div>
+            <div class="absolute bottom-3 right-3 flex items-center gap-2">
+              <span class="px-2.5 py-1.5 rounded-xl bg-black/60 backdrop-blur-md text-white font-mono text-[10px] uppercase tracking-wider border border-white/20">
+                Arduino Uno • C++
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded-full">TECHNICAL</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider theme-muted">GRADE 12 STEM CAPSTONE • JAN 2024</span>
+            </div>
+            <h3 class="text-xl font-bold">Automatic Object-Sensing Smart Dustbin</h3>
+            <p class="theme-muted text-sm mt-2 leading-relaxed">
+              Touchless waste management prototype developed at Polytechnic College of Davao del Sur using sonar obstacle detection and microcontroller-driven lid actuation to reduce cross-contamination.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Arduino Uno</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">C++ (Arduino IDE)</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">HC-SR04 Ultrasonic</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">SG90 Servo Motor</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TECHNICAL: Mt. Apo Tour Inquiry Chatbot -->
+        <div class="archive-card theme-card border rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between" data-category="technical">
+          <span class="absolute -bottom-4 right-4 font-mono text-8xl font-extrabold opacity-[0.06] pointer-events-none select-none">01</span>
+
+          <!-- Minimalist chat preview (pure markup, no image tags) -->
+          <div class="theme-elevated border rounded-2xl p-4 mb-6">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b theme-border">
+              <div class="flex items-center gap-2">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em]">Mt. Apo Tour Bot</span>
+              </div>
+              <span class="font-mono text-[9px] uppercase tracking-wider theme-muted">ONLINE</span>
+            </div>
+            <div class="chat-preview">
+              <div class="chat-bubble chat-bubble-bot">Kumusta! I can help with Mt. Apo package rates, inclusions, and pre-climb gear. What would you like to know?</div>
+              <div class="chat-bubble chat-bubble-user">How much is the 3-day climb package?</div>
+              <div class="chat-bubble chat-bubble-bot">The 3-day Kapatagan-Kidapawan trek starts at PHP 8,500/pax - inclusive of guide, permit, meals &amp; tent. Want the full gear checklist?</div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="chat-typing" aria-label="Bot is typing">
+                  <span></span><span></span><span></span>
+                </div>
+                <a
+                  href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=5547f070-f085-4b19-a58d-537bb4606057"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="theme-cta inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border theme-border font-mono text-[10px] uppercase tracking-wider font-semibold transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+                >
+                  <span>Try Chatbot</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 rounded-full">TECHNICAL</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider theme-muted">BOTPRESS • JSON FLOWS</span>
+            </div>
+            <h3 class="text-xl font-bold">Mt. Apo Tour Inquiry Chatbot</h3>
+            <p class="theme-muted text-sm mt-2 leading-relaxed">
+              Automated climber inquiry chatbot configured with Mt. Apo tour package rates, inclusions, and pre-climb gear checklists for Arn'z Mountain Tour.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Botpress</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Conversational Design</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">JSON Flows</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN: LTO LTMS Portal UI/UX Redesign -->
+        <div class="archive-card theme-card border rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between" data-category="design">
+          <span class="absolute -bottom-4 right-4 font-mono text-8xl font-extrabold opacity-[0.06] pointer-events-none select-none">02</span>
+
+          <!-- Screenshot preview -->
+          <div class="design-card-thumb theme-elevated border rounded-2xl overflow-hidden mb-6 relative">
+            <img
+              src="assets/lto-dashboard.png"
+              alt="LTO LTMS portal dashboard preview"
+              class="w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span class="font-mono text-[9px] tracking-[0.18em] uppercase text-white/85">LTMS PORTAL</span>
+            </div>
+            <div class="absolute bottom-3 right-3 flex flex-wrap items-center justify-end gap-2 max-w-[calc(100%-1.5rem)]">
+              <a
+                href="https://www.github.com/notjer00/pos-system"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub ↗</span>
+              </a>
+              <button
+                type="button"
+                onclick="openPosLightbox(0)"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>View Screens (4)</span>
+              </button>
+              <a
+                href="https://www.figma.com/proto/H0VaBSIfs1XYtqycVtTJpR/LTO?node-id=97-20&amp;starting-point-node-id=97%3A20"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 border border-white/70 font-mono text-[10px] uppercase tracking-wider font-semibold transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+              >
+                <span>Open Prototype</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-sky-600 dark:text-sky-300 border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 rounded-full">DESIGN</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider theme-muted">FIGMA • UI/UX</span>
+            </div>
+            <h3 class="text-xl font-bold">LTO LTMS Portal UI/UX Redesign</h3>
+            <p class="theme-muted text-sm mt-2 leading-relaxed">
+              Multi-screen UI/UX redesign of the Land Transportation Management System (LTMS) web portal, featuring a streamlined digital driver's license dashboard, live application tracker, and 5-step renewal flow.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Figma</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">UI/UX Design</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Design Systems</span>
+              <span class="px-2.5 py-1 rounded-lg font-mono text-[10px] theme-elevated border">Prototyping</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Banner inside Archive -->
+      <div class="mt-20 pt-14 border-t theme-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted mb-2">HAVE A PROJECT IN MIND?</p>
+          <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Let's build something useful.</h3>
+        </div>
+        <button id="archiveBottomHireBtn" class="theme-cta px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-bold cursor-pointer">
+          Hire Me →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAIL / RESUME / MILESTONE MODAL ==================== -->
+  <div id="universalModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card border rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 theme-elevated border-b px-6 py-4 flex items-center justify-between z-10">
+        <span id="modalTopLabel" class="font-mono text-xs uppercase tracking-widest theme-muted">PROJECT DETAILS</span>
+        <button id="closeUniversalModalBtn" class="w-8 h-8 rounded-full theme-card border flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="universalModalBody" class="p-6 sm:p-8"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ELEVATION POS SCREENSHOTS LIGHTBOX ==================== -->
+  <div id="posLightbox" class="hidden fixed inset-0 z-[60] pos-lightbox-backdrop backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Project screenshots">
+    <div class="theme-card border rounded-2xl sm:rounded-3xl w-full max-w-5xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="theme-elevated border-b px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="screensLightboxLabel" class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] theme-muted truncate">ELEVATION POS &bull; SCREEN TOUR</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="posLightboxCounter" class="font-mono text-[10px] sm:text-xs theme-muted tabular-nums">01 / 04</span>
+          <button id="posLightboxClose" aria-label="Close screenshots" class="w-8 h-8 rounded-full theme-card border flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Image stage -->
+      <div class="relative lightbox-stage-dark flex items-center justify-center">
+        <button id="posLightboxPrev" aria-label="Previous screen" class="absolute left-2 sm:left-4 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full lightbox-nav flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <div class="w-full aspect-[16/10] max-h-[66vh] sm:max-h-[72vh] overflow-hidden flex items-center justify-center">
+          <img id="posLightboxImage" src="assets/pos-preview.png" alt="ELEVATION POS screenshot" class="pos-lightbox-image w-full h-full object-contain" draggable="false" />
+        </div>
+        <button id="posLightboxNext" aria-label="Next screen" class="absolute right-2 sm:right-4 z-10 w-9 h-9 sm:w-10 sm:h-10 rounded-full lightbox-nav flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Footer / caption + dots -->
+      <div class="theme-elevated border-t px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="min-w-0 text-center sm:text-left">
+          <p id="posLightboxTitle" class="font-semibold text-sm sm:text-base leading-snug">Analytics Dashboard &amp; 7-Day Sales</p>
+          <p id="screensLightboxSubtitle" class="font-mono text-[10px] uppercase tracking-[0.18em] theme-muted mt-0.5">ELEVATION POS &amp; Inventory Management</p>
+        </div>
+        <div id="posLightboxDots" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
-    const toggleBtn = document.getElementById('nav-toggle');
-    const drawer = document.getElementById('mobile-drawer');
-    if (toggleBtn && drawer) {
-      toggleBtn.addEventListener('click', () => {
-        const open = drawer.classList.toggle('is-open');
-        toggleBtn.setAttribute('aria-expanded', open);
-        toggleBtn.textContent = open ? 'Close' : 'Menu';
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // ==================== 1. THEME SYSTEM (DARK DEFAULT + LIGHT TOGGLE) ====================
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        moonIcon.classList.add('hidden');
+        sunIcon.classList.remove('hidden');
+      }
+      localStorage.setItem('jeremy_portfolio_theme', theme);
+    }
+
+    // Load saved theme or default to dark
+    const savedTheme = localStorage.getItem('jeremy_portfolio_theme') || 'dark';
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+
+    // ==================== 2. MOBILE MENU TOGGLE ====================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuPanel = document.getElementById('mobileMenuPanel');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenuPanel.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenuPanel.classList.add('hidden'));
+    });
+
+    // ==================== 3. WORK GALLERY OVERLAPPING CAROUSEL ====================
+    const projectsData = [
+      {
+        tag: "BSIT CAPSTONE • IN DEVELOPMENT",
+        title: "Mt. Apo Tour Reservation System with K-Means Joiner Grouping",
+        description: "BSIT Capstone decision-support and tour reservation web application built for Arn'z Mountain Tour (Client: Sherill Macaneras), featuring Rule-Based Filtering, K-Means climber grouping, tour organizer dashboard, and booking management.",
+        stack: ["Python", "Scikit-learn", "PHP", "MySQL", "JavaScript", "Tailwind CSS"],
+        pills: ["Rule-Based Filtering", "3-Feature K-Means", "1:5 Guide Pairing"],
+        highlights: [
+          "Rule-Based Filtering validates climber fitness level, preferred trail (Kapatagan / Sta. Cruz), and schedule availability.",
+          "K-Means Clustering automatically groups solo joiners into balanced trekking batches based on pace, age bracket, and experience.",
+          "Organizer Dashboard streamlines slot reservations, guide assignments, and client manifest tracking for Arn'z Mountain Tour."
+        ],
+        github: "https://github.com/notjer00",
+        renderMockup: () => `
+          <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
+            <img
+              src="assets/mt-apo-preview.png"
+              alt="Mt. Apo Tour Reservation System organizer dashboard thumbnail"
+              class="absolute inset-0 w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+            <!-- Readability overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+
+            <!-- Top meta -->
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">MT. APO • CAPSTONE</span>
+            </div>
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 mt-apo-status">In Development</span>
+
+            <!-- Bottom info + CTA -->
+            <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">TOUR RESERVATION • K-MEANS</p>
+                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">Mt. Apo Joiner Grouping</p>
+              </div>
+              <div class="shrink-0 flex flex-col items-end gap-2">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openMtApoLightbox(0)"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span>View Screens (4)</span>
+                </button>
+                <a
+                  href="https://www.figma.com/proto/SBjsOncnBGLCncfsWYR0Ne/Mt-Apo-Tour-Reservation-Prototype?node-id=0-1&amp;p=f&amp;t=FZZzVSW5ACxFpTzH-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 border border-white/70 font-mono text-[10px] uppercase tracking-wider font-semibold transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+                >
+                  <span>View Prototype</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "FULL-STACK WEB APPLICATION • LARAVEL 13 + REACT",
+        title: "POS & Inventory Management System",
+        description: "Full-stack Point of Sale and Inventory platform (github.com/notjer00/pos-system) built with Laravel 13, React, Inertia.js, Livewire, Tailwind CSS, and MySQL featuring role-based access (Superadmin, Admin, Cashier), barcode/SKU scanning, commission tracking, and sales analytics.",
+        stack: ["Laravel 13", "React", "Inertia.js", "Livewire", "Tailwind CSS", "MySQL"],
+        pills: ["RBAC (3 Roles)", "SKU & Discount Engine", "Commission & CSV Reports"],
+        highlights: [
+          "Granular Role-Based Access Control (Superadmin, Admin, Cashier) securing cashier registers and inventory adjustments.",
+          "Instant Barcode & SKU lookup with real-time stock deduction, low-stock alerts, and receipt generation.",
+          "Staff commission tracking and daily revenue analytics built on Laravel 13, Inertia.js, and MySQL."
+        ],
+        github: "https://github.com/notjer00/pos-system",
+        renderMockup: () => `
+          <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
+            <img
+              src="assets/pos-preview.png"
+              alt="ELEVATION POS analytics dashboard thumbnail"
+              class="absolute inset-0 w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+            <!-- Readability overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+
+            <!-- Top meta -->
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">ELEVATION POS</span>
+            </div>
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[9px] uppercase tracking-wider text-white/80 bg-white/10 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full">ADMIN VIEW</span>
+
+            <!-- Bottom info + CTA -->
+            <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">ANALYTICS • CHECKOUT • REPORTS</p>
+                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">POS &amp; Inventory Management</p>
+              </div>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openPosLightbox(0)"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>View Screens (4)</span>
+              </button>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let activeProjectIdx = 0;
+    const carouselStage = document.getElementById('carouselStage');
+    const carouselDots = document.getElementById('carouselDots');
+    const activeProjectTag = document.getElementById('activeProjectTag');
+    const activeProjectTitle = document.getElementById('activeProjectTitle');
+    const activeProjectDesc = document.getElementById('activeProjectDesc');
+    const activeProjectPills = document.getElementById('activeProjectPills');
+
+    function renderCarousel() {
+      carouselStage.innerHTML = '';
+      carouselDots.innerHTML = '';
+
+      const total = projectsData.length;
+      const prevIdx = (activeProjectIdx - 1 + total) % total;
+      const nextIdx = (activeProjectIdx + 1) % total;
+
+      projectsData.forEach((project, idx) => {
+        const card = document.createElement('div');
+        card.className = 'carousel-card absolute rounded-2xl sm:rounded-3xl border theme-border overflow-hidden shadow-2xl cursor-pointer';
+
+        // With only two projects the "prev" and "next" neighbours resolve to the
+        // same card, so bias that single neighbour to the right (next) side.
+        const isActive = idx === activeProjectIdx;
+        const isNextPeek = idx === nextIdx;
+        const isPrevPeek = idx === prevIdx && idx !== nextIdx;
+
+        if (isActive) {
+          // Center active card
+          card.style.width = 'min(92%, 680px)';
+          card.style.height = '100%';
+          card.style.transform = 'translateX(0) scale(1)';
+          card.style.opacity = '1';
+          card.style.zIndex = '20';
+          card.onclick = () => openProjectModalByIndex(idx);
+        } else if (isNextPeek) {
+          // Right peeking card
+          card.style.width = 'min(82%, 600px)';
+          card.style.height = '86%';
+          card.style.transform = 'translateX(26%) scale(0.88)';
+          card.style.opacity = '0.42';
+          card.style.zIndex = '10';
+          card.onclick = () => {
+            activeProjectIdx = nextIdx;
+            renderCarousel();
+          };
+        } else if (isPrevPeek) {
+          // Left peeking card
+          card.style.width = 'min(82%, 600px)';
+          card.style.height = '86%';
+          card.style.transform = 'translateX(-26%) scale(0.88)';
+          card.style.opacity = '0.42';
+          card.style.zIndex = '10';
+          card.onclick = () => {
+            activeProjectIdx = prevIdx;
+            renderCarousel();
+          };
+        } else {
+          // Not a neighbour of the active slide — keep it out of view
+          card.style.display = 'none';
+        }
+
+        card.innerHTML = project.renderMockup();
+        carouselStage.appendChild(card);
+
+        // Indicator Dot
+        const dot = document.createElement('button');
+        dot.ariaLabel = `Select project ${idx + 1}`;
+        dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === activeProjectIdx ? 'w-7 theme-cta' : 'w-2 bg-zinc-500/40'}`;
+        dot.onclick = () => {
+          activeProjectIdx = idx;
+          renderCarousel();
+        };
+        carouselDots.appendChild(dot);
       });
-      drawer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          drawer.classList.remove('is-open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.textContent = 'Menu';
-        });
+
+      // Update active text below carousel
+      const current = projectsData[activeProjectIdx];
+      activeProjectTag.textContent = current.tag;
+      activeProjectTitle.textContent = current.title;
+      activeProjectDesc.textContent = current.description;
+      activeProjectPills.innerHTML = (current.pills || [])
+        .map(pill => `<span class="tech-pill">${pill}</span>`)
+        .join('');
+    }
+
+    document.getElementById('prevProjectBtn').addEventListener('click', () => {
+      activeProjectIdx = (activeProjectIdx - 1 + projectsData.length) % projectsData.length;
+      renderCarousel();
+    });
+
+    document.getElementById('nextProjectBtn').addEventListener('click', () => {
+      activeProjectIdx = (activeProjectIdx + 1) % projectsData.length;
+      renderCarousel();
+    });
+
+    // Touch swipe support on carousel
+    let touchStartX = 0;
+    carouselStage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselStage.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) {
+          activeProjectIdx = (activeProjectIdx + 1) % projectsData.length;
+        } else {
+          activeProjectIdx = (activeProjectIdx - 1 + projectsData.length) % projectsData.length;
+        }
+        renderCarousel();
+      }
+    }, { passive: true });
+
+    renderCarousel();
+
+    // ==================== 4. INTERACTIVE 4x4 TECH STACK & TOOL GRID ====================
+    const techStackItems = [
+      { name: 'Laravel 13', role: 'Full-Stack PHP Framework', badge: 'LV' },
+      { name: 'PHP 8', role: 'Server-Side Backend Logic', badge: 'PHP' },
+      { name: 'React', role: 'Component UI Architecture', badge: 'RE' },
+      { name: 'Inertia.js', role: 'Modern Monolith Routing', badge: 'IN' },
+      { name: 'JavaScript', role: 'Interactive ES6+ Scripting', badge: 'JS' },
+      { name: 'HTML5', role: 'Semantic Web Structure', badge: 'H5' },
+      { name: 'CSS3', role: 'Responsive Layout & Motion', badge: 'C3' },
+      { name: 'Tailwind CSS', role: 'Utility-First Design Systems', badge: 'TW' },
+      { name: 'Bootstrap', role: 'Rapid Responsive Grids', badge: 'BS' },
+      { name: 'MySQL', role: 'Relational Database Schemas', badge: 'SQL' },
+      { name: 'Python', role: 'Data Mining & Scripting', badge: 'PY' },
+      { name: 'Scikit-learn', role: 'K-Means & ML Pipelines', badge: 'SK' },
+      { name: 'Git', role: 'Distributed Version Control', badge: 'GIT' },
+      { name: 'GitHub', role: 'Repositories & Collaboration', badge: 'GH' },
+      { name: 'Figma', role: 'UI/UX Wireframes & Prototypes', badge: 'FG' },
+      { name: 'Canva', role: 'Brand & Digital Asset Design', badge: 'CV' }
+    ];
+
+    const techGrid = document.getElementById('techGrid');
+    const stackTooltipDisplay = document.getElementById('stackTooltipDisplay');
+
+    techStackItems.forEach((item) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'theme-card border rounded-xl aspect-square flex flex-col items-center justify-center p-2 hover:-translate-y-1 hover:border-current transition-all cursor-pointer group';
+      tile.innerHTML = `
+        <span class="font-mono text-xs sm:text-sm font-bold tracking-tight group-hover:scale-110 transition-transform">${item.badge}</span>
+        <span class="font-mono text-[9px] theme-muted mt-1 truncate w-full text-center">${item.name}</span>
+      `;
+      tile.addEventListener('mouseenter', () => {
+        stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
+      });
+      tile.addEventListener('focus', () => {
+        stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
+      });
+      tile.addEventListener('click', () => {
+        stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
+      });
+      techGrid.appendChild(tile);
+    });
+
+    // ==================== 5. INTERACTIVE ABOUT TRAIT CARD ====================
+    const traitsList = [
+      { title: 'Problem Solver', sub: 'Breaking complex requirements into clean modular logic.' },
+      { title: 'Detail-Oriented', sub: 'Validating database integrity, edge cases, and UI alignment.' },
+      { title: 'Fast Learner', sub: 'Adapting quickly from PHP/MySQL to Laravel 13, React & ML.' },
+      { title: 'Organized', sub: 'Structured Git workflows, clean documentation, and clear milestones.' }
+    ];
+    let currentTraitIndex = 0;
+    const traitCycleBtn = document.getElementById('traitCycleBtn');
+    const traitValue = document.getElementById('traitValue');
+    const traitSub = document.getElementById('traitSub');
+    const traitDots = document.querySelectorAll('.trait-dot');
+
+    traitCycleBtn.addEventListener('click', () => {
+      currentTraitIndex = (currentTraitIndex + 1) % traitsList.length;
+      const t = traitsList[currentTraitIndex];
+      traitValue.style.opacity = '0';
+      setTimeout(() => {
+        traitValue.textContent = t.title;
+        traitSub.textContent = t.sub;
+        traitValue.style.opacity = '1';
+      }, 150);
+
+      traitDots.forEach((dot, idx) => {
+        if (idx === currentTraitIndex) {
+          dot.className = 'trait-dot w-5 h-1 rounded-full theme-cta transition-all';
+        } else {
+          dot.className = 'trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all';
+        }
+      });
+    });
+
+    // ==================== 6. "VIEW MORE PROJECTS" OVERLAY DRAWER ====================
+    const projectsArchiveOverlay = document.getElementById('projectsArchiveOverlay');
+    const openArchiveBtn = document.getElementById('openArchiveBtn');
+    const closeArchiveBtn = document.getElementById('closeArchiveBtn');
+    const tabAllBtn = document.getElementById('tabAllBtn');
+    const tabTechnicalBtn = document.getElementById('tabTechnicalBtn');
+    const tabDesignBtn = document.getElementById('tabDesignBtn');
+    const archiveCards = document.querySelectorAll('.archive-card');
+
+    openArchiveBtn.addEventListener('click', () => {
+      projectsArchiveOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setArchiveFilter('all');
+      lucide.createIcons();
+    });
+
+    function closeArchiveOverlay() {
+      projectsArchiveOverlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeArchiveBtn.addEventListener('click', closeArchiveOverlay);
+    document.getElementById('archiveHireBtn').addEventListener('click', closeArchiveOverlay);
+    document.getElementById('archiveBottomHireBtn').addEventListener('click', () => {
+      closeArchiveOverlay();
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function setArchiveFilter(filter) {
+      archiveCards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const visible = filter === 'all' || category === filter;
+        card.classList.toggle('hidden', !visible);
+      });
+
+      [[tabAllBtn, 'all'], [tabTechnicalBtn, 'technical'], [tabDesignBtn, 'design']].forEach(([btn, key]) => {
+        const active = filter === key;
+        btn.classList.toggle('theme-cta', active);
+        btn.classList.toggle('theme-muted', !active);
       });
     }
+
+    tabAllBtn.addEventListener('click', () => setArchiveFilter('all'));
+    tabTechnicalBtn.addEventListener('click', () => setArchiveFilter('technical'));
+    tabDesignBtn.addEventListener('click', () => setArchiveFilter('design'));
+
+    // ==================== 7. UNIVERSAL MODAL (PROJECT DETAILS / RESUME / MILESTONES) ====================
+    const universalModal = document.getElementById('universalModal');
+    const modalTopLabel = document.getElementById('modalTopLabel');
+    const universalModalBody = document.getElementById('universalModalBody');
+    const closeUniversalModalBtn = document.getElementById('closeUniversalModalBtn');
+
+    function openUniversalModal(label, htmlContent) {
+      modalTopLabel.textContent = label;
+      universalModalBody.innerHTML = htmlContent;
+      universalModal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    closeUniversalModalBtn.addEventListener('click', () => {
+      universalModal.classList.add('hidden');
+    });
+
+    universalModal.addEventListener('click', (e) => {
+      if (e.target === universalModal) universalModal.classList.add('hidden');
+    });
+
+    function openProjectModalByIndex(idx) {
+      const p = projectsData[idx];
+      const highlightsHtml = p.highlights.map(h => `
+        <li class="flex items-start gap-2.5 text-sm theme-muted">
+          <span class="font-mono text-xs text-current mt-0.5">→</span>
+          <span>${h}</span>
+        </li>
+      `).join('');
+
+      const stackHtml = p.stack.map(s => `
+        <span class="px-3 py-1 rounded-lg font-mono text-xs theme-elevated border">${s}</span>
+      `).join('');
+
+      openUniversalModal('PROJECT CASE STUDY', `
+        <div class="space-y-6">
+          <div class="rounded-2xl overflow-hidden border theme-border h-56 sm:h-64">
+            ${p.renderMockup()}
+          </div>
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">${p.tag}</span>
+            <h3 class="text-2xl font-bold mt-1">${p.title}</h3>
+            <p class="theme-muted text-sm leading-relaxed mt-3">${p.description}</p>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider mb-3">KEY ENGINEERING HIGHLIGHTS</h4>
+            <ul class="space-y-2">${highlightsHtml}</ul>
+          </div>
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-wider mb-3">TECH STACK</h4>
+            <div class="flex flex-wrap gap-2">${stackHtml}</div>
+          </div>
+          <div class="pt-4 border-t theme-border flex items-center justify-between gap-3">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="theme-cta px-5 py-2.5 rounded-xl font-mono text-xs uppercase font-semibold inline-flex items-center gap-2">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>View on GitHub</span>
+            </a>
+            <button onclick="document.getElementById('universalModal').classList.add('hidden')" class="theme-elevated border px-4 py-2.5 rounded-xl font-mono text-xs uppercase cursor-pointer">
+              Close
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    document.getElementById('viewProjectDetailBtn').addEventListener('click', () => {
+      openProjectModalByIndex(activeProjectIdx);
+    });
+
+    // Milestone Click Details
+    document.querySelectorAll('.milestone-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const title = item.getAttribute('data-title');
+        const desc = item.getAttribute('data-desc');
+        openUniversalModal('MILESTONE DETAIL', `
+          <div class="space-y-4">
+            <h3 class="text-xl sm:text-2xl font-bold">${title}</h3>
+            <p class="theme-muted text-sm sm:text-base leading-relaxed">${desc}</p>
+          </div>
+        `);
+      });
+    });
+
+    // Printable Resume Preview Modal
+    document.getElementById('openResumeModalBtn').addEventListener('click', () => {
+      openUniversalModal('CURRICULUM VITAE • PRINTABLE PREVIEW', `
+        <div id="printableResumeArea" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b theme-border">
+            <div>
+              <h3 class="text-2xl font-extrabold tracking-tight">JEREMY MACANERAS NEMENZO</h3>
+              <p class="font-mono text-xs theme-muted mt-1">3rd-Year BSIT Student • Full-Stack Web Developer</p>
+            </div>
+            <div class="font-mono text-xs theme-muted sm:text-right">
+              <div>Digos City, Davao del Sur, PH</div>
+              <div>github.com/notjer00</div>
+              <div>notjer00.github.io/portfolio</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest theme-muted mb-2">EDUCATION</h4>
+            <p class="text-sm font-bold">Bachelor of Science in Information Technology (3rd Year)</p>
+            <p class="text-xs theme-muted">Davao del Sur State College (DSSC) — Digos City, Davao del Sur</p>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest theme-muted mb-2">FEATURED PROJECTS</h4>
+            <div class="space-y-3 text-sm">
+              <div>
+                <p class="font-bold">Mt. Apo Tour Reservation System with K-Means Joiner Grouping (Capstone)</p>
+                <p class="text-xs theme-muted">Rule-Based Filtering, K-Means climber clustering, and tour organizer dashboard for Arn'z Mountain Tour.</p>
+              </div>
+              <div>
+                <p class="font-bold">POS &amp; Inventory Management System (Laravel 13, React, Inertia.js, MySQL)</p>
+                <p class="text-xs theme-muted">Multi-role RBAC (Superadmin, Admin, Cashier), barcode/SKU scanning, commission tracking, and sales analytics.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-mono text-xs uppercase tracking-widest theme-muted mb-2">TECHNICAL SKILLS</h4>
+            <p class="text-xs leading-relaxed">Laravel 13, PHP, React, Inertia.js, Livewire, JavaScript, HTML5, CSS3, Tailwind CSS, Bootstrap, MySQL, Python, Scikit-learn, Git, GitHub, Figma, Canva.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t theme-border flex items-center justify-end gap-3">
+          <button onclick="window.print()" class="theme-cta px-5 py-2.5 rounded-xl font-mono text-xs uppercase font-semibold inline-flex items-center gap-2 cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+      `);
+    });
+
+    // ==================== 8. FLOATING macOS MESSAGE WINDOW & DOCK ====================
+    const macMessageWindow = document.getElementById('macMessageWindow');
+    const minimizedDockBar = document.getElementById('minimizedDockBar');
+    const openMessageWindowBtn = document.getElementById('openMessageWindowBtn');
+    const minimizeMsgBtn = document.getElementById('minimizeMsgBtn');
+    const expandMsgBtn = document.getElementById('expandMsgBtn');
+    const closeMsgBtn = document.getElementById('closeMsgBtn');
+    const contactForm = document.getElementById('contactForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    openMessageWindowBtn.addEventListener('click', () => {
+      macMessageWindow.classList.remove('hidden');
+      minimizedDockBar.classList.add('hidden');
+      minimizedDockBar.classList.remove('flex');
+    });
+
+    minimizeMsgBtn.addEventListener('click', () => {
+      macMessageWindow.classList.add('hidden');
+      minimizedDockBar.classList.remove('hidden');
+      minimizedDockBar.classList.add('flex');
+      lucide.createIcons();
+    });
+
+    minimizedDockBar.addEventListener('click', () => {
+      minimizedDockBar.classList.add('hidden');
+      minimizedDockBar.classList.remove('flex');
+      macMessageWindow.classList.remove('hidden');
+    });
+
+    expandMsgBtn.addEventListener('click', () => {
+      macMessageWindow.classList.toggle('max-w-md');
+      macMessageWindow.classList.toggle('max-w-xl');
+    });
+
+    closeMsgBtn.addEventListener('click', () => {
+      macMessageWindow.classList.add('hidden');
+      minimizedDockBar.classList.add('hidden');
+      minimizedDockBar.classList.remove('flex');
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      formFeedback.textContent = `✓ Thanks ${name}! Your message has been queued for Jeremy Macaneras Nemenzo.`;
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 5000);
+    });
+
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyEmailLabel = document.getElementById('copyEmailLabel');
+    if (copyEmailBtn && copyEmailLabel) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = copyEmailBtn.getAttribute('data-email') || 'jeremynemenzo@gmail.com';
+        try {
+          await navigator.clipboard.writeText(email);
+          copyEmailLabel.textContent = 'COPIED!';
+        } catch {
+          copyEmailLabel.textContent = email;
+        }
+        setTimeout(() => {
+          copyEmailLabel.textContent = 'COPY EMAIL';
+        }, 2500);
+      });
+    }
+
+    // ==================== 9. PROJECT SCREENSHOTS LIGHTBOX (POS + MT. APO + LTO) ====================
+    const lightboxGalleries = {
+      pos: {
+        label: 'ELEVATION POS • SCREEN TOUR',
+        subtitle: 'ELEVATION POS & Inventory Management',
+        alt: 'ELEVATION POS',
+        screens: [
+          { src: 'assets/pos-preview.png',  title: 'Analytics Dashboard & 7-Day Sales' },
+          { src: 'assets/pos-checkout.png', title: 'POS Checkout, Variants & SKU Barcode Terminal' },
+          { src: 'assets/pos-reports.png',  title: 'Sales Reports, CSV Export & Commission Breakdown' },
+          { src: 'assets/pos-users.png',    title: 'Role-Based Access Control (Superadmin, Admin, Cashier)' }
+        ]
+      },
+      mtapo: {
+        label: 'MT. APO • SCREEN TOUR',
+        subtitle: 'Web-Based Mt. Apo Tour Reservation System',
+        alt: 'Mt. Apo Tour Reservation System',
+        prototype: 'https://www.figma.com/proto/SBjsOncnBGLCncfsWYR0Ne/Mt-Apo-Tour-Reservation-Prototype?node-id=0-1&p=f&t=FZZzVSW5ACxFpTzH-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A3',
+        screens: [
+          { src: 'assets/mt-apo-preview.png', title: 'Tour Organizer Operations & Match Review Dashboard' },
+          { src: 'assets/mt-apo-landing.png', title: "Arn'z Mountain Tour Portal & Onboarding" },
+          { src: 'assets/mt-apo-climber.png', title: 'Climber Dashboard & 2027 Climbing Schedule' },
+          { src: 'assets/mt-apo-admin.png',   title: 'System Administration, Packages & Trail Routes' }
+        ]
+      },
+      lto: {
+        label: 'LTO LTMS • SCREEN TOUR',
+        subtitle: 'LTO LTMS Portal UI/UX Redesign',
+        alt: 'LTO LTMS Portal',
+        prototype: 'https://www.figma.com/proto/H0VaBSIfs1XYtqycVtTJpR/LTO?node-id=97-20&starting-point-node-id=97%3A20',
+        screens: [
+          { src: 'assets/lto-dashboard.png', title: 'Dashboard Overview & Application Tracker' },
+          { src: 'assets/lto-login.png',     title: 'LTMS Gatepass Sign-In & Office Advisory' },
+          { src: 'assets/lto-register.png',  title: '5-Step License Renewal Application Flow' }
+        ]
+      }
+    };
+
+    const posLightbox = document.getElementById('posLightbox');
+    const posLightboxImage = document.getElementById('posLightboxImage');
+    const posLightboxTitle = document.getElementById('posLightboxTitle');
+    const posLightboxCounter = document.getElementById('posLightboxCounter');
+    const posLightboxDots = document.getElementById('posLightboxDots');
+    const screensLightboxLabel = document.getElementById('screensLightboxLabel');
+    const screensLightboxSubtitle = document.getElementById('screensLightboxSubtitle');
+    let posLightboxIndex = 0;
+    let activeScreensGallery = lightboxGalleries.pos;
+
+    function buildPosDots() {
+      const screens = activeScreensGallery.screens;
+      posLightboxDots.innerHTML = '';
+      screens.forEach((screen, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to screen ${idx + 1}: ${screen.title}`);
+        dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === posLightboxIndex ? 'w-7 theme-cta' : 'w-2 bg-zinc-500/40'}`;
+        dot.addEventListener('click', () => showPosScreen(idx));
+        posLightboxDots.appendChild(dot);
+      });
+    }
+
+    function renderPosScreen(animate) {
+      const gallery = activeScreensGallery;
+      const screens = gallery.screens;
+      const screen = screens[posLightboxIndex];
+      screensLightboxLabel.textContent = gallery.label;
+      screensLightboxSubtitle.textContent = gallery.subtitle;
+      posLightboxTitle.textContent = screen.title;
+      posLightboxCounter.textContent = `${String(posLightboxIndex + 1).padStart(2, '0')} / ${String(screens.length).padStart(2, '0')}`;
+      buildPosDots();
+
+      if (animate) {
+        posLightboxImage.classList.add('is-changing');
+        setTimeout(() => {
+          posLightboxImage.src = screen.src;
+          posLightboxImage.alt = `${gallery.alt} — ${screen.title}`;
+          posLightboxImage.classList.remove('is-changing');
+        }, 140);
+      } else {
+        posLightboxImage.src = screen.src;
+        posLightboxImage.alt = `${gallery.alt} — ${screen.title}`;
+      }
+    }
+
+    function showPosScreen(idx) {
+      const total = activeScreensGallery.screens.length;
+      posLightboxIndex = (idx + total) % total;
+      renderPosScreen(true);
+    }
+
+    function openScreensLightbox(galleryKey, idx = 0) {
+      const gallery = lightboxGalleries[galleryKey];
+      if (!gallery) return;
+      activeScreensGallery = gallery;
+      const total = gallery.screens.length;
+      posLightboxIndex = ((idx % total) + total) % total;
+      renderPosScreen(false);
+      posLightbox.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function openPosLightbox(idx = 0) { openScreensLightbox('pos', idx); }
+    function openMtApoLightbox(idx = 0) { openScreensLightbox('mtapo', idx); }
+    function openLtoLightbox(idx = 0) { openScreensLightbox('lto', idx); }
+
+    function closePosLightbox() {
+      posLightbox.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('posLightboxClose').addEventListener('click', closePosLightbox);
+    document.getElementById('posLightboxPrev').addEventListener('click', () => showPosScreen(posLightboxIndex - 1));
+    document.getElementById('posLightboxNext').addEventListener('click', () => showPosScreen(posLightboxIndex + 1));
+
+    posLightbox.addEventListener('click', (e) => {
+      if (e.target === posLightbox) closePosLightbox();
+    });
+
+    // Expose for inline onclick handlers inside injected card markup
+    window.openPosLightbox = openPosLightbox;
+    window.openMtApoLightbox = openMtApoLightbox;
+    window.openLtoLightbox = openLtoLightbox;
+
+    // Keyboard Escape closes overlays/modals; arrows navigate the lightbox
+    document.addEventListener('keydown', (e) => {
+      const isPosOpen = !posLightbox.classList.contains('hidden');
+      if (isPosOpen && e.key === 'ArrowLeft') { showPosScreen(posLightboxIndex - 1); return; }
+      if (isPosOpen && e.key === 'ArrowRight') { showPosScreen(posLightboxIndex + 1); return; }
+      if (e.key === 'Escape') {
+        if (isPosOpen) { closePosLightbox(); return; }
+        universalModal.classList.add('hidden');
+        closeArchiveOverlay();
+      }
+    });
   </script>
 </body>
 </html>
