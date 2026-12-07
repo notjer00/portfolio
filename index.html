@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeremy M. Nemenzo — Web &amp; Backend Developer</title>
-  <meta name="description" content="Portfolio of Jeremy M. Nemenzo, 3rd-year BSIT student at Davao del Sur State College building Laravel, React, and MySQL web applications." />
+  <title>Jeremy M. Nemenzo — Full-Stack Web &amp; Backend Developer</title>
+  <meta name="description" content="Portfolio of Jeremy M. Nemenzo — 3rd-year BSIT student at Davao del Sur State College building Laravel, React, MySQL, and machine learning systems." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2315803d'/><circle cx='16' cy='16' r='5' fill='%23faf9f6'/></svg>" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,22 +22,27 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#ai-data">AI &amp; Data</a>
+        <a href="#about">Education</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        Menu
-      </button>
+      <div class="header-cta">
+        <!-- SWAP: Place your PDF resume in assets/Jeremy-Nemenzo-CV.pdf -->
+        <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Resume / CV</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+      </div>
     </div>
 
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
       <div class="container mobile-drawer-inner">
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#ai-data">AI &amp; Data</a>
+        <a href="#about">Education</a>
         <a href="#stack">Stack</a>
         <a href="#contact">Contact</a>
+        <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer">Download Resume / CV</a>
       </div>
     </nav>
   </header>
@@ -53,62 +58,95 @@
         <div class="hero-copy">
           <p class="eyebrow">BSIT 3rd Year · Davao del Sur State College</p>
           <h1 class="hero-title">Jeremy M. Nemenzo</h1>
-          <p class="hero-role">Web &amp; Backend Developer based in Digos City, Philippines</p>
+          <p class="hero-role">Full-Stack Web &amp; Backend Developer · Digos City, Davao del Sur</p>
           <p class="hero-bio">
-            I design and build database-driven web applications using Laravel, React, and MySQL—focusing on practical systems for local businesses, from retail POS and inventory engines to K-Means joiner grouping for Mt. Apo tour operations.
+            I design and build database-driven web applications with Laravel, React, Inertia.js, and MySQL—focusing on operational systems for local organizations, from retail POS and inventory management to K-Means joiner grouping for Mt. Apo tour operations.
           </p>
 
           <div class="hero-links">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="text-link">GitHub &rarr;</a>
-            <a href="mailto:nemenzojeremyy@gmail.com" class="text-link">Email &rarr;</a>
+            <a href="#projects" class="btn btn-primary">View Linked Projects</a>
+            <!-- SWAP: Link your PDF CV in assets/Jeremy-Nemenzo-CV.pdf -->
+            <a href="assets/Jeremy-Nemenzo-CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download CV (PDF)</a>
+            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="text-link">GitHub (@notjer00) &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED PROJECTS (ALTERNATING TWO-COLUMN ROWS) -->
+    <!-- SECTION 01: PROJECTS & REHANG INDEX -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Selected Work</p>
-          <h2 class="section-title">Featured Projects &amp; Prototypes</h2>
+          <p class="eyebrow">01 / Selected Work</p>
+          <h2 class="section-title">Functional Systems &amp; Interactive Prototypes</h2>
         </div>
 
+        <!-- REHANG Evaluator Quick-Access Table -->
+        <div class="index-wrapper">
+          <div class="index-header">
+            <span>REHANG Portfolio Submission Index</span>
+            <span>All entries linked to active prototypes or hosted apps</span>
+          </div>
+          <div class="table-scroll">
+            <table class="index-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Classification</th>
+                  <th>Core Stack</th>
+                  <th>Direct Access</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mt. Apo Tour Reservation &amp; K-Means System</strong></td>
+                  <td><span class="badge badge-pending">Proposed Capstone (Pending)</span></td>
+                  <td>Laravel · MySQL · K-Means</td>
+                  <td><a href="#project-capstone" class="table-link">Inspect &amp; Launch &darr;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>POS &amp; Inventory Management System</strong></td>
+                  <td><span class="badge badge-live">Functional Web System</span></td>
+                  <td>Laravel 13 · React · Inertia.js</td>
+                  <td><a href="#project-pos" class="table-link">Inspect &amp; Launch &darr;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>LTO LTMS Portal UI/UX Redesign</strong></td>
+                  <td><span class="badge badge-proto">Interactive Prototype</span></td>
+                  <td>Figma · UI/UX Design</td>
+                  <td><a href="#project-lto" class="table-link">Inspect &amp; Launch &darr;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Core Banking Transaction System</strong></td>
+                  <td><span class="badge badge-live">Functional Web System</span></td>
+                  <td>PHP · Laravel · MySQL</td>
+                  <td><a href="#project-bank" class="table-link">Inspect &amp; Launch &darr;</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Arn'z Mountain Tour Inquiry Chatbot</strong></td>
+                  <td><span class="badge badge-proto">Interactive Prototype</span></td>
+                  <td>Botpress · Knowledge Base</td>
+                  <td><a href="#ai-data" class="table-link">Inspect &amp; Launch &darr;</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DETAILED ALTERNATING PROJECT CASE STUDIES -->
         <div class="project-list">
 
-          <!-- ROW 1: Media Left, Details Right -->
-          <article class="project-row">
+          <!-- CASE STUDY 1: MT. APO CAPSTONE (PENDING) -->
+          <article class="project-row" id="project-capstone">
             <div class="project-media">
               <div class="browser-card">
                 <div class="browser-chrome">
                   <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">arnz-mountain-tour.capstone</span>
+                  <span class="browser-title">arnz-mountain-tour.vercel.app</span>
                 </div>
-                <!-- Replace this UI preview block with <img src="assets/mt-apo.png" alt="Mt. Apo Tour Reservation System" /> once you capture a screenshot -->
-                <div class="ui-preview">
-                  <div class="ui-preview-header">
-                    <div>
-                      <span class="ui-kicker">Arn'z Mountain Tour · Kapatagan</span>
-                      <strong>K-Means Joiner Grouping</strong>
-                    </div>
-                    <span class="ui-pill-amber">Pending Defense</span>
-                  </div>
-                  <div class="ui-metrics">
-                    <div class="ui-metric">
-                      <span>Clustering Features</span>
-                      <strong>Date · Party Size · Flexibility</strong>
-                    </div>
-                    <div class="ui-metric">
-                      <span>Inquiry Bot</span>
-                      <strong>Botpress Active</strong>
-                    </div>
-                  </div>
-                  <div class="ui-table-mock">
-                    <div class="ui-tr"><span>Batch A · Dec 14–16</span><span>4 Joiners Grouped</span></div>
-                    <div class="ui-tr"><span>Batch B · Dec 20–22</span><span>5 Joiners Grouped</span></div>
-                    <div class="ui-tr"><span>Batch C · Dec 27–29</span><span>3 Joiners Grouped</span></div>
-                  </div>
+                <!-- SWAP: Save screenshot as assets/mt-apo-preview.png -->
+                <div class="media-slot" data-label="Drop screenshot at assets/mt-apo-preview.png">
+                  <img src="assets/mt-apo-preview.png" alt="Mt. Apo Tour Reservation and K-Means Joiner Grouping System" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
                 </div>
               </div>
             </div>
@@ -120,35 +158,44 @@
               </div>
               <h3 class="project-title">Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping System</h3>
               <p class="project-desc">
-                Web-based booking and decision-support system built for <strong>Arn'z Mountain Tour</strong> in Kapatagan, Digos City. Uses K-Means clustering on preferred climb dates, party sizes, and date flexibility to group solo hikers and small parties into balanced schedules, paired with a Botpress customer-inquiry chatbot.
+                Web-based reservation and decision-support platform developed with capstone partner <strong>Melque John Cavan</strong> for <strong>Arn'z Mountain Tour</strong> (Sherill Macaneras) in Kapatagan and Digos City. Replaces manual message-thread booking logs with structured reservation tracking and K-Means clustering to organize joiner climbers into balanced tour schedules.
               </p>
+
+              <ul class="case-points">
+                <li><strong>K-Means Joiner Clustering:</strong> Groups solo hikers and small parties into coordinated climb batches based on schedule parameters.</li>
+                <li><strong>Single-Organizer Operations:</strong> Unified Tour Organizer workspace for package rates, climb schedules, payment tracking, and climber document verification.</li>
+                <li><strong>Administrative Reporting:</strong> Generates booking summaries and pending tour monitoring logs for Kapatagan climb operations.</li>
+              </ul>
 
               <div class="tag-group">
                 <span class="tag">Laravel</span>
                 <span class="tag">MySQL</span>
-                <span class="tag">Python / K-Means</span>
-                <span class="tag">Botpress</span>
+                <span class="tag">K-Means Clustering</span>
+                <span class="tag">UI/UX Prototype</span>
               </div>
 
               <div class="button-row">
-                <!-- Replace with your playable Figma prototype link or hosted preview URL -->
-                <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Prototype
+                <!-- SWAP: Replace href with your Vercel prototype URL or Figma /proto/ link -->
+                <a href="https://arnz-mountain-tour.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open Interactive Prototype
                 </a>
-                <a href="#contact" class="text-link">Request Demo &rarr;</a>
+                <!-- SWAP: Link your Botpress chatbot or secondary walkthrough -->
+                <a href="#ai-data" class="text-link">Test Tour Inquiry Bot &rarr;</a>
               </div>
             </div>
           </article>
 
-          <!-- ROW 2: Details Left, Media Right -->
-          <article class="project-row project-row-reverse">
+          <!-- CASE STUDY 2: POS & INVENTORY SYSTEM -->
+          <article class="project-row project-row-reverse" id="project-pos">
             <div class="project-media">
               <div class="browser-card">
                 <div class="browser-chrome">
                   <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">tribu-pakaras-pos.app</span>
+                  <span class="browser-title">pos-system.up.railway.app</span>
                 </div>
-                <img src="assets/pos-mockup.png" alt="Tribu Pakaras POS & Inventory System Dashboard" loading="lazy" />
+                <div class="media-slot" data-label="Drop screenshot at assets/pos-mockup.png">
+                  <img src="assets/pos-mockup.png" alt="POS and Inventory Management System Dashboard" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+                </div>
               </div>
             </div>
 
@@ -157,64 +204,53 @@
                 <span class="badge badge-live">Functional Web System</span>
                 <span class="year">2026</span>
               </div>
-              <h3 class="project-title">Tribu Pakaras POS &amp; Inventory System</h3>
+              <h3 class="project-title">Point of Sale (POS) &amp; Inventory Management System</h3>
               <p class="project-desc">
-                Full-stack point-of-sale and variant-based inventory system built to replace manual spreadsheets for a local apparel store. Features role-based access for admins and cashiers, stock tracking across color/fit/size variants, receipt generation, and staff commission logs.
+                Full-stack retail POS and stock control system built to replace manual spreadsheet tracking with real-time checkout processing, barcode/SKU scanning, and automated staff commission logging.
               </p>
 
+              <ul class="case-points">
+                <li><strong>Three-Tier Role Access:</strong> Dedicated permissions and interfaces for <strong>Superadmin</strong>, <strong>Admin</strong>, and <strong>Cashier</strong> accounts.</li>
+                <li><strong>Barcode &amp; Variant Inventory:</strong> Supports barcode/SKU lookup, product attribute variants, and stock level monitoring.</li>
+                <li><strong>Sales &amp; Commission Analytics:</strong> Tracks daily checkout receipts, revenue summaries, and per-staff sales commissions.</li>
+              </ul>
+
+              <!-- SWAP: Update with your actual seeded Railway/InfinityFree test account -->
               <div class="demo-box">
-                <span>Evaluator Login:</span> <code>admin@demo.com</code> / <code>password</code>
+                <span>Evaluator Login:</span> <code>superadmin@pos.test</code> / <code>password</code>
               </div>
 
               <div class="tag-group">
                 <span class="tag">Laravel 13</span>
                 <span class="tag">React</span>
                 <span class="tag">Inertia.js</span>
+                <span class="tag">Tailwind CSS</span>
                 <span class="tag">MySQL</span>
               </div>
 
               <div class="button-row">
-                <!-- Replace with your live Railway / InfinityFree URL once deployed -->
-                <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Live Demo
+                <!-- SWAP: Replace href with your live Railway or InfinityFree URL -->
+                <a href="https://pos-system.up.railway.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open Live System
                 </a>
                 <a href="https://github.com/notjer00/pos-system" target="_blank" rel="noopener noreferrer" class="text-link">
-                  Source Code &rarr;
+                  Source Code (GitHub) &rarr;
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- ROW 3: Media Left, Details Right -->
-          <article class="project-row">
+          <!-- CASE STUDY 3: LTO LTMS REDESIGN -->
+          <article class="project-row" id="project-lto">
             <div class="project-media">
               <div class="browser-card">
                 <div class="browser-chrome">
                   <span class="dot"></span><span class="dot"></span><span class="dot"></span>
                   <span class="browser-title">figma.com/proto/lto-ltms-redesign</span>
                 </div>
-                <div class="ui-preview">
-                  <div class="ui-preview-header">
-                    <div>
-                      <span class="ui-kicker">UI/UX Case Study · Figma</span>
-                      <strong>LTO LTMS Portal Redesign</strong>
-                    </div>
-                    <span class="ui-pill-green">Interactive Flow</span>
-                  </div>
-                  <div class="ui-metrics">
-                    <div class="ui-metric">
-                      <span>Primary Flow</span>
-                      <strong>License Renewal &amp; Exam</strong>
-                    </div>
-                    <div class="ui-metric">
-                      <span>Secondary Flow</span>
-                      <strong>Vehicle Registration</strong>
-                    </div>
-                  </div>
-                  <div class="ui-table-mock">
-                    <div class="ui-tr"><span>01. Unified Citizen Dashboard</span><span>Status &amp; Appointments</span></div>
-                    <div class="ui-tr"><span>02. Step-by-Step Application</span><span>Clear Document Checklist</span></div>
-                  </div>
+                <!-- SWAP: Save Figma screen export as assets/lto-preview.png -->
+                <div class="media-slot" data-label="Drop screenshot at assets/lto-preview.png">
+                  <img src="assets/lto-preview.png" alt="LTO LTMS Portal UI/UX Redesign Prototype" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
                 </div>
               </div>
             </div>
@@ -224,10 +260,15 @@
                 <span class="badge badge-proto">Interactive UI/UX Prototype</span>
                 <span class="year">2026</span>
               </div>
-              <h3 class="project-title">LTO LTMS Portal Redesign</h3>
+              <h3 class="project-title">LTO LTMS Portal UI/UX Redesign</h3>
               <p class="project-desc">
-                Interactive Figma interface redesign of the Land Transportation Management System (LTMS) portal, streamlining navigation hierarchy, appointment booking, and status visibility for driver's license and vehicle registration services.
+                Multi-screen interactive Figma prototype reimagining the Land Transportation Management System (LTMS) citizen portal to simplify navigation across driver's license applications, renewals, and vehicle registration workflows.
               </p>
+
+              <ul class="case-points">
+                <li><strong>Streamlined Information Architecture:</strong> Reorganizes dense government portal menus into clear task-driven cards and status trackers.</li>
+                <li><strong>Guided Transaction Flows:</strong> Interactive screen transitions covering appointment scheduling, requirement checklists, and profile verification.</li>
+              </ul>
 
               <div class="tag-group">
                 <span class="tag">Figma</span>
@@ -236,44 +277,25 @@
               </div>
 
               <div class="button-row">
-                <!-- Paste your playable Figma /proto/ URL here -->
-                <a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Open Prototype
+                <!-- SWAP: Replace href with your playable Figma /proto/ share link -->
+                <a href="https://www.figma.com/proto/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open Figma Prototype
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- ROW 4: Details Left, Media Right -->
-          <article class="project-row project-row-reverse">
+          <!-- CASE STUDY 4: BANK SYSTEM -->
+          <article class="project-row project-row-reverse" id="project-bank">
             <div class="project-media">
               <div class="browser-card">
                 <div class="browser-chrome">
                   <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-                  <span class="browser-title">core-banking-system.local</span>
+                  <span class="browser-title">core-bank-system.app</span>
                 </div>
-                <div class="ui-preview">
-                  <div class="ui-preview-header">
-                    <div>
-                      <span class="ui-kicker">Relational Ledger · Laravel &amp; MySQL</span>
-                      <strong>Core Banking Transaction System</strong>
-                    </div>
-                    <span class="ui-pill-green">ACID Logs</span>
-                  </div>
-                  <div class="ui-metrics">
-                    <div class="ui-metric">
-                      <span>Operations</span>
-                      <strong>Deposit · Withdraw · Transfer</strong>
-                    </div>
-                    <div class="ui-metric">
-                      <span>Audit Trail</span>
-                      <strong>Timestamped Ledger</strong>
-                    </div>
-                  </div>
-                  <div class="ui-table-mock">
-                    <div class="ui-tr"><span>TXN-1042 · Fund Transfer</span><span>Completed</span></div>
-                    <div class="ui-tr"><span>TXN-1041 · Account Deposit</span><span>Verified</span></div>
-                  </div>
+                <!-- SWAP: Save screenshot as assets/bank-preview.png -->
+                <div class="media-slot" data-label="Drop screenshot at assets/bank-preview.png">
+                  <img src="assets/bank-preview.png" alt="Core Banking Transaction System" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
                 </div>
               </div>
             </div>
@@ -285,20 +307,24 @@
               </div>
               <h3 class="project-title">Core Banking Transaction System</h3>
               <p class="project-desc">
-                Transactional web application supporting customer account management, deposits, withdrawals, peer-to-peer fund transfers, and verifiable transaction audit histories with server-side balance validation.
+                Database-backed financial transaction system handling customer account records, deposits, withdrawals, inter-account transfers, and timestamped ledger histories with strict server-side balance validation.
               </p>
+
+              <ul class="case-points">
+                <li><strong>Account &amp; Balance Integrity:</strong> Validates sufficient funds, prevents negative transfers, and records every ledger movement.</li>
+                <li><strong>Audit History:</strong> Displays filterable deposit, withdrawal, and transfer logs per customer account.</li>
+              </ul>
 
               <div class="tag-group">
                 <span class="tag">PHP</span>
                 <span class="tag">Laravel</span>
                 <span class="tag">MySQL</span>
-                <span class="tag">Bootstrap / Tailwind</span>
               </div>
 
               <div class="button-row">
-                <!-- Replace with live URL if hosted, or link directly to repository -->
+                <!-- SWAP: Replace href with your hosted Bank System URL or GitHub repo -->
                 <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  View Project
+                  Open Live Demo
                 </a>
                 <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="text-link">
                   GitHub Profile &rarr;
@@ -311,34 +337,97 @@
       </div>
     </section>
 
-    <!-- ABOUT & EDUCATION -->
+    <!-- SECTION 02: APPLIED AI, DATA & AUTOMATION -->
+    <section class="section" id="ai-data">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 / Applied AI &amp; Data</p>
+          <h2 class="section-title">Chatbots &amp; Machine Learning Workflows</h2>
+        </div>
+
+        <div class="two-col-cards">
+          <!-- Botpress Chatbot -->
+          <div class="paper-card flex-card">
+            <div>
+              <div class="meta-line">
+                <span class="badge badge-proto">Live Chatbot Prototype</span>
+                <span class="year">Dec 2026</span>
+              </div>
+              <h3 class="card-heading">Arn'z Mountain Tour Inquiry Assistant</h3>
+              <p class="card-body">
+                Conversational customer-support prototype built in <strong>Botpress</strong> for Mt. Apo tour inquiries. Configured with structured knowledge bases covering package rates, trail inclusions, itinerary schedules, and pre-climb gear checklists to automate repetitive organizer FAQs.
+              </p>
+              <div class="tag-group" style="margin-top: 1.1rem;">
+                <span class="tag">Botpress</span>
+                <span class="tag">Knowledge Base Design</span>
+                <span class="tag">Tour Automation</span>
+              </div>
+            </div>
+            <div class="button-row">
+              <!-- SWAP: Paste your shareable Botpress webchat URL here -->
+              <a href="https://cdn.botpress.cloud/webchat/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Test Live Chatbot
+              </a>
+            </div>
+          </div>
+
+          <!-- German Credit ML Study -->
+          <div class="paper-card flex-card">
+            <div>
+              <div class="meta-line">
+                <span class="badge badge-live">ITEL 601 ML Lab</span>
+                <span class="year">Oct 2026</span>
+              </div>
+              <h3 class="card-heading">Credit Risk Classification (German Credit Dataset)</h3>
+              <p class="card-body">
+                End-to-end supervised machine learning pipeline implemented in <strong>Google Colab</strong> using <strong>Python</strong>, <strong>Pandas</strong>, and <strong>Scikit-learn</strong>. Preprocessed borrower attributes and benchmarked <strong>Logistic Regression</strong>, <strong>Decision Tree</strong>, and <strong>Random Forest</strong> classifiers to evaluate credit default risk.
+              </p>
+              <div class="tag-group" style="margin-top: 1.1rem;">
+                <span class="tag">Python</span>
+                <span class="tag">Pandas</span>
+                <span class="tag">Scikit-learn</span>
+                <span class="tag">Google Colab</span>
+              </div>
+            </div>
+            <div class="button-row">
+              <!-- SWAP: Paste your Google Colab share link or GitHub notebook URL here -->
+              <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                View Colab Notebook &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: EDUCATION & ENGINEERING WORKFLOW -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Background</p>
-          <h2 class="section-title">Education &amp; Engineering Focus</h2>
+          <p class="eyebrow">03 / Background</p>
+          <h2 class="section-title">Education &amp; Engineering Approach</h2>
         </div>
 
         <div class="two-col-cards">
           <div class="paper-card">
-            <h3 class="card-heading">How I Build</h3>
+            <h3 class="card-heading">Development Workflow</h3>
             <p class="card-body">
-              I am a 3rd-year Bachelor of Science in Information Technology (BSIT) student at <strong>Davao del Sur State College</strong>. Rather than stopping at static mockups, I focus on complete system architecture—designing normalized MySQL schemas, writing clean Laravel controllers and validation rules, and connecting responsive frontends.
+              I am a 3rd-year Bachelor of Science in Information Technology (BSIT) student at <strong>Davao del Sur State College</strong>. My focus is building complete, maintainable web applications—from designing normalized relational schemas in <strong>MySQL Workbench</strong> to developing backend logic in <strong>Laravel Herd</strong> and interactive interfaces in <strong>React</strong> and <strong>Tailwind CSS</strong>.
             </p>
             <p class="card-body" style="margin-top: 0.9rem;">
-              Alongside full-stack web development, I work with supervised machine learning and clustering workflows in Python (Pandas and Scikit-learn) and conversational automation using Botpress.
+              For UI/UX planning, I wireframe and prototype multi-screen user flows in <strong>Figma</strong> before writing application code, and use <strong>Git/GitHub</strong> for version control across team and solo repositories.
             </p>
           </div>
 
           <div class="paper-card">
-            <h3 class="card-heading">Academic Milestones</h3>
+            <h3 class="card-heading">Education &amp; Academic Milestones</h3>
             <div class="milestone-list">
               <div class="milestone">
                 <div class="milestone-top">
                   <strong>BS in Information Technology (3rd Year)</strong>
                   <span>2023 – Present</span>
                 </div>
-                <p>Davao del Sur State College · Developing the Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping capstone.</p>
+                <p>Davao del Sur State College (DSSC) · Digos City. Currently developing the Mt. Apo Tour Reservation &amp; K-Means Joiner Grouping capstone system.</p>
               </div>
 
               <div class="milestone">
@@ -346,15 +435,23 @@
                   <strong>Systems Architecture &amp; MIS Design</strong>
                   <span>Apr 2025</span>
                 </div>
-                <p>Modeled entity-relationship diagrams (ERDs), conceptual frameworks, and data flow diagrams for business systems.</p>
+                <p>Designed conceptual frameworks, entity-relationship diagrams (ERDs), and data flow models for business management systems.</p>
               </div>
 
               <div class="milestone">
                 <div class="milestone-top">
-                  <strong>Network Infrastructure Labs</strong>
+                  <strong>Network Infrastructure Labs (IT 623)</strong>
                   <span>2025</span>
                 </div>
                 <p>Configured inter-VLAN routing, DHCP servers, and relay agents using Cisco Packet Tracer.</p>
+              </div>
+
+              <div class="milestone">
+                <div class="milestone-top">
+                  <strong>Senior High School</strong>
+                  <span>Graduated</span>
+                </div>
+                <p>Polytechnic College of Davao del Sur · Digos City.</p>
               </div>
             </div>
           </div>
@@ -362,12 +459,12 @@
       </div>
     </section>
 
-    <!-- TECHNICAL STACK -->
+    <!-- SECTION 04: TECHNICAL STACK -->
     <section class="section" id="stack">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Capabilities</p>
-          <h2 class="section-title">Technical Stack</h2>
+          <p class="eyebrow">04 / Capabilities</p>
+          <h2 class="section-title">Technical Stack &amp; Environment</h2>
         </div>
 
         <div class="three-col-cards">
@@ -379,11 +476,12 @@
               <span class="tag">MySQL</span>
               <span class="tag">SQLite</span>
               <span class="tag">REST APIs</span>
+              <span class="tag">MySQL Workbench</span>
             </div>
           </div>
 
           <div class="paper-card">
-            <h3 class="card-heading">Frontend &amp; Interface</h3>
+            <h3 class="card-heading">Frontend &amp; Design</h3>
             <div class="tag-group" style="margin-bottom: 0;">
               <span class="tag">HTML5 &amp; CSS3</span>
               <span class="tag">JavaScript</span>
@@ -391,17 +489,19 @@
               <span class="tag">Inertia.js</span>
               <span class="tag">Livewire</span>
               <span class="tag">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
               <span class="tag">Figma</span>
             </div>
           </div>
 
           <div class="paper-card">
-            <h3 class="card-heading">Data &amp; Tooling</h3>
+            <h3 class="card-heading">Data, AI &amp; Dev Tools</h3>
             <div class="tag-group" style="margin-bottom: 0;">
               <span class="tag">Python (Pandas / Scikit-learn)</span>
+              <span class="tag">Google Colab</span>
               <span class="tag">Botpress</span>
+              <span class="tag">Laravel Herd</span>
               <span class="tag">Git &amp; GitHub</span>
-              <span class="tag">Docker</span>
               <span class="tag">VS Code</span>
             </div>
           </div>
@@ -409,19 +509,19 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- SECTION 05: CONTACT -->
     <section class="section section-contact" id="contact">
       <div class="container">
         <div class="contact-panel">
           <div>
-            <p class="eyebrow">Contact</p>
-            <h2 class="section-title">Let's work together</h2>
-            <p class="contact-sub">Open to OJT placements, web system projects, and technical collaborations.</p>
+            <p class="eyebrow">05 / Contact</p>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="contact-sub">Open to OJT placements, web system projects, and technical collaborations in Digos City or remote.</p>
           </div>
 
           <div class="contact-actions">
             <a href="mailto:nemenzojeremyy@gmail.com" class="btn btn-primary">nemenzojeremyy@gmail.com</a>
-            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+            <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub (@notjer00)</a>
             <a href="https://www.facebook.com/jeremy.nemenzo.16" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
             <a href="https://www.instagram.com/jeremynemenzo/?hl=en" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
           </div>
