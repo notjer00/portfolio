@@ -1482,3 +1482,73 @@ html.light .lightbox-nav {
 @media (prefers-reduced-motion: reduce) {
   .chat-typing span { animation: none; }
 }
+
+/* ========================================
+   CIRCULAR RADIAL THEME WIPE (View Transitions)
+   ======================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* ========================================
+   INFINITE OUTLINED HERO MARQUEE
+   ======================================== */
+.marquee-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke-color);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  user-select: none;
+  transition: -webkit-text-stroke 0.45s ease;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.hero-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ========================================
+   SCROLL-TRIGGERED TYPEWRITER HEADINGS
+   ======================================== */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  background-color: currentColor;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  animation: blinkCursor 1s steps(1) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .typing-cursor {
+    animation: none;
+  }
+}

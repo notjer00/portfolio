@@ -163,11 +163,18 @@
     .animate-marquee {
       display: flex;
       width: max-content;
+      will-change: transform;
       animation: marqueeScroll 34s linear infinite;
     }
 
     .hero-wrapper:hover .animate-marquee {
       animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee {
+        animation: none;
+      }
     }
 
     /* Blinking Typing Cursor */
@@ -183,6 +190,27 @@
       margin-left: 4px;
       vertical-align: -0.08em;
       animation: blinkCursor 1s infinite;
+    }
+
+    /* Circular radial theme wipe (View Transitions API) */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+
+    ::view-transition-new(root) {
+      z-index: 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .typing-cursor {
+        animation: none;
+      }
     }
 
     /* Vertical rotated micro-label */
@@ -493,13 +521,13 @@
   <section id="top" class="hero-wrapper relative min-h-screen w-full flex flex-col justify-end items-center overflow-hidden pt-28">
     
     <!-- Giant Background Outlined Scrolling Marquee -->
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden" aria-hidden="true">
       <div class="animate-marquee whitespace-nowrap">
         <span class="marquee-outline-text text-[21vw] sm:text-[18vw] lg:text-[15.5vw] leading-none pr-10">
-          JEREMY MACANERAS NEMENZO • JEREMY MACANERAS NEMENZO • 
+          MACANERAS NEMENZO • JEREMY • MACANERAS NEMENZO • JEREMY • 
         </span>
         <span class="marquee-outline-text text-[21vw] sm:text-[18vw] lg:text-[15.5vw] leading-none pr-10">
-          JEREMY MACANERAS NEMENZO • JEREMY MACANERAS NEMENZO • 
+          MACANERAS NEMENZO • JEREMY • MACANERAS NEMENZO • JEREMY • 
         </span>
       </div>
     </div>
@@ -1488,9 +1516,70 @@
     const savedTheme = localStorage.getItem('jeremy_portfolio_theme') || 'dark';
     applyTheme(savedTheme);
 
-    themeToggleBtn.addEventListener('click', () => {
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function radialThemeWipe(nextTheme, originX, originY) {
+      const x = originX;
+      const y = originY;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      if (document.startViewTransition && !motionQuery.matches) {
+        const transition = document.startViewTransition(() => applyTheme(nextTheme));
+        transition.ready.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 520,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        });
+        return;
+      }
+
+      if (motionQuery.matches) {
+        applyTheme(nextTheme);
+        return;
+      }
+
+      // Smooth fallback: expanding circular curtain for unsupported browsers
+      const targetBg = nextTheme === 'light' ? '#EDEDEF' : '#121215';
+      const curtain = document.createElement('div');
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.style.cssText =
+        `position:fixed;inset:0;z-index:9999;pointer-events:none;background:${targetBg};` +
+        `clip-path:circle(0px at ${x}px ${y}px);`;
+      document.body.appendChild(curtain);
+
+      const anim = curtain.animate(
+        [
+          { clipPath: `circle(0px at ${x}px ${y}px)` },
+          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` }
+        ],
+        { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+
+      anim.addEventListener('finish', () => {
+        applyTheme(nextTheme);
+        curtain.remove();
+      });
+    }
+
+    themeToggleBtn.addEventListener('click', (event) => {
       const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
-      applyTheme(nextTheme);
+      const rect = themeToggleBtn.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      radialThemeWipe(nextTheme, x, y);
     });
 
     // ==================== 2. MOBILE MENU TOGGLE ====================
@@ -2190,6 +2279,107 @@
         closeArchiveOverlay();
       }
     });
+
+    // ==================== SCROLL-TRIGGERED TYPEWRITER HEADINGS ====================
+    (function initTypewriterHeadings() {
+      const headings = Array.from(document.querySelectorAll('section h2'));
+      if (!headings.length) return;
+
+      const ensureCursor = (heading) => {
+        let cursor = heading.querySelector('.typing-cursor');
+        if (!cursor) {
+          cursor = document.createElement('span');
+          cursor.className = 'typing-cursor';
+          cursor.setAttribute('aria-hidden', 'true');
+          heading.appendChild(cursor);
+        }
+        return cursor;
+      };
+
+      // Reduced motion: show the finished headings immediately.
+      if (motionQuery.matches) {
+        headings.forEach((heading) => {
+          const cursor = ensureCursor(heading);
+          cursor.style.animation = 'none';
+        });
+        return;
+      }
+
+      const setupHeading = (heading) => {
+        const textNodes = [];
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.classList.contains('typing-cursor')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        let node;
+        while ((node = walker.nextNode())) {
+          textNodes.push({ node, full: node.nodeValue.replace(/\s+/g, ' ').trim() });
+          node.nodeValue = '';
+        }
+
+        const cursor = ensureCursor(heading);
+        cursor.style.animation = 'none';
+        cursor.style.opacity = '0';
+
+        heading.__typewriter = {
+          textNodes,
+          cursor,
+          chars: textNodes.reduce((sum, entry) => sum + entry.full.length, 0),
+          started: false
+        };
+      };
+
+      const typeHeading = (heading) => {
+        const state = heading.__typewriter;
+        if (!state || state.started) return;
+        state.started = true;
+
+        const chars = [];
+        state.textNodes.forEach((entry, entryIndex) => {
+          entry.full.split('').forEach((char) => chars.push({ entryIndex, char }));
+        });
+
+        state.cursor.style.animation = '';
+        state.cursor.style.opacity = '';
+
+        let index = 0;
+        const tick = () => {
+          if (index >= chars.length) return;
+          const { entryIndex, char } = chars[index];
+          state.textNodes[entryIndex].node.nodeValue += char;
+          index += 1;
+          const delay = /[.!?•]/.test(char) ? 140 : 36;
+          window.setTimeout(tick, delay);
+        };
+
+        window.setTimeout(tick, 180);
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        headings.forEach(typeHeading);
+        return;
+      }
+
+      const typeObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            typeHeading(entry.target);
+            typeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35, rootMargin: '0px 0px -60px 0px' });
+
+      headings.forEach((heading) => {
+        setupHeading(heading);
+        typeObserver.observe(heading);
+      });
+    })();
   </script>
 </body>
 </html>

@@ -234,4 +234,183 @@
       else if (e.key === 'ArrowRight') show(index + 1);
     });
   }
+
+  // ========================================
+  // CIRCULAR RADIAL THEME-TOGGLE WIPE
+  // ========================================
+  const themeBtn = document.getElementById('themeToggleBtn');
+  if (themeBtn && !themeBtn.dataset.radialWipeBound) {
+    themeBtn.dataset.radialWipeBound = 'true';
+
+    const rootEl = document.documentElement;
+    const sun = document.getElementById('sunIcon');
+    const moon = document.getElementById('moonIcon');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const applyTheme = (theme) => {
+      const isLight = theme === 'light';
+      rootEl.classList.toggle('light', isLight);
+      rootEl.classList.toggle('dark', !isLight);
+      if (sun) sun.classList.toggle('hidden', isLight);
+      if (moon) moon.classList.toggle('hidden', !isLight);
+      try {
+        localStorage.setItem('jeremy_portfolio_theme', theme);
+      } catch (err) {
+        /* ignore storage errors */
+      }
+    };
+
+    const radialWipe = (nextTheme, x, y) => {
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      if (document.startViewTransition && !motionQuery.matches) {
+        const transition = document.startViewTransition(() => applyTheme(nextTheme));
+        transition.ready.then(() => {
+          rootEl.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`
+              ]
+            },
+            {
+              duration: 520,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)'
+            }
+          );
+        });
+        return;
+      }
+
+      if (motionQuery.matches) {
+        applyTheme(nextTheme);
+        return;
+      }
+
+      const targetBg = nextTheme === 'light' ? '#EDEDEF' : '#121215';
+      const curtain = document.createElement('div');
+      curtain.setAttribute('aria-hidden', 'true');
+      curtain.style.cssText =
+        `position:fixed;inset:0;z-index:9999;pointer-events:none;background:${targetBg};` +
+        `clip-path:circle(0px at ${x}px ${y}px);`;
+      document.body.appendChild(curtain);
+
+      const anim = curtain.animate(
+        [
+          { clipPath: `circle(0px at ${x}px ${y}px)` },
+          { clipPath: `circle(${endRadius}px at ${x}px ${y}px)` }
+        ],
+        { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      );
+
+      anim.addEventListener('finish', () => {
+        applyTheme(nextTheme);
+        curtain.remove();
+      });
+    };
+
+    themeBtn.addEventListener('click', (event) => {
+      const nextTheme = rootEl.classList.contains('dark') ? 'light' : 'dark';
+      const rect = themeBtn.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      radialWipe(nextTheme, x, y);
+    });
+  }
+
+  // ========================================
+  // SCROLL-TRIGGERED TYPEWRITER HEADINGS
+  // ========================================
+  const typewriterHeadings = document.querySelectorAll('section h2');
+  if (typewriterHeadings.length) {
+    const ensureCursor = (heading) => {
+      let cursor = heading.querySelector('.typing-cursor');
+      if (!cursor) {
+        cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+        heading.appendChild(cursor);
+      }
+      return cursor;
+    };
+
+    if (prefersReduced) {
+      typewriterHeadings.forEach((heading) => {
+        ensureCursor(heading).style.animation = 'none';
+      });
+    } else {
+      const setupHeading = (heading) => {
+        const textNodes = [];
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.classList.contains('typing-cursor')) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        let node;
+        while ((node = walker.nextNode())) {
+          textNodes.push({ node, full: node.nodeValue.replace(/\s+/g, ' ').trim() });
+          node.nodeValue = '';
+        }
+
+        const cursor = ensureCursor(heading);
+        cursor.style.animation = 'none';
+        cursor.style.opacity = '0';
+
+        heading.__typewriter = { textNodes, cursor, started: false };
+      };
+
+      const typeHeading = (heading) => {
+        const state = heading.__typewriter;
+        if (!state || state.started) return;
+        state.started = true;
+
+        const chars = [];
+        state.textNodes.forEach((entry, entryIndex) => {
+          entry.full.split('').forEach((char) => chars.push({ entryIndex, char }));
+        });
+
+        state.cursor.style.animation = '';
+        state.cursor.style.opacity = '';
+
+        let index = 0;
+        const tick = () => {
+          if (index >= chars.length) return;
+          const { entryIndex, char } = chars[index];
+          state.textNodes[entryIndex].node.nodeValue += char;
+          index += 1;
+          const delay = /[.!?•]/.test(char) ? 140 : 36;
+          window.setTimeout(tick, delay);
+        };
+
+        window.setTimeout(tick, 180);
+      };
+
+      if (!('IntersectionObserver' in window)) {
+        typewriterHeadings.forEach(typeHeading);
+      } else {
+        const typeObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              typeHeading(entry.target);
+              typeObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.35, rootMargin: '0px 0px -60px 0px' });
+
+        typewriterHeadings.forEach((heading) => {
+          setupHeading(heading);
+          typeObserver.observe(heading);
+        });
+      }
+    }
+  }
 })();
