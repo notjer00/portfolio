@@ -275,10 +275,72 @@
       transform: translateY(0);
     }
 
+    .tech-grid .tech-tile {
+      aspect-ratio: 1 / 1;
+      min-height: 52px;
+      min-width: 0;
+      border-radius: 0.9rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    html.dark .tech-grid .tech-tile,
+    html:not(.light) .tech-grid .tech-tile {
+      background-color: #1F1F24;
+      border-color: #35353D;
+    }
+
+    html.light .tech-grid .tech-tile {
+      background-color: #FFFFFF;
+      border-color: #D5D5DE;
+    }
+
+    html.dark .tech-grid .tech-tile:hover,
+    html.dark .tech-grid .tech-tile:focus-visible,
+    html.light .tech-grid .tech-tile:hover,
+    html.light .tech-grid .tech-tile:focus-visible {
+      border-color: var(--tile-accent, #6366f1);
+    }
+
     .tech-tile .tech-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: 12px;
       background: rgba(99, 102, 241, 0.10);
       border-color: rgba(99, 102, 241, 0.22);
       color: var(--tile-accent, #6366f1);
+    }
+
+    .tech-tile .tech-icon svg,
+    .tech-tile .tech-icon i {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.9;
+    }
+
+    .tech-tile .tech-label {
+      font-size: 9px;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    @media (min-width: 640px) {
+      .tech-tile .tech-icon {
+        width: 44px;
+        height: 44px;
+      }
+
+      .tech-tile .tech-icon svg,
+      .tech-tile .tech-icon i {
+        width: 24px;
+        height: 24px;
+      }
+
+      .tech-tile .tech-label {
+        font-size: 10px;
+      }
     }
 
     .tech-tile:hover,
@@ -286,6 +348,7 @@
       transform: translateY(-5px) scale(1.03);
       border-color: rgba(99, 102, 241, 0.55);
       box-shadow: 0 14px 32px -10px rgba(99, 102, 241, 0.45);
+      z-index: 2;
     }
 
     .tech-tile:hover .tech-icon,
@@ -880,7 +943,7 @@
             <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">CORE STACK &amp; TOOLS (16)</span>
             <span id="stackTooltipDisplay" class="font-mono text-[11px] font-medium truncate max-w-[200px] text-right">Hover a tool</span>
           </div>
-          <div id="techGrid" class="grid grid-cols-4 gap-3">
+          <div id="techGrid" class="tech-grid grid grid-cols-4 gap-3">
             <!-- 16 Interactive Tool Tiles populated by JS -->
           </div>
         </div>
@@ -2351,7 +2414,7 @@
         <span class="tech-icon w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform">
           <i data-lucide="${item.icon}" class="w-4 h-4 sm:w-[18px] sm:h-[18px]"></i>
         </span>
-        <span class="font-mono text-[8px] sm:text-[9px] theme-muted truncate w-full text-center leading-tight">${item.name}</span>
+        <span class="tech-label font-mono text-[8px] sm:text-[9px] theme-muted truncate w-full text-center leading-tight">${item.name}</span>
       `;
 
       const showTooltip = () => {
@@ -2380,9 +2443,24 @@
       }, 900);
     };
 
-    if (prefersReduced) {
-      techTiles.forEach(tile => tile.classList.add('is-visible'));
-    } else if ('IntersectionObserver' in window) {
+    const revealAllTilesInstantly = () => {
+      techTiles.forEach((tile) => {
+        tile.style.transitionDelay = '0ms';
+        tile.style.transition = 'none';
+        tile.classList.add('is-visible');
+      });
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          techTiles.forEach((tile) => {
+            tile.style.transition = '';
+          });
+        }, 80);
+      });
+    };
+
+    if (motionQuery.matches || !('IntersectionObserver' in window)) {
+      revealAllTilesInstantly();
+    } else {
       const techObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -2390,11 +2468,24 @@
             techObserver.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
 
-      techTiles.forEach(tile => techObserver.observe(tile));
-    } else {
-      techTiles.forEach(tile => tile.classList.add('is-visible'));
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      techTiles.forEach((tile) => {
+        const rect = tile.getBoundingClientRect();
+        if (rect.top < viewportHeight && rect.bottom > 0) {
+          tile.style.transitionDelay = '0ms';
+          revealTile(tile);
+        } else {
+          techObserver.observe(tile);
+        }
+      });
+
+      window.setTimeout(() => {
+        if (techTiles.some((tile) => !tile.classList.contains('is-visible'))) {
+          revealAllTilesInstantly();
+        }
+      }, 550);
     }
 
     // ==================== 5. INTERACTIVE 3D TILT & FLIP TRAIT CARD ====================
