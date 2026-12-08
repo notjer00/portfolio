@@ -219,9 +219,105 @@
       transform: rotate(180deg);
     }
 
-    /* Overlapping Carousel Transitions */
+    /* 3D Coverflow Carousel */
+    .carousel-stage {
+      perspective: 1800px;
+      perspective-origin: center center;
+      touch-action: pan-y;
+    }
+
     .carousel-card {
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      will-change: transform, opacity;
+      transition:
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        border-color 0.3s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .carousel-card.is-peek {
+      filter: saturate(0.85);
+    }
+
+    .carousel-card.is-peek:hover {
+      opacity: 0.62 !important;
+      box-shadow: 0 26px 60px -20px rgba(0, 0, 0, 0.55);
+    }
+
+    .carousel-card.is-hidden {
+      pointer-events: none;
+    }
+
+    #activeProjectMeta {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #activeProjectMeta.is-swapping {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Interactive 4x4 Tech-Stack Icon Matrix */
+    .tech-tile {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .tech-tile.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tech-tile .tech-icon {
+      background: rgba(99, 102, 241, 0.10);
+      border-color: rgba(99, 102, 241, 0.22);
+      color: var(--tile-accent, #6366f1);
+    }
+
+    .tech-tile:hover,
+    .tech-tile:focus-visible {
+      transform: translateY(-5px) scale(1.03);
+      border-color: rgba(99, 102, 241, 0.55);
+      box-shadow: 0 14px 32px -10px rgba(99, 102, 241, 0.45);
+    }
+
+    .tech-tile:hover .tech-icon,
+    .tech-tile:focus-visible .tech-icon {
+      border-color: var(--tile-accent, #6366f1);
+      box-shadow: 0 0 18px -2px rgba(99, 102, 241, 0.35);
+    }
+
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+      .tech-tile .tech-icon {
+        background: color-mix(in srgb, var(--tile-accent, #6366f1) 15%, transparent);
+        border-color: color-mix(in srgb, var(--tile-accent, #6366f1) 35%, transparent);
+      }
+
+      .tech-tile:hover,
+      .tech-tile:focus-visible {
+        border-color: color-mix(in srgb, var(--tile-accent, #6366f1) 60%, transparent);
+        box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--tile-accent, #6366f1) 50%, transparent);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-card,
+      .tech-tile,
+      #activeProjectMeta {
+        transition: none;
+      }
+
+      .tech-tile {
+        opacity: 1;
+        transform: none;
+      }
     }
 
     /* ELEVATION POS Screenshots Lightbox */
@@ -585,7 +681,7 @@
 
     <!-- Overlapping Perspective Carousel -->
     <div class="relative max-w-5xl mx-auto">
-      <div id="carouselStage" class="relative h-[320px] sm:h-[410px] md:h-[450px] flex items-center justify-center select-none">
+      <div id="carouselStage" tabindex="0" role="list" aria-label="Project coverflow carousel" class="carousel-stage relative h-[340px] sm:h-[420px] md:h-[460px] flex items-center justify-center select-none outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 rounded-3xl">
         <!-- Cards injected & positioned dynamically via JS -->
       </div>
 
@@ -612,10 +708,14 @@
           BSIT Capstone decision-support and tour reservation web application built for Arn'z Mountain Tour, featuring Rule-Based Filtering, K-Means climber grouping, tour organizer dashboard, and booking management.
         </p>
         <div id="activeProjectPills" class="flex flex-wrap items-center justify-center gap-2 mt-4"></div>
-        <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button id="viewProjectDetailBtn" class="theme-cta px-6 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm">
             <span>View Project</span>
             <span>→</span>
+          </button>
+          <button id="viewScreensBtn" class="theme-card border px-6 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all">
+            <span>View Screens</span>
+            <i data-lucide="images" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
@@ -1597,6 +1697,56 @@
     // ==================== 3. WORK GALLERY OVERLAPPING CAROUSEL ====================
     const projectsData = [
       {
+        tag: "FULL-STACK WEB APPLICATION • LARAVEL 13 + REACT",
+        title: "POS & Inventory Management System",
+        description: "Full-stack Point of Sale and Inventory platform (github.com/notjer00/pos-system) built with Laravel 13, React, Inertia.js, Livewire, Tailwind CSS, and MySQL featuring role-based access (Superadmin, Admin, Cashier), barcode/SKU scanning, commission tracking, and sales analytics.",
+        stack: ["Laravel 13", "React", "Inertia.js", "Livewire", "Tailwind CSS", "MySQL"],
+        pills: ["RBAC (3 Roles)", "SKU & Discount Engine", "Commission & CSV Reports"],
+        highlights: [
+          "Granular Role-Based Access Control (Superadmin, Admin, Cashier) securing cashier registers and inventory adjustments.",
+          "Instant Barcode & SKU lookup with real-time stock deduction, low-stock alerts, and receipt generation.",
+          "Staff commission tracking and daily revenue analytics built on Laravel 13, Inertia.js, and MySQL."
+        ],
+        github: "https://github.com/notjer00/pos-system",
+        gallery: "pos",
+        screenCount: 4,
+        renderMockup: () => `
+          <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
+            <img
+              src="assets/pos-preview.png"
+              alt="ELEVATION POS analytics dashboard thumbnail"
+              class="absolute inset-0 w-full h-full object-cover object-top"
+              loading="lazy"
+            />
+            <!-- Readability overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+
+            <!-- Top meta -->
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">ELEVATION POS</span>
+            </div>
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[9px] uppercase tracking-wider text-white/80 bg-white/10 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full">ADMIN VIEW</span>
+
+            <!-- Bottom info + CTA -->
+            <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">ANALYTICS • CHECKOUT • REPORTS</p>
+                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">POS &amp; Inventory Management</p>
+              </div>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); openPosLightbox(0)"
+                class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-sm"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>View Screens (4)</span>
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
         tag: "BSIT CAPSTONE • IN DEVELOPMENT",
         title: "Mt. Apo Tour Reservation System with K-Means Joiner Grouping",
         description: "BSIT Capstone decision-support and tour reservation web application built for Arn'z Mountain Tour (Client: Sherill Macaneras), featuring Rule-Based Filtering, K-Means climber grouping, tour organizer dashboard, and booking management.",
@@ -1608,6 +1758,8 @@
           "Organizer Dashboard streamlines slot reservations, guide assignments, and client manifest tracking for Arn'z Mountain Tour."
         ],
         github: "https://github.com/notjer00",
+        gallery: "mtapo",
+        screenCount: 4,
         renderMockup: () => `
           <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
             <img
@@ -1657,49 +1809,158 @@
         `
       },
       {
-        tag: "FULL-STACK WEB APPLICATION • LARAVEL 13 + REACT",
-        title: "POS & Inventory Management System",
-        description: "Full-stack Point of Sale and Inventory platform (github.com/notjer00/pos-system) built with Laravel 13, React, Inertia.js, Livewire, Tailwind CSS, and MySQL featuring role-based access (Superadmin, Admin, Cashier), barcode/SKU scanning, commission tracking, and sales analytics.",
-        stack: ["Laravel 13", "React", "Inertia.js", "Livewire", "Tailwind CSS", "MySQL"],
-        pills: ["RBAC (3 Roles)", "SKU & Discount Engine", "Commission & CSV Reports"],
+        tag: "UI/UX REDESIGN • FIGMA PROTOTYPE",
+        title: "LTO LTMS Portal UI/UX Redesign",
+        description: "Multi-screen UI/UX redesign of the Land Transportation Management System (LTMS) web portal, featuring a streamlined digital driver's license dashboard, live application tracker, and 5-step renewal flow.",
+        stack: ["Figma", "UI/UX Design", "Design Systems", "Prototyping"],
+        pills: ["Dashboard & Tracker", "5-Step Renewal Flow", "Design System"],
         highlights: [
-          "Granular Role-Based Access Control (Superadmin, Admin, Cashier) securing cashier registers and inventory adjustments.",
-          "Instant Barcode & SKU lookup with real-time stock deduction, low-stock alerts, and receipt generation.",
-          "Staff commission tracking and daily revenue analytics built on Laravel 13, Inertia.js, and MySQL."
+          "Reworked the LTMS portal information architecture into a scannable dashboard with a live application tracker.",
+          "Designed a guided 5-step license renewal flow that reduces form fatigue and clarifies requirements upfront.",
+          "Built a reusable Figma design system with consistent typography, spacing tokens, and interactive prototype states."
         ],
-        github: "https://github.com/notjer00/pos-system",
+        github: "https://github.com/notjer00",
+        gallery: "lto",
+        screenCount: 3,
         renderMockup: () => `
           <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
             <img
-              src="assets/pos-preview.png"
-              alt="ELEVATION POS analytics dashboard thumbnail"
+              src="assets/lto-dashboard.png"
+              alt="LTO LTMS portal dashboard thumbnail"
               class="absolute inset-0 w-full h-full object-cover object-top"
               loading="lazy"
             />
-            <!-- Readability overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
 
-            <!-- Top meta -->
             <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">ELEVATION POS</span>
+              <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">LTMS PORTAL</span>
             </div>
-            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[9px] uppercase tracking-wider text-white/80 bg-white/10 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full">ADMIN VIEW</span>
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[9px] uppercase tracking-wider text-white/80 bg-white/10 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full">UI/UX</span>
 
-            <!-- Bottom info + CTA -->
             <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-3">
               <div class="min-w-0">
-                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">ANALYTICS • CHECKOUT • REPORTS</p>
-                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">POS &amp; Inventory Management</p>
+                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">FIGMA • DESIGN SYSTEM</p>
+                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">LTO LTMS Redesign</p>
+              </div>
+              <div class="shrink-0 flex flex-col items-end gap-2">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openLtoLightbox(0)"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-sm"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  <span>View Screens (3)</span>
+                </button>
+                <a
+                  href="https://www.figma.com/proto/H0VaBSIfs1XYtqycVtTJpR/LTO?node-id=97-20&amp;starting-point-node-id=97%3A20"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 border border-white/70 font-mono text-[10px] uppercase tracking-wider font-semibold transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+                >
+                  <span>Open Prototype</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "GRADE 12 STEM CAPSTONE • HARDWARE",
+        title: "Automatic Object-Sensing Smart Dustbin",
+        description: "Touchless waste management prototype developed at Polytechnic College of Davao del Sur using sonar obstacle detection and microcontroller-driven lid actuation to reduce cross-contamination.",
+        stack: ["Arduino Uno", "C++ (Arduino IDE)", "HC-SR04 Ultrasonic", "SG90 Servo Motor"],
+        pills: ["Touchless Lid", "Sonar Detection", "Microcontroller"],
+        highlights: [
+          "HC-SR04 ultrasonic sensing detects approaching objects and triggers the lid without physical contact.",
+          "SG90 servo actuation opens and closes the lid automatically to minimize cross-contamination.",
+          "Arduino Uno + C++ firmware coordinates distance thresholds, timing, and safe lid motion."
+        ],
+        github: "https://github.com/notjer00",
+        gallery: "dustbin",
+        screenCount: 1,
+        renderMockup: () => `
+          <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none">
+            <img
+              src="assets/smart-dustbin.png"
+              alt="Automatic Object-Sensing Smart Dustbin prototype thumbnail"
+              class="absolute inset-0 w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none"></div>
+
+            <div class="absolute top-3 left-3 sm:top-4 sm:left-4 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-white/70">SMART DUSTBIN</span>
+            </div>
+            <span class="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[9px] uppercase tracking-wider text-white/80 bg-white/10 backdrop-blur-md border border-white/15 px-2 py-0.5 rounded-full">ARDUINO</span>
+
+            <div class="absolute inset-x-0 bottom-0 p-3 sm:p-4 flex items-end justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-mono text-[9px] tracking-[0.2em] uppercase text-white/55">SONAR • SERVO • TOUCHLESS</p>
+                <p class="text-white font-bold text-sm sm:text-base leading-tight mt-0.5">Smart Dustbin Prototype</p>
               </div>
               <button
                 type="button"
-                onclick="event.stopPropagation(); openPosLightbox(0)"
+                onclick="event.stopPropagation(); openDustbinLightbox(0)"
                 class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white text-white hover:text-black border border-white/25 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-sm"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                <span>View Screens (4)</span>
+                <span>View Screens (1)</span>
               </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        tag: "CONVERSATIONAL DESIGN • BOTPRESS",
+        title: "Mt. Apo Tour Inquiry Chatbot",
+        description: "Automated climber inquiry chatbot configured with Mt. Apo tour package rates, inclusions, and pre-climb gear checklists for Arn'z Mountain Tour.",
+        stack: ["Botpress", "Conversational Design", "JSON Flows"],
+        pills: ["Package Rates", "Gear Checklists", "Viber Integration"],
+        highlights: [
+          "Configured Botpress JSON flows for package rates, inclusions, and pre-climb gear questions.",
+          "Designed conversational fallback paths so climbers reach the right answer without dead ends.",
+          "Connected the bot to Viber for instant inquiry handling outside the website."
+        ],
+        github: "https://github.com/notjer00",
+        gallery: null,
+        screenCount: 0,
+        renderMockup: () => `
+          <div class="relative w-full h-full bg-[#0d0d10] overflow-hidden select-none p-3 sm:p-5">
+            <div class="h-full rounded-2xl bg-[#141418] border border-white/10 p-3 sm:p-4 flex flex-col">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                  </span>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/85">Mt. Apo Tour Bot</span>
+                </div>
+                <span class="font-mono text-[9px] uppercase tracking-wider text-white/45">ONLINE</span>
+              </div>
+              <div class="chat-preview flex-1">
+                <div class="chat-bubble chat-bubble-bot">Kumusta! I can help with Mt. Apo package rates, inclusions, and pre-climb gear. What would you like to know?</div>
+                <div class="chat-bubble chat-bubble-user">How much is the 3-day climb package?</div>
+                <div class="chat-bubble chat-bubble-bot">The 3-day Kapatagan-Kidapawan trek starts at PHP 8,500/pax - inclusive of guide, permit, meals &amp; tent. Want the full gear checklist?</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2">
+                <div class="chat-typing" aria-label="Bot is typing">
+                  <span></span><span></span><span></span>
+                </div>
+                <a
+                  href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=5547f070-f085-4b19-a58d-537bb4606057"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 border border-white/70 font-mono text-[10px] uppercase tracking-wider font-semibold transition-all hover:scale-[1.03] active:scale-95 shadow-sm"
+                >
+                  <span>Try Chatbot</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                </a>
+              </div>
             </div>
           </div>
         `
@@ -1708,161 +1969,282 @@
 
     let activeProjectIdx = 0;
     const carouselStage = document.getElementById('carouselStage');
+    carouselStage.dataset.coverflowBound = 'true';
     const carouselDots = document.getElementById('carouselDots');
+    const carouselCards = [];
+    const activeProjectMeta = document.getElementById('activeProjectMeta');
     const activeProjectTag = document.getElementById('activeProjectTag');
     const activeProjectTitle = document.getElementById('activeProjectTitle');
     const activeProjectDesc = document.getElementById('activeProjectDesc');
     const activeProjectPills = document.getElementById('activeProjectPills');
+    const viewScreensBtn = document.getElementById('viewScreensBtn');
+    let metaSwapTimer = null;
 
-    function renderCarousel() {
+    function buildCarouselCards() {
       carouselStage.innerHTML = '';
-      carouselDots.innerHTML = '';
-
-      const total = projectsData.length;
-      const prevIdx = (activeProjectIdx - 1 + total) % total;
-      const nextIdx = (activeProjectIdx + 1) % total;
+      carouselCards.length = 0;
 
       projectsData.forEach((project, idx) => {
         const card = document.createElement('div');
         card.className = 'carousel-card absolute rounded-2xl sm:rounded-3xl border theme-border overflow-hidden shadow-2xl cursor-pointer';
+        card.dataset.index = String(idx);
+        card.setAttribute('role', 'listitem');
+        card.setAttribute('aria-label', project.title);
+        card.style.width = 'min(86%, 640px)';
+        card.style.height = '100%';
+        card.innerHTML = project.renderMockup();
 
-        // With only two projects the "prev" and "next" neighbours resolve to the
-        // same card, so bias that single neighbour to the right (next) side.
-        const isActive = idx === activeProjectIdx;
-        const isNextPeek = idx === nextIdx;
-        const isPrevPeek = idx === prevIdx && idx !== nextIdx;
+        card.addEventListener('click', () => {
+          if (idx === activeProjectIdx) {
+            openProjectModalByIndex(idx);
+          } else {
+            setActiveProject(idx);
+          }
+        });
 
-        if (isActive) {
-          // Center active card
-          card.style.width = 'min(92%, 680px)';
-          card.style.height = '100%';
-          card.style.transform = 'translateX(0) scale(1)';
-          card.style.opacity = '1';
-          card.style.zIndex = '20';
-          card.onclick = () => openProjectModalByIndex(idx);
-        } else if (isNextPeek) {
-          // Right peeking card
-          card.style.width = 'min(82%, 600px)';
-          card.style.height = '86%';
-          card.style.transform = 'translateX(26%) scale(0.88)';
-          card.style.opacity = '0.42';
-          card.style.zIndex = '10';
-          card.onclick = () => {
-            activeProjectIdx = nextIdx;
-            renderCarousel();
-          };
-        } else if (isPrevPeek) {
-          // Left peeking card
-          card.style.width = 'min(82%, 600px)';
-          card.style.height = '86%';
-          card.style.transform = 'translateX(-26%) scale(0.88)';
-          card.style.opacity = '0.42';
-          card.style.zIndex = '10';
-          card.onclick = () => {
-            activeProjectIdx = prevIdx;
-            renderCarousel();
-          };
-        } else {
-          // Not a neighbour of the active slide — keep it out of view
-          card.style.display = 'none';
+        carouselStage.appendChild(card);
+        carouselCards.push(card);
+      });
+    }
+
+    function setActiveProject(idx) {
+      const total = projectsData.length;
+      activeProjectIdx = ((idx % total) + total) % total;
+      renderCarousel();
+    }
+
+    function goPrevProject() {
+      setActiveProject(activeProjectIdx - 1);
+    }
+
+    function goNextProject() {
+      setActiveProject(activeProjectIdx + 1);
+    }
+
+    function updateActiveProjectMeta(animate) {
+      const current = projectsData[activeProjectIdx];
+
+      const commit = () => {
+        activeProjectTag.textContent = current.tag;
+        activeProjectTitle.textContent = current.title;
+        activeProjectDesc.textContent = current.description;
+        activeProjectPills.innerHTML = (current.pills || [])
+          .map(pill => `<span class="tech-pill">${pill}</span>`)
+          .join('');
+
+        if (viewScreensBtn) {
+          const hasScreens = Boolean(current.gallery && current.screenCount);
+          const label = viewScreensBtn.querySelector('span');
+          if (label) label.textContent = hasScreens ? `View Screens (${current.screenCount})` : 'View Details';
+          viewScreensBtn.dataset.mode = hasScreens ? 'screens' : 'details';
+          viewScreensBtn.setAttribute(
+            'aria-label',
+            hasScreens ? `View ${current.screenCount} screens for ${current.title}` : `View details for ${current.title}`
+          );
         }
 
-        card.innerHTML = project.renderMockup();
-        carouselStage.appendChild(card);
+        activeProjectMeta.classList.remove('is-swapping');
+      };
 
-        // Indicator Dot
+      if (animate) {
+        activeProjectMeta.classList.add('is-swapping');
+        window.clearTimeout(metaSwapTimer);
+        metaSwapTimer = window.setTimeout(commit, 160);
+      } else {
+        window.clearTimeout(metaSwapTimer);
+        commit();
+      }
+    }
+
+    function renderCarousel(animate = true) {
+      const total = projectsData.length;
+      const prevIdx = (activeProjectIdx - 1 + total) % total;
+      const nextIdx = (activeProjectIdx + 1) % total;
+
+      carouselCards.forEach((card, idx) => {
+        const isActive = idx === activeProjectIdx;
+        const isNextPeek = !isActive && idx === nextIdx;
+        const isPrevPeek = !isActive && !isNextPeek && idx === prevIdx;
+
+        card.classList.toggle('is-active', isActive);
+        card.classList.toggle('is-peek', isNextPeek || isPrevPeek);
+        card.classList.toggle('is-hidden', !isActive && !isNextPeek && !isPrevPeek);
+
+        if (isActive) {
+          card.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
+          card.style.opacity = '1';
+          card.style.zIndex = '30';
+          card.style.pointerEvents = 'auto';
+          card.setAttribute('aria-hidden', 'false');
+        } else if (isNextPeek) {
+          card.style.transform = 'translateX(52%) scale(0.84) rotateY(-18deg)';
+          card.style.opacity = '0.44';
+          card.style.zIndex = '20';
+          card.style.pointerEvents = 'auto';
+          card.setAttribute('aria-hidden', 'false');
+        } else if (isPrevPeek) {
+          card.style.transform = 'translateX(-52%) scale(0.84) rotateY(18deg)';
+          card.style.opacity = '0.44';
+          card.style.zIndex = '20';
+          card.style.pointerEvents = 'auto';
+          card.setAttribute('aria-hidden', 'false');
+        } else {
+          card.style.transform = 'translateX(0) scale(0.6) rotateY(0deg)';
+          card.style.opacity = '0';
+          card.style.zIndex = '5';
+          card.style.pointerEvents = 'none';
+          card.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      // Indicator Dots
+      carouselDots.innerHTML = '';
+      projectsData.forEach((project, idx) => {
         const dot = document.createElement('button');
-        dot.ariaLabel = `Select project ${idx + 1}`;
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to ${project.title}`);
         dot.className = `h-1.5 rounded-full transition-all cursor-pointer ${idx === activeProjectIdx ? 'w-7 theme-cta' : 'w-2 bg-zinc-500/40'}`;
-        dot.onclick = () => {
-          activeProjectIdx = idx;
-          renderCarousel();
-        };
+        dot.addEventListener('click', () => setActiveProject(idx));
         carouselDots.appendChild(dot);
       });
 
-      // Update active text below carousel
-      const current = projectsData[activeProjectIdx];
-      activeProjectTag.textContent = current.tag;
-      activeProjectTitle.textContent = current.title;
-      activeProjectDesc.textContent = current.description;
-      activeProjectPills.innerHTML = (current.pills || [])
-        .map(pill => `<span class="tech-pill">${pill}</span>`)
-        .join('');
+      // Update active text below carousel (cross-fade)
+      updateActiveProjectMeta(animate);
     }
 
-    document.getElementById('prevProjectBtn').addEventListener('click', () => {
-      activeProjectIdx = (activeProjectIdx - 1 + projectsData.length) % projectsData.length;
-      renderCarousel();
-    });
+    document.getElementById('prevProjectBtn').addEventListener('click', goPrevProject);
+    document.getElementById('nextProjectBtn').addEventListener('click', goNextProject);
 
-    document.getElementById('nextProjectBtn').addEventListener('click', () => {
-      activeProjectIdx = (activeProjectIdx + 1) % projectsData.length;
-      renderCarousel();
-    });
+    if (viewScreensBtn) {
+      viewScreensBtn.addEventListener('click', () => {
+        const current = projectsData[activeProjectIdx];
+        if (current.gallery && current.screenCount) {
+          openScreensLightbox(current.gallery, 0);
+        } else {
+          openProjectModalByIndex(activeProjectIdx);
+        }
+      });
+    }
 
     // Touch swipe support on carousel
     let touchStartX = 0;
+    let touchStartY = 0;
     carouselStage.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     carouselStage.addEventListener('touchend', (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40) {
-        if (diff < 0) {
-          activeProjectIdx = (activeProjectIdx + 1) % projectsData.length;
-        } else {
-          activeProjectIdx = (activeProjectIdx - 1 + projectsData.length) % projectsData.length;
-        }
-        renderCarousel();
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      const diffY = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX < 0) goNextProject();
+        else goPrevProject();
       }
     }, { passive: true });
 
-    renderCarousel();
+    // Arrow-key navigation when the carousel is in view and no modal is open
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      if (!universalModal.classList.contains('hidden')) return;
+      if (!posLightbox.classList.contains('hidden')) return;
+      if (!projectsArchiveOverlay.classList.contains('hidden')) return;
+
+      const rect = carouselStage.getBoundingClientRect();
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (!inView) return;
+
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') goPrevProject();
+      else goNextProject();
+    });
+
+    buildCarouselCards();
+    renderCarousel(false);
 
     // ==================== 4. INTERACTIVE 4x4 TECH STACK & TOOL GRID ====================
     const techStackItems = [
-      { name: 'Laravel 13', role: 'Full-Stack PHP Framework', badge: 'LV' },
-      { name: 'PHP 8', role: 'Server-Side Backend Logic', badge: 'PHP' },
-      { name: 'React', role: 'Component UI Architecture', badge: 'RE' },
-      { name: 'Inertia.js', role: 'Modern Monolith Routing', badge: 'IN' },
-      { name: 'JavaScript', role: 'Interactive ES6+ Scripting', badge: 'JS' },
-      { name: 'HTML5', role: 'Semantic Web Structure', badge: 'H5' },
-      { name: 'CSS3', role: 'Responsive Layout & Motion', badge: 'C3' },
-      { name: 'Tailwind CSS', role: 'Utility-First Design Systems', badge: 'TW' },
-      { name: 'Bootstrap', role: 'Rapid Responsive Grids', badge: 'BS' },
-      { name: 'MySQL', role: 'Relational Database Schemas', badge: 'SQL' },
-      { name: 'Python', role: 'Data Mining & Scripting', badge: 'PY' },
-      { name: 'Scikit-learn', role: 'K-Means & ML Pipelines', badge: 'SK' },
-      { name: 'Git', role: 'Distributed Version Control', badge: 'GIT' },
-      { name: 'GitHub', role: 'Repositories & Collaboration', badge: 'GH' },
-      { name: 'Figma', role: 'UI/UX Wireframes & Prototypes', badge: 'FG' },
-      { name: 'Canva', role: 'Brand & Digital Asset Design', badge: 'CV' }
+      { name: 'HTML', role: 'Semantic Web Structure', icon: 'code-2', accent: '#e34f26' },
+      { name: 'CSS', role: 'Responsive Layout & Motion', icon: 'palette', accent: '#38bdf8' },
+      { name: 'JavaScript', role: 'Interactive ES6+ Scripting', icon: 'braces', accent: '#eab308' },
+      { name: 'PHP', role: 'Server-Side Backend Logic', icon: 'server', accent: '#8892bf' },
+      { name: 'Laravel', role: 'Full-Stack PHP Framework', icon: 'layers', accent: '#ff2d20' },
+      { name: 'Livewire', role: 'Reactive Laravel Components', icon: 'zap', accent: '#fb70a9' },
+      { name: 'React', role: 'Component UI Architecture', icon: 'atom', accent: '#61dafb' },
+      { name: 'Inertia.js', role: 'Modern Monolith Routing', icon: 'route', accent: '#9553e9' },
+      { name: 'Tailwind CSS', role: 'Utility-First Design Systems', icon: 'wind', accent: '#38bdf8' },
+      { name: 'Python', role: 'Data Mining & Scripting', icon: 'terminal', accent: '#3776ab' },
+      { name: 'MySQL', role: 'Relational Database Schemas', icon: 'database', accent: '#00758f' },
+      { name: 'Figma', role: 'UI/UX Wireframes & Prototypes', icon: 'figma', accent: '#a259ff' },
+      { name: 'Canva', role: 'Brand & Digital Asset Design', icon: 'pen-tool', accent: '#00c4cc' },
+      { name: 'Git', role: 'Distributed Version Control', icon: 'git-branch', accent: '#f05032' },
+      { name: 'GitHub', role: 'Repositories & Collaboration', icon: 'github', accent: '#6e5494' },
+      { name: 'Arduino', role: 'Microcontroller Prototyping', icon: 'cpu', accent: '#00979d' }
     ];
 
     const techGrid = document.getElementById('techGrid');
     const stackTooltipDisplay = document.getElementById('stackTooltipDisplay');
+    const techTiles = [];
 
-    techStackItems.forEach((item) => {
+    techStackItems.forEach((item, idx) => {
       const tile = document.createElement('button');
       tile.type = 'button';
-      tile.className = 'theme-card border rounded-xl aspect-square flex flex-col items-center justify-center p-2 hover:-translate-y-1 hover:border-current transition-all cursor-pointer group';
+      tile.className = 'tech-tile theme-card border rounded-2xl aspect-square flex flex-col items-center justify-center gap-1.5 p-2 cursor-pointer group';
+      tile.dataset.revealBound = 'true';
+      tile.setAttribute('aria-label', `${item.name} — ${item.role}`);
+      tile.style.setProperty('--tile-accent', item.accent);
+      tile.style.setProperty('--reveal-delay', `${idx * 45}ms`);
+      tile.style.transitionDelay = `${idx * 45}ms`;
       tile.innerHTML = `
-        <span class="font-mono text-xs sm:text-sm font-bold tracking-tight group-hover:scale-110 transition-transform">${item.badge}</span>
-        <span class="font-mono text-[9px] theme-muted mt-1 truncate w-full text-center">${item.name}</span>
+        <span class="tech-icon w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform">
+          <i data-lucide="${item.icon}" class="w-4 h-4 sm:w-[18px] sm:h-[18px]"></i>
+        </span>
+        <span class="font-mono text-[8px] sm:text-[9px] theme-muted truncate w-full text-center leading-tight">${item.name}</span>
       `;
-      tile.addEventListener('mouseenter', () => {
+
+      const showTooltip = () => {
         stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
-      });
-      tile.addEventListener('focus', () => {
-        stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
-      });
-      tile.addEventListener('click', () => {
-        stackTooltipDisplay.textContent = `${item.name} — ${item.role}`;
-      });
+      };
+      tile.addEventListener('mouseenter', showTooltip);
+      tile.addEventListener('focus', showTooltip);
+      tile.addEventListener('click', showTooltip);
+
       techGrid.appendChild(tile);
+      techTiles.push(tile);
     });
+
+    if (window.lucide) {
+      try {
+        lucide.createIcons();
+      } catch (err) {
+        /* keep tiles visible even if an icon fails to render */
+      }
+    }
+
+    const revealTile = (tile) => {
+      tile.classList.add('is-visible');
+      window.setTimeout(() => {
+        tile.style.transitionDelay = '0ms';
+      }, 900);
+    };
+
+    if (prefersReduced) {
+      techTiles.forEach(tile => tile.classList.add('is-visible'));
+    } else if ('IntersectionObserver' in window) {
+      const techObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealTile(entry.target);
+            techObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      techTiles.forEach(tile => techObserver.observe(tile));
+    } else {
+      techTiles.forEach(tile => tile.classList.add('is-visible'));
+    }
 
     // ==================== 5. INTERACTIVE ABOUT TRAIT CARD ====================
     const traitsList = [
@@ -2179,6 +2561,14 @@
           { src: 'assets/lto-login.png',     title: 'LTMS Gatepass Sign-In & Office Advisory' },
           { src: 'assets/lto-register.png',  title: '5-Step License Renewal Application Flow' }
         ]
+      },
+      dustbin: {
+        label: 'SMART DUSTBIN • PROTOTYPE VIEW',
+        subtitle: 'Automatic Object-Sensing Smart Dustbin',
+        alt: 'Automatic Object-Sensing Smart Dustbin',
+        screens: [
+          { src: 'assets/smart-dustbin.png', title: 'Arduino Uno Sonar-Sensing Touchless Lid Prototype' }
+        ]
       }
     };
 
@@ -2249,6 +2639,7 @@
     function openPosLightbox(idx = 0) { openScreensLightbox('pos', idx); }
     function openMtApoLightbox(idx = 0) { openScreensLightbox('mtapo', idx); }
     function openLtoLightbox(idx = 0) { openScreensLightbox('lto', idx); }
+    function openDustbinLightbox(idx = 0) { openScreensLightbox('dustbin', idx); }
 
     function closePosLightbox() {
       posLightbox.classList.add('hidden');
@@ -2267,6 +2658,7 @@
     window.openPosLightbox = openPosLightbox;
     window.openMtApoLightbox = openMtApoLightbox;
     window.openLtoLightbox = openLtoLightbox;
+    window.openDustbinLightbox = openDustbinLightbox;
 
     // Keyboard Escape closes overlays/modals; arrows navigate the lightbox
     document.addEventListener('keydown', (e) => {

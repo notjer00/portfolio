@@ -1552,3 +1552,108 @@ html.light .lightbox-nav {
     animation: none;
   }
 }
+
+/* ========================================
+   3D COVERFLOW PROJECT CAROUSEL
+   ======================================== */
+.carousel-stage {
+  perspective: 1800px;
+  perspective-origin: center center;
+  touch-action: pan-y;
+}
+
+.carousel-card {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    border-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.carousel-card.is-peek {
+  filter: saturate(0.85);
+}
+
+.carousel-card.is-peek:hover {
+  opacity: 0.62 !important;
+  box-shadow: 0 26px 60px -20px rgba(0, 0, 0, 0.55);
+}
+
+.carousel-card.is-hidden {
+  pointer-events: none;
+}
+
+#activeProjectMeta {
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#activeProjectMeta.is-swapping {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ========================================
+   INTERACTIVE 4x4 TECH-STACK ICON MATRIX
+   ======================================== */
+.tech-tile {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tech-tile.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tech-tile .tech-icon {
+  background: rgba(99, 102, 241, 0.10);
+  border-color: rgba(99, 102, 241, 0.22);
+  color: var(--tile-accent, #6366f1);
+}
+
+.tech-tile:hover,
+.tech-tile:focus-visible {
+  transform: translateY(-5px) scale(1.03);
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 14px 32px -10px rgba(99, 102, 241, 0.45);
+}
+
+.tech-tile:hover .tech-icon,
+.tech-tile:focus-visible .tech-icon {
+  border-color: var(--tile-accent, #6366f1);
+  box-shadow: 0 0 18px -2px rgba(99, 102, 241, 0.35);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .tech-tile .tech-icon {
+    background: color-mix(in srgb, var(--tile-accent, #6366f1) 15%, transparent);
+    border-color: color-mix(in srgb, var(--tile-accent, #6366f1) 35%, transparent);
+  }
+
+  .tech-tile:hover,
+  .tech-tile:focus-visible {
+    border-color: color-mix(in srgb, var(--tile-accent, #6366f1) 60%, transparent);
+    box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--tile-accent, #6366f1) 50%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .tech-tile,
+  #activeProjectMeta {
+    transition: none;
+  }
+
+  .tech-tile {
+    opacity: 1;
+    transform: none;
+  }
+}

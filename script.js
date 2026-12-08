@@ -413,4 +413,82 @@
       }
     }
   }
+
+  // ========================================
+  // BATCH 2 — 3D COVERFLOW CAROUSEL ENHANCEMENTS
+  // ========================================
+  const coverflowStage = document.getElementById('carouselStage');
+  const coverflowPrev = document.getElementById('prevProjectBtn');
+  const coverflowNext = document.getElementById('nextProjectBtn');
+
+  if (coverflowStage && !coverflowStage.dataset.coverflowBound) {
+    coverflowStage.dataset.coverflowBound = 'true';
+    coverflowStage.classList.add('carousel-stage');
+
+    if (coverflowPrev && coverflowNext) {
+      coverflowStage.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          coverflowPrev.click();
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          coverflowNext.click();
+        }
+      });
+
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swiping = false;
+
+      coverflowStage.addEventListener('touchstart', (event) => {
+        swipeStartX = event.changedTouches[0].screenX;
+        swipeStartY = event.changedTouches[0].screenY;
+        swiping = true;
+      }, { passive: true });
+
+      coverflowStage.addEventListener('touchend', (event) => {
+        if (!swiping) return;
+        swiping = false;
+        const dx = event.changedTouches[0].screenX - swipeStartX;
+        const dy = event.changedTouches[0].screenY - swipeStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          (dx < 0 ? coverflowNext : coverflowPrev).click();
+        }
+      }, { passive: true });
+    }
+  }
+
+  // ========================================
+  // BATCH 2 — 4x4 TECH-STACK MATRIX STAGGER REVEAL
+  // ========================================
+  const matrixTiles = Array.from(document.querySelectorAll('#techGrid .tech-tile'));
+  if (matrixTiles.length && !matrixTiles[0].dataset.revealBound) {
+    matrixTiles.forEach((tile, index) => {
+      tile.dataset.revealBound = 'true';
+      tile.style.setProperty('--reveal-delay', `${index * 45}ms`);
+      tile.style.transitionDelay = `${index * 45}ms`;
+    });
+
+    const revealTile = (tile) => {
+      tile.classList.add('is-visible');
+      window.setTimeout(() => {
+        tile.style.transitionDelay = '0ms';
+      }, 900);
+    };
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      matrixTiles.forEach((tile) => tile.classList.add('is-visible'));
+    } else {
+      const matrixObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            revealTile(entry.target);
+            matrixObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      matrixTiles.forEach((tile) => matrixObserver.observe(tile));
+    }
+  }
 })();
