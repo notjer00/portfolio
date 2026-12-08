@@ -1657,3 +1657,149 @@ html.light .lightbox-nav {
     transform: none;
   }
 }
+
+/* ========================================
+   BATCH 3 — 3D TILT & FLIP TRAIT CARD
+   ======================================== */
+.trait-card-inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out;
+}
+
+.trait-card.is-flipping .trait-card-inner {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trait-card.is-flipping {
+  pointer-events: none;
+}
+
+/* ========================================
+   BATCH 3 — SCROLL REVEALS + HOVER ZOOM
+   ======================================== */
+.scroll-reveal.scroll-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 55ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.zoom-card .zoom-target {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.zoom-card:hover .zoom-target {
+  transform: scale(1.04);
+}
+
+/* ========================================
+   BATCH 3 — FLOATING MESSAGE DRAWER
+   ======================================== */
+.message-drawer.is-open {
+  animation: drawerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ========================================
+   BATCH 3 — LEFT-EDGE KUDOS PILL
+   ======================================== */
+.kudos-pill {
+  transform: translateX(-78%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.kudos-pill:hover,
+.kudos-pill:focus-visible {
+  transform: translateX(0);
+}
+
+.kudos-label {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    margin 0.3s ease;
+}
+
+.kudos-pill:hover .kudos-label,
+.kudos-pill:focus-visible .kudos-label,
+.kudos-pill.is-open .kudos-label {
+  max-width: 8rem;
+  opacity: 1;
+}
+
+.kudos-plus {
+  position: absolute;
+  right: 6px;
+  top: -2px;
+  color: #34d399;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kudos-plus.is-popping {
+  animation: kudosPop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kudosPop {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  25% { opacity: 1; transform: translateY(-14px) scale(1.15); }
+  60% { opacity: 1; transform: translateY(-24px) scale(1); }
+  100% { opacity: 0; transform: translateY(-38px) scale(0.85); }
+}
+
+.kudos-pill.is-bumped {
+  animation: kudosBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes kudosBump {
+  0% { transform: translateX(0) scale(1); }
+  40% { transform: translateX(0) scale(1.08); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal.scroll-reveal,
+  .trait-card-inner,
+  .zoom-card .zoom-target,
+  .kudos-pill,
+  .kudos-label {
+    transition: none;
+  }
+
+  .scroll-reveal.scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .message-drawer.is-open {
+    animation: none;
+  }
+
+  .kudos-plus,
+  .kudos-pill {
+    animation: none;
+  }
+}

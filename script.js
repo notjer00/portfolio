@@ -491,4 +491,222 @@
       matrixTiles.forEach((tile) => matrixObserver.observe(tile));
     }
   }
+// ========================================
+  // BATCH 3 — 3D TILT & FLIP TRAIT CARD
+  // ========================================
+  const traitButton = document.getElementById('traitCycleBtn');
+  const traitInner = document.getElementById('traitCardInner');
+  if (traitButton && traitInner && !traitButton.dataset.trait3dBound) {
+    traitButton.dataset.trait3dBound = 'true';
+
+    const traitItems = [
+      { title: 'Problem Solver', sub: 'Breaking complex requirements into clean modular logic.' },
+      { title: 'Detail-Oriented', sub: 'Validating database integrity, edge cases, and UI alignment.' },
+      { title: 'Reliable', sub: 'Shipping steady, tested work and following through on commitments.' },
+      { title: 'System Builder', sub: 'Connecting front-end flows, APIs, and databases into coherent systems.' },
+      { title: 'Curious', sub: 'Exploring new tools, patterns, and ML workflows to solve real problems.' }
+    ];
+    const traitTitleEl = document.getElementById('traitValue');
+    const traitSubEl = document.getElementById('traitSub');
+    const traitDotEls = document.querySelectorAll('.trait-dot');
+    let traitIndex = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+    let flip = 0;
+    let flipping = false;
+
+    const paintDots = () => {
+      traitDotEls.forEach((dot, idx) => {
+        dot.className = idx === traitIndex
+          ? 'trait-dot w-5 h-1 rounded-full theme-cta transition-all'
+          : 'trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all';
+      });
+    };
+
+    const paintContent = () => {
+      const item = traitItems[traitIndex];
+      if (traitTitleEl) traitTitleEl.textContent = item.title;
+      if (traitSubEl) traitSubEl.textContent = item.sub;
+      paintDots();
+    };
+
+    const applyTransform = () => {
+      traitInner.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY + flip}deg)`;
+    };
+
+    traitButton.addEventListener('mousemove', (event) => {
+      if (prefersReduced || flipping) return;
+      const rect = traitButton.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      tiltY = px * 14;
+      tiltX = -py * 12;
+      traitInner.style.transition = 'transform 0.12s ease-out';
+      applyTransform();
+    });
+
+    traitButton.addEventListener('mouseleave', () => {
+      if (flipping) return;
+      tiltX = 0;
+      tiltY = 0;
+      traitInner.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+      applyTransform();
+    });
+
+    traitButton.addEventListener('click', () => {
+      if (flipping) return;
+      traitIndex = (traitIndex + 1) % traitItems.length;
+      if (prefersReduced) {
+        paintContent();
+        return;
+      }
+      flipping = true;
+      traitButton.classList.add('is-flipping');
+      tiltX = 0;
+      tiltY = 0;
+      flip = 90;
+      traitInner.style.transition = 'transform 0.2s ease-in';
+      applyTransform();
+      window.setTimeout(() => {
+        paintContent();
+        flip = 0;
+        traitInner.style.transition = 'transform 0.24s ease-out';
+        applyTransform();
+      }, 190);
+      window.setTimeout(() => {
+        flipping = false;
+        traitButton.classList.remove('is-flipping');
+        traitInner.style.transition = 'transform 0.18s ease-out';
+      }, 440);
+    });
+  }
+
+  // ========================================
+  // BATCH 3 — FLOATING MINIMIZABLE MESSAGE DRAWER
+  // ========================================
+  const messageWindow = document.getElementById('macMessageWindow');
+  if (messageWindow && !messageWindow.dataset.drawerBound) {
+    messageWindow.dataset.drawerBound = 'true';
+
+    const dockBar = document.getElementById('minimizedDockBar');
+    const openBtn = document.getElementById('openMessageWindowBtn');
+    const minimizeBtn = document.getElementById('minimizeMsgBtn');
+    const expandBtn = document.getElementById('expandMsgBtn');
+    const closeBtn = document.getElementById('closeMsgBtn');
+
+    const setDrawerState = (state) => {
+      const isOpen = state === 'open';
+      const isMinimized = state === 'minimized';
+      messageWindow.classList.toggle('hidden', !isOpen);
+      messageWindow.classList.remove('is-open');
+      if (dockBar) {
+        dockBar.classList.toggle('hidden', !isMinimized);
+        dockBar.classList.toggle('flex', isMinimized);
+      }
+      if (openBtn) openBtn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        void messageWindow.offsetWidth;
+        messageWindow.classList.add('is-open');
+        if (window.lucide) window.lucide.createIcons();
+      }
+      if (isMinimized && window.lucide) window.lucide.createIcons();
+    };
+
+    if (openBtn) openBtn.addEventListener('click', () => setDrawerState('open'));
+    if (minimizeBtn) minimizeBtn.addEventListener('click', () => setDrawerState('minimized'));
+    if (dockBar) dockBar.addEventListener('click', () => setDrawerState('open'));
+    if (closeBtn) closeBtn.addEventListener('click', () => setDrawerState('closed'));
+    if (expandBtn) {
+      expandBtn.addEventListener('click', () => {
+        messageWindow.classList.toggle('max-w-md');
+        messageWindow.classList.toggle('max-w-xl');
+      });
+    }
+  }
+
+  // ========================================
+  // BATCH 3 — SCROLL REVEALS + HOVER ZOOM
+  // ========================================
+  if (!window.__portfolioRevealBound && !prefersReduced) {
+    window.__portfolioRevealBound = true;
+
+    const revealTargets = Array.from(
+      document.querySelectorAll('#milestones .theme-card, #contact .theme-card')
+    ).filter((el) => el.tagName !== 'SPAN');
+
+    document.querySelectorAll('#journey .space-y-16 > .grid').forEach((el) => revealTargets.push(el));
+
+    revealTargets.forEach((el, index) => {
+      el.classList.add('scroll-reveal', 'zoom-card');
+      el.style.setProperty('--reveal-index', String(index % 6));
+      el.querySelectorAll('img, .theme-elevated').forEach((inner) => {
+        if (inner.tagName === 'IMG' && inner.closest('.theme-elevated')) return;
+        inner.classList.add('zoom-target');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('is-visible');
+          scrollObserver.unobserve(el);
+          window.setTimeout(() => {
+            el.classList.remove('scroll-reveal', 'is-visible');
+          }, 1100);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      revealTargets.forEach((el) => scrollObserver.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.remove('scroll-reveal'));
+    }
+  }
+
+  // ========================================
+  // BATCH 3 — LEFT-EDGE KUDOS PILL
+  // ========================================
+  const kudosBtn = document.getElementById('kudosPill');
+  if (kudosBtn && !kudosBtn.dataset.kudosBound) {
+    kudosBtn.dataset.kudosBound = 'true';
+
+    const kudosCountEl = document.getElementById('kudosCount');
+    const kudosPlusEl = document.getElementById('kudosPlus');
+    const KUDOS_STORAGE_KEY = 'jeremy_portfolio_kudos';
+    let kudosTotal = 0;
+
+    try {
+      kudosTotal = parseInt(window.localStorage.getItem(KUDOS_STORAGE_KEY) || '0', 10) || 0;
+    } catch (err) {
+      kudosTotal = 0;
+    }
+
+    if (kudosCountEl) kudosCountEl.textContent = String(kudosTotal);
+
+    kudosBtn.addEventListener('click', () => {
+      kudosTotal += 1;
+      if (kudosCountEl) kudosCountEl.textContent = String(kudosTotal);
+      try {
+        window.localStorage.setItem(KUDOS_STORAGE_KEY, String(kudosTotal));
+      } catch (err) {
+        /* ignore storage errors */
+      }
+
+      if (kudosPlusEl) {
+        kudosPlusEl.classList.remove('is-popping');
+        void kudosPlusEl.offsetWidth;
+        kudosPlusEl.classList.add('is-popping');
+      }
+
+      kudosBtn.classList.remove('is-bumped');
+      void kudosBtn.offsetWidth;
+      kudosBtn.classList.add('is-bumped');
+
+      window.setTimeout(() => {
+        kudosBtn.classList.remove('is-bumped');
+        if (kudosPlusEl) kudosPlusEl.classList.remove('is-popping');
+      }, 950);
+    });
+  }
 })();

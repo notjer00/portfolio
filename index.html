@@ -320,6 +320,144 @@
       }
     }
 
+    /* 3D Tilt & Flip TRAIT Card */
+    .trait-card-inner {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.18s ease-out;
+    }
+
+    .trait-card.is-flipping .trait-card-inner {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .trait-card.is-flipping {
+      pointer-events: none;
+    }
+
+    /* Scroll Reveal + Hover Zoom */
+    .scroll-reveal.scroll-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--reveal-index, 0) * 55ms);
+      will-change: opacity, transform;
+    }
+
+    .scroll-reveal.scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .zoom-card .zoom-target {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center;
+    }
+
+    .zoom-card:hover .zoom-target {
+      transform: scale(1.04);
+    }
+
+    /* Floating Message Drawer */
+    .message-drawer.is-open {
+      animation: drawerIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes drawerIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Left-Edge Kudos Pill */
+    .kudos-pill {
+      transform: translateX(-78%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .kudos-pill:hover,
+    .kudos-pill:focus-visible {
+      transform: translateX(0);
+    }
+
+    .kudos-label {
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition:
+        max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease,
+        margin 0.3s ease;
+    }
+
+    .kudos-pill:hover .kudos-label,
+    .kudos-pill:focus-visible .kudos-label,
+    .kudos-pill.is-open .kudos-label {
+      max-width: 8rem;
+      opacity: 1;
+    }
+
+    .kudos-plus {
+      position: absolute;
+      right: 6px;
+      top: -2px;
+      color: #34d399;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .kudos-plus.is-popping {
+      animation: kudosPop 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes kudosPop {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      25% { opacity: 1; transform: translateY(-14px) scale(1.15); }
+      60% { opacity: 1; transform: translateY(-24px) scale(1); }
+      100% { opacity: 0; transform: translateY(-38px) scale(0.85); }
+    }
+
+    .kudos-pill.is-bumped {
+      animation: kudosBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes kudosBump {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(0) scale(1.08); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal.scroll-reveal,
+      .trait-card-inner,
+      .zoom-card .zoom-target,
+      .kudos-pill,
+      .kudos-label {
+        transition: none;
+      }
+
+      .scroll-reveal.scroll-reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      .message-drawer.is-open {
+        animation: none;
+      }
+
+      .kudos-plus,
+      .kudos-pill {
+        animation: none;
+      }
+    }
+
     /* ELEVATION POS Screenshots Lightbox */
     .pos-lightbox-backdrop {
       background-color: rgba(9, 9, 11, 0.78);
@@ -919,24 +1057,27 @@
       </div>
 
       <!-- Right: Interactive TRAIT Card -->
-      <button id="traitCycleBtn" class="lg:col-span-4 theme-card border rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
-        <div class="flex items-center justify-between w-full">
-          <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted">TRAIT • CLICK TO CYCLE</span>
-          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 theme-muted group-hover:rotate-180 transition-transform duration-500"></i>
-        </div>
-        <div class="my-6">
-          <p id="traitValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-300">
-            Problem Solver
-          </p>
-          <p id="traitSub" class="font-mono text-[11px] theme-muted mt-1.5">
-            Breaking complex requirements into clean modular logic.
-          </p>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="trait-dot w-5 h-1 rounded-full theme-cta transition-all"></span>
-          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
-          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
-          <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+      <button id="traitCycleBtn" style="perspective: 800px;" class="lg:col-span-4 trait-card theme-card border rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+        <div id="traitCardInner" class="trait-card-inner flex flex-col justify-between h-full w-full">
+          <div class="flex items-center justify-between w-full">
+            <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted">TRAIT • CLICK TO FLIP</span>
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 theme-muted group-hover:rotate-180 transition-transform duration-500"></i>
+          </div>
+          <div class="my-6">
+            <p id="traitValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-300">
+              Problem Solver
+            </p>
+            <p id="traitSub" class="font-mono text-[11px] theme-muted mt-1.5">
+              Breaking complex requirements into clean modular logic.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="trait-dot w-5 h-1 rounded-full theme-cta transition-all"></span>
+            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+          </div>
         </div>
       </button>
     </div>
@@ -1245,7 +1386,7 @@
           <span class="font-mono text-xs theme-muted">03</span>
         </a>
 
-        <button id="openMessageWindowBtn" class="mt-2 w-full theme-cta py-4 px-6 rounded-2xl font-mono text-xs tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+        <button id="openMessageWindowBtn" aria-controls="macMessageWindow" aria-expanded="false" class="mt-2 w-full theme-cta py-4 px-6 rounded-2xl font-mono text-xs tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer">
           <span>SEND ME A MESSAGE</span>
           <span>→</span>
         </button>
@@ -1271,7 +1412,7 @@
   </footer>
 
   <!-- ==================== FLOATING macOS MESSAGE WINDOW & DOCK ==================== -->
-  <div id="macMessageWindow" class="hidden fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] max-w-md theme-card border rounded-2xl shadow-2xl overflow-hidden transition-all duration-300">
+  <div id="macMessageWindow" class="message-drawer hidden fixed bottom-6 right-6 z-50 w-[calc(100vw-3rem)] max-w-md theme-card border rounded-2xl shadow-2xl overflow-hidden transition-all duration-300" role="dialog" aria-label="Send me a message">
     <!-- Window Titlebar -->
     <div class="theme-elevated border-b px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
@@ -1279,9 +1420,9 @@
         <span class="font-mono text-xs font-semibold tracking-wide">Send Me a Message</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <button id="minimizeMsgBtn" title="Minimize to Dock" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-xs cursor-pointer">−</button>
-        <button id="expandMsgBtn" title="Toggle Width" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-[10px] cursor-pointer">□</button>
-        <button id="closeMsgBtn" title="Close Window" class="w-6 h-6 rounded-md hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center font-mono text-xs cursor-pointer">×</button>
+        <button id="minimizeMsgBtn" title="Minimize to Dock" aria-label="Minimize message drawer" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-xs cursor-pointer">—</button>
+        <button id="expandMsgBtn" title="Toggle Width" aria-label="Toggle message drawer width" class="w-6 h-6 rounded-md hover:bg-zinc-500/20 flex items-center justify-center font-mono text-[10px] cursor-pointer">□</button>
+        <button id="closeMsgBtn" title="Close Window" aria-label="Close message drawer" class="w-6 h-6 rounded-md hover:bg-red-500/20 hover:text-red-400 flex items-center justify-center font-mono text-xs cursor-pointer">×</button>
       </div>
     </div>
 
@@ -1314,6 +1455,16 @@
     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
     <span class="font-mono text-xs font-semibold">Send Me a Message</span>
     <i data-lucide="maximize-2" class="w-3.5 h-3.5 theme-muted"></i>
+  </button>
+
+  <!-- ==================== LEFT-EDGE SUPPORT / KUDOS PILL ==================== -->
+  <button id="kudosPill" class="kudos-pill fixed bottom-6 left-0 z-40 theme-card border border-l-0 rounded-r-2xl pl-3 pr-2.5 py-2.5 flex items-center gap-2 shadow-2xl cursor-pointer" aria-label="Buy me a coffee — send kudos" title="Buy me a coffee">
+    <span class="kudos-icon w-8 h-8 rounded-full theme-elevated border flex items-center justify-center shrink-0">
+      <i data-lucide="coffee" class="w-4 h-4"></i>
+    </span>
+    <span class="kudos-label font-mono text-[11px] tracking-wider whitespace-nowrap">Buy me a coffee</span>
+    <span id="kudosCount" class="kudos-count font-mono text-[11px] font-bold theme-cta rounded-full min-w-6 h-6 px-1.5 flex items-center justify-center">0</span>
+    <span id="kudosPlus" class="kudos-plus font-mono text-[11px] font-bold" aria-hidden="true">+1</span>
   </button>
 
   <!-- ==================== FULL-SCREEN "VIEW MORE PROJECTS" OVERLAY ==================== -->
@@ -2246,37 +2397,98 @@
       techTiles.forEach(tile => tile.classList.add('is-visible'));
     }
 
-    // ==================== 5. INTERACTIVE ABOUT TRAIT CARD ====================
+    // ==================== 5. INTERACTIVE 3D TILT & FLIP TRAIT CARD ====================
     const traitsList = [
       { title: 'Problem Solver', sub: 'Breaking complex requirements into clean modular logic.' },
       { title: 'Detail-Oriented', sub: 'Validating database integrity, edge cases, and UI alignment.' },
-      { title: 'Fast Learner', sub: 'Adapting quickly from PHP/MySQL to Laravel 13, React & ML.' },
-      { title: 'Organized', sub: 'Structured Git workflows, clean documentation, and clear milestones.' }
+      { title: 'Reliable', sub: 'Shipping steady, tested work and following through on commitments.' },
+      { title: 'System Builder', sub: 'Connecting front-end flows, APIs, and databases into coherent systems.' },
+      { title: 'Curious', sub: 'Exploring new tools, patterns, and ML workflows to solve real problems.' }
     ];
     let currentTraitIndex = 0;
     const traitCycleBtn = document.getElementById('traitCycleBtn');
+    const traitCardInner = document.getElementById('traitCardInner');
     const traitValue = document.getElementById('traitValue');
     const traitSub = document.getElementById('traitSub');
     const traitDots = document.querySelectorAll('.trait-dot');
 
-    traitCycleBtn.addEventListener('click', () => {
-      currentTraitIndex = (currentTraitIndex + 1) % traitsList.length;
-      const t = traitsList[currentTraitIndex];
-      traitValue.style.opacity = '0';
-      setTimeout(() => {
+    if (traitCycleBtn && traitCardInner) {
+      traitCycleBtn.dataset.trait3dBound = 'true';
+      let traitTiltX = 0;
+      let traitTiltY = 0;
+      let traitFlip = 0;
+      let traitFlipping = false;
+
+      const applyTraitTransform = () => {
+        traitCardInner.style.transform = `rotateX(${traitTiltX}deg) rotateY(${traitTiltY + traitFlip}deg)`;
+      };
+
+      const paintTraitDots = () => {
+        traitDots.forEach((dot, idx) => {
+          dot.className = idx === currentTraitIndex
+            ? 'trait-dot w-5 h-1 rounded-full theme-cta transition-all'
+            : 'trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all';
+        });
+      };
+
+      const paintTraitContent = () => {
+        const t = traitsList[currentTraitIndex];
         traitValue.textContent = t.title;
         traitSub.textContent = t.sub;
-        traitValue.style.opacity = '1';
-      }, 150);
+        paintTraitDots();
+      };
 
-      traitDots.forEach((dot, idx) => {
-        if (idx === currentTraitIndex) {
-          dot.className = 'trait-dot w-5 h-1 rounded-full theme-cta transition-all';
-        } else {
-          dot.className = 'trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all';
-        }
+      traitCycleBtn.addEventListener('mousemove', (event) => {
+        if (motionQuery.matches || traitFlipping) return;
+        const rect = traitCycleBtn.getBoundingClientRect();
+        const px = (event.clientX - rect.left) / rect.width - 0.5;
+        const py = (event.clientY - rect.top) / rect.height - 0.5;
+        traitTiltY = px * 14;
+        traitTiltX = -py * 12;
+        traitCardInner.style.transition = 'transform 0.12s ease-out';
+        applyTraitTransform();
       });
-    });
+
+      traitCycleBtn.addEventListener('mouseleave', () => {
+        if (traitFlipping) return;
+        traitTiltX = 0;
+        traitTiltY = 0;
+        traitCardInner.style.transition = 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)';
+        applyTraitTransform();
+      });
+
+      traitCycleBtn.addEventListener('click', () => {
+        if (traitFlipping) return;
+
+        currentTraitIndex = (currentTraitIndex + 1) % traitsList.length;
+
+        if (motionQuery.matches) {
+          paintTraitContent();
+          return;
+        }
+
+        traitFlipping = true;
+        traitCycleBtn.classList.add('is-flipping');
+        traitTiltX = 0;
+        traitTiltY = 0;
+        traitFlip = 90;
+        traitCardInner.style.transition = 'transform 0.2s ease-in';
+        applyTraitTransform();
+
+        window.setTimeout(() => {
+          paintTraitContent();
+          traitFlip = 0;
+          traitCardInner.style.transition = 'transform 0.24s ease-out';
+          applyTraitTransform();
+        }, 190);
+
+        window.setTimeout(() => {
+          traitFlipping = false;
+          traitCycleBtn.classList.remove('is-flipping');
+          traitCardInner.style.transition = 'transform 0.18s ease-out';
+        }, 440);
+      });
+    }
 
     // ==================== 6. "VIEW MORE PROJECTS" OVERLAY DRAWER ====================
     const projectsArchiveOverlay = document.getElementById('projectsArchiveOverlay');
@@ -2458,7 +2670,7 @@
       `);
     });
 
-    // ==================== 8. FLOATING macOS MESSAGE WINDOW & DOCK ====================
+    // ==================== 8. FLOATING MINIMIZABLE MESSAGE DRAWER ====================
     const macMessageWindow = document.getElementById('macMessageWindow');
     const minimizedDockBar = document.getElementById('minimizedDockBar');
     const openMessageWindowBtn = document.getElementById('openMessageWindowBtn');
@@ -2467,35 +2679,43 @@
     const closeMsgBtn = document.getElementById('closeMsgBtn');
     const contactForm = document.getElementById('contactForm');
     const formFeedback = document.getElementById('formFeedback');
+    macMessageWindow.dataset.drawerBound = 'true';
 
-    openMessageWindowBtn.addEventListener('click', () => {
-      macMessageWindow.classList.remove('hidden');
-      minimizedDockBar.classList.add('hidden');
-      minimizedDockBar.classList.remove('flex');
-    });
+    const setMessageDrawerState = (state) => {
+      const isOpen = state === 'open';
+      const isMinimized = state === 'minimized';
 
-    minimizeMsgBtn.addEventListener('click', () => {
-      macMessageWindow.classList.add('hidden');
-      minimizedDockBar.classList.remove('hidden');
-      minimizedDockBar.classList.add('flex');
-      lucide.createIcons();
-    });
+      macMessageWindow.classList.toggle('hidden', !isOpen);
+      macMessageWindow.classList.remove('is-open');
+      minimizedDockBar.classList.toggle('hidden', !isMinimized);
+      minimizedDockBar.classList.toggle('flex', isMinimized);
+      openMessageWindowBtn.setAttribute('aria-expanded', String(isOpen));
 
-    minimizedDockBar.addEventListener('click', () => {
-      minimizedDockBar.classList.add('hidden');
-      minimizedDockBar.classList.remove('flex');
-      macMessageWindow.classList.remove('hidden');
-    });
+      if (isOpen) {
+        void macMessageWindow.offsetWidth;
+        macMessageWindow.classList.add('is-open');
+        const nameInput = document.getElementById('senderName');
+        if (nameInput) window.setTimeout(() => nameInput.focus(), 140);
+        lucide.createIcons();
+      }
+
+      if (isMinimized) lucide.createIcons();
+    };
+
+    openMessageWindowBtn.addEventListener('click', () => setMessageDrawerState('open'));
+    minimizeMsgBtn.addEventListener('click', () => setMessageDrawerState('minimized'));
+    minimizedDockBar.addEventListener('click', () => setMessageDrawerState('open'));
+    closeMsgBtn.addEventListener('click', () => setMessageDrawerState('closed'));
 
     expandMsgBtn.addEventListener('click', () => {
       macMessageWindow.classList.toggle('max-w-md');
       macMessageWindow.classList.toggle('max-w-xl');
     });
 
-    closeMsgBtn.addEventListener('click', () => {
-      macMessageWindow.classList.add('hidden');
-      minimizedDockBar.classList.add('hidden');
-      minimizedDockBar.classList.remove('flex');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !macMessageWindow.classList.contains('hidden')) {
+        setMessageDrawerState('closed');
+      }
     });
 
     contactForm.addEventListener('submit', (e) => {
@@ -2525,6 +2745,96 @@
         }, 2500);
       });
     }
+
+    // ==================== 10. SCROLL REVEALS + HOVER ZOOM ====================
+    (function initScrollRevealCards() {
+      window.__portfolioRevealBound = true;
+      if (motionQuery.matches) return;
+
+      const targets = Array.from(
+        document.querySelectorAll('#milestones .theme-card, #contact .theme-card')
+      ).filter((el) => el.tagName !== 'SPAN');
+
+      document.querySelectorAll('#journey .space-y-16 > .grid').forEach((el) => targets.push(el));
+
+      targets.forEach((el, index) => {
+        el.classList.add('scroll-reveal', 'zoom-card');
+        el.style.setProperty('--reveal-index', String(index % 6));
+        el.querySelectorAll('img, .theme-elevated').forEach((inner) => {
+          if (inner.tagName === 'IMG' && inner.closest('.theme-elevated')) return;
+          inner.classList.add('zoom-target');
+        });
+      });
+
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach((el) => {
+          el.classList.remove('scroll-reveal');
+          el.classList.add('is-visible');
+        });
+        return;
+      }
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add('is-visible');
+          revealObserver.unobserve(el);
+          window.setTimeout(() => {
+            el.classList.remove('scroll-reveal', 'is-visible');
+          }, 1100);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      targets.forEach((el) => revealObserver.observe(el));
+    })();
+
+    // ==================== 11. LEFT-EDGE KUDOS PILL ====================
+    (function initKudosPill() {
+      const kudosPill = document.getElementById('kudosPill');
+      const kudosCount = document.getElementById('kudosCount');
+      const kudosPlus = document.getElementById('kudosPlus');
+      if (!kudosPill || !kudosCount) return;
+
+      kudosPill.dataset.kudosBound = 'true';
+
+      const KUDOS_KEY = 'jeremy_portfolio_kudos';
+      let kudos = 0;
+
+      try {
+        kudos = parseInt(window.localStorage.getItem(KUDOS_KEY) || '0', 10) || 0;
+      } catch (err) {
+        kudos = 0;
+      }
+
+      kudosCount.textContent = String(kudos);
+
+      kudosPill.addEventListener('click', () => {
+        kudos += 1;
+        kudosCount.textContent = String(kudos);
+
+        try {
+          window.localStorage.setItem(KUDOS_KEY, String(kudos));
+        } catch (err) {
+          /* ignore storage errors */
+        }
+
+        if (kudosPlus) {
+          kudosPlus.classList.remove('is-popping');
+          void kudosPlus.offsetWidth;
+          kudosPlus.classList.add('is-popping');
+        }
+
+        kudosPill.classList.remove('is-bumped');
+        void kudosPill.offsetWidth;
+        kudosPill.classList.add('is-bumped');
+
+        window.setTimeout(() => {
+          kudosPill.classList.remove('is-bumped');
+          if (kudosPlus) kudosPlus.classList.remove('is-popping');
+        }, 950);
+      });
+    })();
 
     // ==================== 9. PROJECT SCREENSHOTS LIGHTBOX (POS + MT. APO + LTO) ====================
     const lightboxGalleries = {
