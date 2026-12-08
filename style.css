@@ -1658,6 +1658,14 @@ html.light .tech-grid .tech-tile:focus-visible {
   stroke-width: 1.9;
 }
 
+.tech-tile .tech-inline-icon {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  stroke: none;
+}
+
 .tech-tile .tech-label {
   font-size: 9px;
   line-height: 1.1;
@@ -1672,6 +1680,11 @@ html.light .tech-grid .tech-tile:focus-visible {
 
   .tech-tile .tech-icon svg,
   .tech-tile .tech-icon i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tech-tile .tech-inline-icon {
     width: 24px;
     height: 24px;
   }
