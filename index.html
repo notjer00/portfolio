@@ -758,6 +758,151 @@
       .chat-typing span { animation: none; }
     }
 
+    /* ==================== EDITORIAL SECTION ENHANCEMENTS ==================== */
+    /* Active Nav Link Pill */
+    .nav-link {
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.5rem;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-link.is-active {
+      color: var(--text-primary);
+      background-color: rgba(120, 120, 130, 0.14);
+      font-weight: 600;
+    }
+
+    /* Hero Ambient Glow & Marquee Edge Fade */
+    .hero-portrait-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.08) 0%, rgba(99, 102, 241, 0.05) 36%, transparent 70%);
+    }
+
+    html.light .hero-portrait-glow {
+      background: radial-gradient(circle at 50% 42%, rgba(17, 17, 19, 0.07) 0%, rgba(99, 102, 241, 0.05) 38%, transparent 70%);
+    }
+
+    .hero-marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+
+    /* Active Coverflow Rim Highlight */
+    .carousel-card.is-active {
+      box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    html.light .carousel-card.is-active {
+      box-shadow: 0 24px 60px -18px rgba(17, 17, 19, 0.22), 0 0 0 1px rgba(17, 17, 19, 0.1);
+    }
+
+    /* Restrained Cursor Spotlight Card Glow */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.22),
+        transparent 65%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    html.light .spotlight-card::before {
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(17, 17, 19, 0.22),
+        transparent 65%
+      );
+    }
+
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.045),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    html.light .spotlight-card::after {
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(17, 17, 19, 0.035),
+        transparent 65%
+      );
+    }
+
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Muted Editorial Accent Badges */
+    .badge-sky {
+      background: rgba(56, 189, 248, 0.11);
+      border-color: rgba(56, 189, 248, 0.28);
+      color: #38bdf8;
+    }
+    html.light .badge-sky { color: #0284c7; }
+
+    .badge-violet {
+      background: rgba(168, 85, 247, 0.11);
+      border-color: rgba(168, 85, 247, 0.28);
+      color: #c084fc;
+    }
+    html.light .badge-violet { color: #7e22ce; }
+
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.11);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: #34d399;
+    }
+    html.light .badge-emerald { color: #047857; }
+
+    .badge-amber {
+      background: rgba(245, 158, 11, 0.11);
+      border-color: rgba(245, 158, 11, 0.28);
+      color: #fbbf24;
+    }
+    html.light .badge-amber { color: #b45309; }
+
+    /* Milestones Mini-Diagram Canvas */
+    .milestone-diagram {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      background-image: radial-gradient(var(--grid-line) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    /* Journey Stage Transition */
+    .journey-fade {
+      transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .journey-fade.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -810,12 +955,12 @@
       </a>
 
       <!-- Center Navigation Links (Desktop) -->
-      <div class="hidden md:flex items-center gap-6 lg:gap-8">
-        <a href="#work" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">WORK</a>
-        <a href="#capabilities" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">WHAT I CAN DO</a>
-        <a href="#about" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">ABOUT</a>
-        <a href="#milestones" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">MILESTONES</a>
-        <a href="#journey" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current transition-colors">JOURNEY</a>
+      <div class="hidden md:flex items-center gap-2 lg:gap-4">
+        <a href="#work" data-nav-section="work" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current">WORK</a>
+        <a href="#capabilities" data-nav-section="capabilities" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current">WHAT I CAN DO</a>
+        <a href="#about" data-nav-section="about" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current">ABOUT</a>
+        <a href="#milestones" data-nav-section="milestones" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current">MILESTONES</a>
+        <a href="#journey" data-nav-section="journey" class="nav-link font-mono text-[11px] tracking-[0.16em] uppercase theme-muted hover:text-current">JOURNEY</a>
       </div>
 
       <!-- Right Controls: Theme Toggle + Hire Me CTA + Mobile Menu -->
@@ -850,8 +995,11 @@
   <!-- ==================== HERO SECTION ==================== -->
   <section id="top" class="hero-wrapper relative min-h-screen w-full flex flex-col justify-end items-center overflow-hidden pt-28">
     
-    <!-- Giant Background Outlined Scrolling Marquee -->
-    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Subtle Ambient Radial Spotlight Behind Portrait -->
+    <div class="hero-portrait-glow absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+    <!-- Giant Background Outlined Scrolling Marquee with Edge Fade -->
+    <div class="hero-marquee-mask absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden" aria-hidden="true">
       <div class="animate-marquee whitespace-nowrap">
         <span class="marquee-outline-text text-[21vw] sm:text-[18vw] lg:text-[15.5vw] leading-none pr-10">
           MACANERAS NEMENZO • JEREMY • MACANERAS NEMENZO • JEREMY • 
@@ -865,7 +1013,6 @@
     <!-- Centered Foreground Cutout Portrait Container (z-10 in front of marquee) -->
     <div class="relative z-10 w-full max-w-lg sm:max-w-xl px-4 flex flex-col items-center justify-end mt-auto">
       <div class="group relative w-[290px] sm:w-[360px] md:w-[410px] h-[410px] sm:h-[490px] md:h-[540px] flex items-end justify-center">
-        <!-- Permanent Hero Portrait -->
         <img
           src="assets/profile-front.png"
           alt="Jeremy Macaneras Nemenzo Portrait"
@@ -876,13 +1023,19 @@
     </div>
 
     <!-- Bottom-Left Floating Status Pill -->
-    <div class="hidden sm:flex items-center gap-2.5 fixed sm:absolute bottom-6 left-6 z-20 floating-nav border px-3.5 py-2 rounded-full shadow-md">
+    <div class="hidden sm:flex items-center gap-2.5 absolute bottom-6 left-6 z-20 floating-nav border px-3.5 py-2 rounded-full shadow-md">
       <span class="relative flex h-2 w-2">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
         <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
       </span>
       <span class="font-mono text-[11px] tracking-wider theme-muted">Open to BSIT Internship &amp; Web Projects</span>
     </div>
+
+    <!-- Bottom-Center Subtle Scroll Cue -->
+    <a href="#work" class="hidden md:inline-flex items-center gap-1.5 absolute bottom-6 left-1/2 -translate-x-1/2 z-20 floating-nav border px-3.5 py-1.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase theme-muted hover:text-current transition-colors">
+      <span>SCROLL</span>
+      <i data-lucide="arrow-down" class="w-3 h-3"></i>
+    </a>
 
     <!-- Bottom-Right Vertical Rotated Micro-Label -->
     <div class="hidden sm:flex flex-col items-center gap-3 absolute bottom-7 right-6 z-20 pointer-events-none">
@@ -898,7 +1051,10 @@
     <!-- Section Header -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
       <div>
-        <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">SELECTED WORK</p>
+        <div class="flex items-center gap-2.5 mb-3">
+          <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted">SELECTED WORK</p>
+          <span class="font-mono text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded-full theme-card border theme-muted">05 PROJECTS</span>
+        </div>
         <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
           Work Gallery<span class="typing-cursor"></span>
         </h2>
@@ -947,7 +1103,7 @@
             <span>View Project</span>
             <span>→</span>
           </button>
-          <button id="viewScreensBtn" class="theme-card border px-6 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all">
+          <button id="viewScreensBtn" class="theme-card border px-6 py-2.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.98] transition-all">
             <span>View Screens</span>
             <i data-lucide="images" class="w-4 h-4"></i>
           </button>
@@ -972,9 +1128,14 @@
 
         <!-- Interactive 4x4 Tech Stack & Tool Grid -->
         <div class="mt-8">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center justify-between mb-2">
             <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">CORE STACK &amp; TOOLS (16)</span>
-            <span id="stackTooltipDisplay" class="font-mono text-[11px] font-medium truncate max-w-[200px] text-right">Hover a tool</span>
+            <span class="font-mono text-[10px] uppercase tracking-wider theme-muted">HOVER / TAP</span>
+          </div>
+          <!-- Non-Truncating Full-Width Active Tool Readout -->
+          <div class="theme-elevated border rounded-xl px-3.5 py-2 mb-3.5 flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
+            <span id="stackTooltipDisplay" class="font-mono text-[11px] font-medium leading-snug">Hover or tap a tool to inspect its role</span>
           </div>
           <div id="techGrid" class="tech-grid grid grid-cols-4 gap-3">
             <!-- 16 Interactive Tool Tiles populated by JS -->
@@ -986,11 +1147,12 @@
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
         
         <!-- Card 01 -->
-        <div class="theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
+        <div class="spotlight-card theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all relative">
+          <div class="h-[2px] w-14 rounded-full bg-sky-400/60 mb-5"></div>
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center justify-between mb-5">
               <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">01</span>
-              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl border badge-sky flex items-center justify-center">
                 <i data-lucide="code-2" class="w-5 h-5"></i>
               </div>
             </div>
@@ -1014,11 +1176,12 @@
         </div>
 
         <!-- Card 02 -->
-        <div class="theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
+        <div class="spotlight-card theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all relative">
+          <div class="h-[2px] w-14 rounded-full bg-violet-400/60 mb-5"></div>
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center justify-between mb-5">
               <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">02</span>
-              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl border badge-violet flex items-center justify-center">
                 <i data-lucide="layers" class="w-5 h-5"></i>
               </div>
             </div>
@@ -1039,11 +1202,12 @@
         </div>
 
         <!-- Card 03 -->
-        <div class="sm:col-span-2 theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all">
+        <div class="spotlight-card sm:col-span-2 theme-card border rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all relative">
+          <div class="h-[2px] w-14 rounded-full bg-emerald-400/60 mb-5"></div>
           <div>
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center justify-between mb-5">
               <span class="font-mono text-3xl font-bold tracking-tighter opacity-35">03</span>
-              <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center">
+              <div class="w-10 h-10 rounded-xl border badge-emerald flex items-center justify-center">
                 <i data-lucide="cpu" class="w-5 h-5"></i>
               </div>
             </div>
@@ -1074,10 +1238,10 @@
     </h2>
 
     <!-- Main Profile Card -->
-    <div class="theme-card border rounded-3xl p-6 sm:p-10 mb-6">
+    <div class="spotlight-card theme-card border rounded-3xl p-6 sm:p-10 mb-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b theme-border">
         <div class="flex items-center gap-4 sm:gap-5">
-          <!-- Circular Monogram/Portrait Badge -->
+          <!-- Front-Facing Portrait Badge -->
           <div class="about-avatar w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border flex items-center justify-center shrink-0 overflow-hidden">
             <img
               src="assets/profile-front.png"
@@ -1093,23 +1257,40 @@
                 <i data-lucide="check" class="w-3 h-3"></i>
               </span>
             </div>
-            <p class="font-mono text-xs theme-muted mt-1">BS Information Technology • Digos City, Davao del Sur</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <p class="font-mono text-xs theme-muted">BS Information Technology • Digos City, Davao del Sur</p>
+            </div>
           </div>
         </div>
 
-        <!-- 3 Stat Counters -->
-        <div class="grid grid-cols-3 gap-4 sm:gap-8">
-          <div>
-            <div class="font-mono text-2xl sm:text-3xl font-bold">02</div>
-            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">Featured Systems</div>
+        <!-- 3 Stat Counters with Subtle Dividers & Micro-Icons -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-6">
+          <div class="sm:border-l sm:pl-5 theme-border">
+            <div class="flex items-center gap-1.5 font-mono text-2xl sm:text-3xl font-bold">
+              <span>02</span>
+            </div>
+            <div class="flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">
+              <i data-lucide="layers" class="w-3 h-3"></i>
+              <span>Featured Systems</span>
+            </div>
           </div>
-          <div>
+          <div class="sm:border-l sm:pl-5 theme-border">
             <div class="font-mono text-2xl sm:text-3xl font-bold">3rd Yr</div>
-            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">BSIT Student</div>
+            <div class="flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">
+              <i data-lucide="graduation-cap" class="w-3 h-3"></i>
+              <span>BSIT Student</span>
+            </div>
           </div>
-          <div>
+          <div class="sm:border-l sm:pl-5 theme-border">
             <div class="font-mono text-2xl sm:text-3xl font-bold">DSSC</div>
-            <div class="font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">Davao del Sur</div>
+            <div class="flex items-center gap-1 font-mono text-[10px] tracking-wider uppercase theme-muted mt-0.5">
+              <i data-lucide="map-pin" class="w-3 h-3"></i>
+              <span>Davao del Sur</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1120,7 +1301,7 @@
           I'm a 3rd-year Bachelor of Science in Information Technology (BSIT) student at <strong class="text-current font-semibold">Davao del Sur State College (DSSC)</strong> in Digos City, Philippines, focused on building full-stack web applications (Laravel 13, React, Inertia.js, MySQL) and clean UI/UX prototypes in Figma.
         </p>
 
-        <button id="openResumeModalBtn" class="self-start lg:self-end shrink-0 theme-elevated border hover:border-current px-5 py-3 rounded-xl font-mono text-xs tracking-wider uppercase font-medium inline-flex items-center gap-2 transition-all cursor-pointer">
+        <button id="openResumeModalBtn" class="self-start lg:self-end shrink-0 theme-elevated border hover:border-current hover:-translate-y-0.5 px-5 py-3 rounded-xl font-mono text-xs tracking-wider uppercase font-medium inline-flex items-center gap-2 transition-all cursor-pointer shadow-sm">
           <span>Download my resume</span>
           <span>→</span>
         </button>
@@ -1130,41 +1311,70 @@
     <!-- Bottom Row: Currently Strip (Left) + Interactive Trait Card (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <!-- Left: CURRENTLY 3-Column Mini Status Strip -->
-      <div class="lg:col-span-8 theme-card border rounded-2xl p-6 flex flex-col justify-between">
-        <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted mb-5 block">CURRENTLY</span>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <div class="theme-elevated border rounded-xl p-4">
-            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
-              <i data-lucide="hammer" class="w-3.5 h-3.5"></i>
-              <span>Building</span>
+      <div class="spotlight-card lg:col-span-8 theme-card border rounded-2xl p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between mb-5">
+          <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted">CURRENTLY</span>
+          <span class="font-mono text-[10px] uppercase tracking-wider theme-muted">ACTIVE FOCUS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="theme-elevated border rounded-xl p-4 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-lg border badge-emerald flex items-center justify-center">
+                  <i data-lucide="hammer" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="font-mono text-[9px] uppercase tracking-widest theme-muted">BUILDING</span>
+              </div>
+              <p class="text-sm font-semibold">Mt. Apo Tour Capstone</p>
             </div>
-            <p class="text-sm font-semibold">Mt. Apo Tour Capstone</p>
+            <div class="w-full h-1 rounded-full bg-zinc-500/20 mt-4 overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-emerald-400/75"></div>
+            </div>
           </div>
-          <div class="theme-elevated border rounded-xl p-4">
-            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
-              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-              <span>Exploring</span>
+
+          <div class="theme-elevated border rounded-xl p-4 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-lg border badge-violet flex items-center justify-center">
+                  <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="font-mono text-[9px] uppercase tracking-widest theme-muted">EXPLORING</span>
+              </div>
+              <p class="text-sm font-semibold">K-Means Clustering</p>
             </div>
-            <p class="text-sm font-semibold">K-Means Clustering</p>
+            <div class="w-full h-1 rounded-full bg-zinc-500/20 mt-4 overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-violet-400/75"></div>
+            </div>
           </div>
-          <div class="theme-elevated border rounded-xl p-4">
-            <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider theme-muted mb-1.5">
-              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-              <span>Learning</span>
+
+          <div class="theme-elevated border rounded-xl p-4 flex flex-col justify-between hover:-translate-y-0.5 transition-transform">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-lg border badge-sky flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="font-mono text-[9px] uppercase tracking-widest theme-muted">LEARNING</span>
+              </div>
+              <p class="text-sm font-semibold">Full-Stack Architecture</p>
             </div>
-            <p class="text-sm font-semibold">Full-Stack Architecture</p>
+            <div class="w-full h-1 rounded-full bg-zinc-500/20 mt-4 overflow-hidden">
+              <div class="h-full w-2/3 rounded-full bg-sky-400/75"></div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Right: Interactive TRAIT Card -->
-      <button id="traitCycleBtn" style="perspective: 800px;" class="lg:col-span-4 trait-card theme-card border rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
+      <button id="traitCycleBtn" style="perspective: 800px;" class="spotlight-card lg:col-span-4 trait-card theme-card border rounded-2xl p-6 text-left flex flex-col justify-between group hover:-translate-y-1 transition-all cursor-pointer relative overflow-hidden">
         <div id="traitCardInner" class="trait-card-inner flex flex-col justify-between h-full w-full">
           <div class="flex items-center justify-between w-full">
             <span class="font-mono text-[10px] tracking-[0.22em] uppercase theme-muted">TRAIT • CLICK TO FLIP</span>
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5 theme-muted group-hover:rotate-180 transition-transform duration-500"></i>
           </div>
-          <div class="my-6">
+          <div class="my-5">
+            <span id="traitBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border badge-sky font-mono text-[9px] uppercase tracking-wider mb-3">
+              CORE STRENGTH
+            </span>
             <p id="traitValue" class="text-2xl sm:text-3xl font-extrabold tracking-tight transition-all duration-300">
               Problem Solver
             </p>
@@ -1172,12 +1382,15 @@
               Breaking complex requirements into clean modular logic.
             </p>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span class="trait-dot w-5 h-1 rounded-full theme-cta transition-all"></span>
-            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
-            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
-            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
-            <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-1.5">
+              <span class="trait-dot w-5 h-1 rounded-full theme-cta transition-all"></span>
+              <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+              <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+              <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+              <span class="trait-dot w-2 h-1 rounded-full bg-zinc-500/40 transition-all"></span>
+            </div>
+            <span id="traitCounter" class="font-mono text-[10px] theme-muted">1 / 5</span>
           </div>
         </div>
       </button>
@@ -1187,104 +1400,186 @@
   <!-- ==================== MILESTONES & RECOGNITION SECTION ==================== -->
   <section id="milestones" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
     <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">RECOGNITION &amp; OUTPUTS</p>
-    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-12">
-      Milestones &amp; Recognition
-    </h2>
+    <div class="flex flex-wrap items-center gap-3 mb-12">
+      <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+        Milestones &amp; Recognition
+      </h2>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border badge-violet font-mono text-[10px] tracking-[0.16em] uppercase">
+        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+        <span>BSIT 2026 • DSSC</span>
+      </span>
+    </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- Left: 2x2 Photo / Visual Artifact Collage Grid -->
-      <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
-          <div class="flex items-center justify-between">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left: 2x2 Custom SVG Mini-Diagrams -->
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- 01 / DEFENSE -->
+        <div class="spotlight-card theme-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">01 / DEFENSE</span>
-            <i data-lucide="presentation" class="w-4 h-4 theme-muted"></i>
+            <span class="px-2 py-0.5 rounded-full border badge-emerald font-mono text-[9px] uppercase tracking-wider">CAPSTONE</span>
           </div>
-          <div class="my-auto py-2">
-            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
-              <span class="font-mono text-xs tracking-wider uppercase opacity-75">DSSC BSIT PANEL</span>
-            </div>
+          <div class="milestone-diagram rounded-xl p-3 my-auto">
+            <svg viewBox="0 0 220 82" class="w-full h-20" fill="none" aria-hidden="true">
+              <rect x="6" y="24" width="54" height="32" rx="7" stroke="currentColor" stroke-opacity="0.3" fill="rgba(16,185,129,0.08)"/>
+              <text x="33" y="43" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8">JOINERS</text>
+              <path d="M62 40H81" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <rect x="83" y="18" width="60" height="44" rx="8" stroke="#34d399" stroke-opacity="0.65" fill="rgba(16,185,129,0.14)"/>
+              <text x="113" y="38" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">K-MEANS</text>
+              <text x="113" y="49" text-anchor="middle" fill="currentColor" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="7">1:5 RATIO</text>
+              <path d="M145 40H162" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <rect x="164" y="24" width="50" height="32" rx="7" stroke="currentColor" stroke-opacity="0.3" fill="rgba(16,185,129,0.08)"/>
+              <text x="189" y="43" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8">DIGOS</text>
+            </svg>
           </div>
-          <p class="text-xs font-semibold">Capstone Proposal &amp; Concept Defense</p>
+          <p class="text-xs font-semibold mt-3">Capstone Proposal &amp; Concept Defense</p>
         </div>
 
-        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
-          <div class="flex items-center justify-between">
+        <!-- 02 / DATA LAB -->
+        <div class="spotlight-card theme-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">02 / DATA LAB</span>
-            <i data-lucide="cpu" class="w-4 h-4 theme-muted"></i>
+            <span class="px-2 py-0.5 rounded-full border badge-violet font-mono text-[9px] uppercase tracking-wider">COLAB</span>
           </div>
-          <div class="my-auto py-2">
-            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
-              <span class="font-mono text-xs tracking-wider uppercase opacity-75">K-MEANS &amp; COLAB</span>
-            </div>
+          <div class="milestone-diagram rounded-xl p-3 my-auto">
+            <svg viewBox="0 0 220 82" class="w-full h-20" fill="none" aria-hidden="true">
+              <line x1="16" y1="68" x2="105" y2="68" stroke="currentColor" stroke-opacity="0.25"/>
+              <line x1="16" y1="12" x2="16" y2="68" stroke="currentColor" stroke-opacity="0.25"/>
+              <circle cx="36" cy="28" r="3" fill="#c084fc"/>
+              <circle cx="44" cy="22" r="2.5" fill="#c084fc" fill-opacity="0.7"/>
+              <circle cx="31" cy="35" r="2.5" fill="#c084fc" fill-opacity="0.7"/>
+              <circle cx="78" cy="24" r="3" fill="#38bdf8"/>
+              <circle cx="86" cy="31" r="2.5" fill="#38bdf8" fill-opacity="0.7"/>
+              <circle cx="72" cy="19" r="2.5" fill="#38bdf8" fill-opacity="0.7"/>
+              <circle cx="62" cy="52" r="3" fill="#34d399"/>
+              <circle cx="70" cy="56" r="2.5" fill="#34d399" fill-opacity="0.7"/>
+              <circle cx="55" cy="48" r="2.5" fill="#34d399" fill-opacity="0.7"/>
+              <rect x="116" y="16" width="96" height="50" rx="7" stroke="currentColor" stroke-opacity="0.25" fill="rgba(168,85,247,0.08)"/>
+              <text x="124" y="33" fill="#c084fc" font-family="JetBrains Mono, monospace" font-size="7.5">KMeans(k=3)</text>
+              <text x="124" y="45" fill="currentColor" fill-opacity="0.65" font-family="JetBrains Mono, monospace" font-size="7">fit_predict()</text>
+              <text x="124" y="57" fill="currentColor" fill-opacity="0.45" font-family="JetBrains Mono, monospace" font-size="7">scikit-learn</text>
+            </svg>
           </div>
-          <p class="text-xs font-semibold">ITEL 601 Clustering &amp; Classification</p>
+          <p class="text-xs font-semibold mt-3">ITEL 601 Clustering &amp; Classification</p>
         </div>
 
-        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
-          <div class="flex items-center justify-between">
+        <!-- 03 / FULL-STACK -->
+        <div class="spotlight-card theme-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">03 / FULL-STACK</span>
-            <i data-lucide="database" class="w-4 h-4 theme-muted"></i>
+            <span class="px-2 py-0.5 rounded-full border badge-amber font-mono text-[9px] uppercase tracking-wider">RBAC</span>
           </div>
-          <div class="my-auto py-2">
-            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
-              <span class="font-mono text-xs tracking-wider uppercase opacity-75">LARAVEL 13 + REACT</span>
-            </div>
+          <div class="milestone-diagram rounded-xl p-3 my-auto">
+            <svg viewBox="0 0 220 82" class="w-full h-20" fill="none" aria-hidden="true">
+              <rect x="8" y="22" width="56" height="38" rx="7" stroke="#fbbf24" stroke-opacity="0.55" fill="rgba(245,158,11,0.1)"/>
+              <text x="36" y="39" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">REACT</text>
+              <text x="36" y="50" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="7">INERTIA</text>
+              <path d="M66 41H82" stroke="#fbbf24" stroke-width="1.5"/>
+              <rect x="84" y="22" width="60" height="38" rx="7" stroke="currentColor" stroke-opacity="0.35" fill="rgba(245,158,11,0.06)"/>
+              <text x="114" y="39" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">LARAVEL</text>
+              <text x="114" y="50" text-anchor="middle" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="7">v13 API</text>
+              <path d="M146 41H162" stroke="#fbbf24" stroke-width="1.5"/>
+              <rect x="164" y="22" width="48" height="38" rx="7" stroke="currentColor" stroke-opacity="0.3" fill="rgba(56,189,248,0.08)"/>
+              <text x="188" y="44" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="8">MYSQL</text>
+            </svg>
           </div>
-          <p class="text-xs font-semibold">POS &amp; Inventory System Architecture</p>
+          <p class="text-xs font-semibold mt-3">POS &amp; Inventory System Architecture</p>
         </div>
 
-        <div class="theme-card border rounded-2xl p-5 aspect-[4/3] flex flex-col justify-between relative overflow-hidden group">
-          <div class="flex items-center justify-between">
+        <!-- 04 / UI/UX -->
+        <div class="spotlight-card theme-card border rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
             <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">04 / UI/UX</span>
-            <i data-lucide="sparkles" class="w-4 h-4 theme-muted"></i>
+            <span class="px-2 py-0.5 rounded-full border badge-sky font-mono text-[9px] uppercase tracking-wider">PROTOTYPE</span>
           </div>
-          <div class="my-auto py-2">
-            <div class="w-full h-16 rounded-xl theme-elevated border flex items-center justify-center mb-2">
-              <span class="font-mono text-xs tracking-wider uppercase opacity-75">FIGMA PROTOTYPES</span>
-            </div>
+          <div class="milestone-diagram rounded-xl p-3 my-auto">
+            <svg viewBox="0 0 220 82" class="w-full h-20" fill="none" aria-hidden="true">
+              <rect x="12" y="14" width="84" height="54" rx="7" stroke="currentColor" stroke-opacity="0.3" fill="rgba(56,189,248,0.07)"/>
+              <rect x="18" y="21" width="22" height="40" rx="3" fill="rgba(56,189,248,0.18)"/>
+              <rect x="44" y="21" width="46" height="16" rx="3" stroke="currentColor" stroke-opacity="0.25"/>
+              <rect x="44" y="41" width="21" height="20" rx="3" stroke="currentColor" stroke-opacity="0.25"/>
+              <rect x="69" y="41" width="21" height="20" rx="3" stroke="currentColor" stroke-opacity="0.25"/>
+              <rect x="108" y="20" width="66" height="44" rx="7" stroke="#38bdf8" stroke-opacity="0.55" fill="rgba(56,189,248,0.1)"/>
+              <text x="141" y="39" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="7.5">LTMS UI</text>
+              <text x="141" y="50" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="7">5-STEP</text>
+              <rect x="164" y="50" width="44" height="16" rx="5" fill="#38bdf8"/>
+              <text x="186" y="61" text-anchor="middle" fill="#09090b" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">Figma</text>
+            </svg>
           </div>
-          <p class="text-xs font-semibold">LTO LTMS Portal UI/UX Redesign</p>
+          <p class="text-xs font-semibold mt-3">LTO LTMS Portal UI/UX Redesign</p>
         </div>
       </div>
 
-      <!-- Right: 3 Interactive Milestone Cards (Chronological) -->
-      <div class="lg:col-span-6 flex flex-col gap-4">
-        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="BSIT Capstone Concept Paper — DSSC (Nov – Dec 2026)" data-desc="Developed a 3rd-year BSIT Capstone Concept Paper at Davao del Sur State College (Web-Based Mt. Apo Tour Reservation System with K-Means-Based Joiner Grouping Decision Support), alongside interactive web and Botpress prototypes.">
+      <!-- Center: Vertical Timeline Connector Spine (Desktop) -->
+      <div class="hidden lg:flex lg:col-span-1 flex-col items-center justify-between py-12 relative" aria-hidden="true">
+        <div class="w-[1px] h-full theme-border border-l"></div>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80 ring-4 ring-emerald-500/15 absolute top-[18%]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80 ring-4 ring-amber-500/15 absolute top-1/2 -translate-y-1/2"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400/80 ring-4 ring-sky-500/15 absolute bottom-[18%]"></span>
+      </div>
+
+      <!-- Right: 3 Interactive Milestone Cards with Thumbnails & Tags -->
+      <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+        <div class="spotlight-card milestone-item theme-card border rounded-2xl p-5 sm:p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="BSIT Capstone Concept Paper — DSSC (Nov – Dec 2026)" data-desc="Developed a 3rd-year BSIT Capstone Concept Paper at Davao del Sur State College (Web-Based Mt. Apo Tour Reservation System with K-Means-Based Joiner Grouping Decision Support), alongside interactive web and Botpress prototypes.">
           <div class="flex items-start justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">NOV – DEC 2026 • DAVAO DEL SUR STATE COLLEGE</span>
-              <h3 class="text-lg font-bold mt-1">3rd-Year BSIT Capstone Concept Paper</h3>
-              <p class="theme-muted text-xs sm:text-sm mt-1.5">Mt. Apo Tour Reservation System with K-Means Joiner Grouping, web &amp; Botpress prototypes.</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase theme-muted">NOV – DEC 2026 • DSSC</span>
+                <span class="px-2 py-0.5 rounded-full border badge-emerald font-mono text-[9px] uppercase tracking-wider">CAPSTONE PROPOSAL</span>
+              </div>
+              <h3 class="text-lg font-bold">3rd-Year BSIT Capstone Concept Paper</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1">Mt. Apo Tour Reservation System with K-Means Joiner Grouping, web &amp; Botpress prototypes.</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">K-Means</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">Botpress</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">Python</span>
+              </div>
             </div>
-            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </span>
+            <button type="button" onclick="event.stopPropagation(); openMtApoLightbox(1)" title="Preview Mt. Apo Screen" class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl overflow-hidden border theme-border shrink-0 group relative cursor-pointer">
+              <img src="assets/mt-apo-landing.png" alt="Mt. Apo Tour Reservation preview" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            </button>
           </div>
         </div>
 
-        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="ELEVATION POS & Inventory Management System (Aug – Oct 2026)" data-desc="Built ELEVATION POS & Inventory Management System (Laravel 13, React, Inertia.js, MySQL) with 3-tier RBAC (Superadmin, Admin, Cashier), SKU checkout, and commission reporting.">
+        <div class="spotlight-card milestone-item theme-card border rounded-2xl p-5 sm:p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="ELEVATION POS & Inventory Management System (Aug – Oct 2026)" data-desc="Built ELEVATION POS & Inventory Management System (Laravel 13, React, Inertia.js, MySQL) with 3-tier RBAC (Superadmin, Admin, Cashier), SKU checkout, and commission reporting.">
           <div class="flex items-start justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">AUG – OCT 2026 • LARAVEL 13 + REACT</span>
-              <h3 class="text-lg font-bold mt-1">ELEVATION POS &amp; Inventory System</h3>
-              <p class="theme-muted text-xs sm:text-sm mt-1.5">3-tier RBAC, SKU checkout, and commission reporting.</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase theme-muted">AUG – OCT 2026 • FULL-STACK</span>
+                <span class="px-2 py-0.5 rounded-full border badge-amber font-mono text-[9px] uppercase tracking-wider">FEATURED SYSTEM</span>
+              </div>
+              <h3 class="text-lg font-bold">ELEVATION POS &amp; Inventory System</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1">3-tier RBAC, SKU checkout, and commission reporting.</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">Laravel 13</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">React</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">MySQL</span>
+              </div>
             </div>
-            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </span>
+            <button type="button" onclick="event.stopPropagation(); openPosLightbox(0)" title="Preview ELEVATION POS Screen" class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl overflow-hidden border theme-border shrink-0 group relative cursor-pointer">
+              <img src="assets/pos-preview.png" alt="ELEVATION POS preview" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            </button>
           </div>
         </div>
 
-        <div class="milestone-item theme-card border rounded-2xl p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="LTO LTMS Portal UI/UX Redesign & Portfolio Launch (Sep 2026)" data-desc="Designed the LTO LTMS Portal UI/UX Redesign in Figma and published my personal developer portfolio on GitHub Pages.">
+        <div class="spotlight-card milestone-item theme-card border rounded-2xl p-5 sm:p-6 hover:-translate-y-0.5 transition-all cursor-pointer" data-title="LTO LTMS Portal UI/UX Redesign & Portfolio Launch (Sep 2026)" data-desc="Designed the LTO LTMS Portal UI/UX Redesign in Figma and published my personal developer portfolio on GitHub Pages.">
           <div class="flex items-start justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] tracking-[0.2em] uppercase theme-muted">SEP 2026 • FIGMA &amp; GITHUB PAGES</span>
-              <h3 class="text-lg font-bold mt-1">LTO LTMS UI/UX &amp; Portfolio Launch</h3>
-              <p class="theme-muted text-xs sm:text-sm mt-1.5">Designed the LTO LTMS Portal in Figma and published my portfolio on GitHub Pages.</p>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase theme-muted">SEP 2026 • FIGMA &amp; WEB</span>
+                <span class="px-2 py-0.5 rounded-full border badge-sky font-mono text-[9px] uppercase tracking-wider">PORTFOLIO LAUNCH</span>
+              </div>
+              <h3 class="text-lg font-bold">LTO LTMS UI/UX &amp; Portfolio Launch</h3>
+              <p class="theme-muted text-xs sm:text-sm mt-1">Designed the LTO LTMS Portal in Figma and published my portfolio on GitHub Pages.</p>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">Figma</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">GitHub Pages</span>
+                <span class="px-2 py-0.5 rounded-md font-mono text-[10px] theme-elevated border">HTML/CSS</span>
+              </div>
             </div>
-            <span class="w-9 h-9 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
-              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-            </span>
+            <button type="button" onclick="event.stopPropagation(); openLtoLightbox(0)" title="Preview LTO LTMS Screen" class="w-20 h-20 sm:w-24 sm:h-20 rounded-xl overflow-hidden border theme-border shrink-0 group relative cursor-pointer">
+              <img src="assets/lto-dashboard.png" alt="LTO LTMS Portal preview" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            </button>
           </div>
         </div>
       </div>
@@ -1293,32 +1588,43 @@
 
   <!-- ==================== EDUCATION & TECHNICAL JOURNEY SECTION ==================== -->
   <section id="journey" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t theme-border">
-    <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">GROWTH &amp; EXPERIENCE</p>
-    <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-      Education &amp; Technical Journey
-    </h2>
-    <p class="theme-muted text-sm sm:text-base max-w-2xl mb-16">
-      Academic milestones, software engineering coursework, and practical systems built across my Information Technology journey in Digos City.
-    </p>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+      <div>
+        <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-3">GROWTH &amp; EXPERIENCE</p>
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          Education &amp; Technical Journey
+        </h2>
+        <p class="theme-muted text-sm sm:text-base max-w-2xl">
+          Academic milestones, software engineering coursework, and practical systems built across my Information Technology journey in Digos City.
+        </p>
+      </div>
+
+      <!-- Interactive Stage Switcher Tabs -->
+      <div class="flex items-center gap-1.5 p-1 rounded-xl theme-card border self-start sm:self-end">
+        <button type="button" data-journey-stage="0" class="journey-tab px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider font-semibold theme-cta cursor-pointer transition-all">01 College</button>
+        <button type="button" data-journey-stage="1" class="journey-tab px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider font-semibold theme-muted hover:text-current cursor-pointer transition-all">02 Systems</button>
+        <button type="button" data-journey-stage="2" class="journey-tab px-3 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-wider font-semibold theme-muted hover:text-current cursor-pointer transition-all">03 SHS</button>
+      </div>
+    </div>
 
     <div class="space-y-16">
-      <!-- Alternating Row 1: Text Left, Visual Frame Right -->
+      <!-- Interactive Row 1: Switchable 3-Stage Narrative Left, 2x2 Highlight Grid Right -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-4">
+        <div id="journeyLeftPanel" class="journey-fade lg:col-span-6 space-y-4">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="font-mono text-[11px] tracking-widest uppercase px-3 py-1 rounded-full theme-card border">2024 — PRESENT</span>
-            <span class="font-mono text-xs theme-muted">Digos City, Davao del Sur</span>
+            <span id="journeyPeriodBadge" class="font-mono text-[11px] tracking-widest uppercase px-3 py-1 rounded-full theme-card border">2024 — PRESENT</span>
+            <span id="journeyLocationText" class="font-mono text-xs theme-muted">Digos City, Davao del Sur</span>
           </div>
-          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          <h3 id="journeyTitle" class="text-2xl sm:text-3xl font-bold tracking-tight">
             Bachelor of Science in Information Technology (BSIT)
           </h3>
-          <p class="font-mono text-xs uppercase tracking-wider theme-muted">
+          <p id="journeySubtitle" class="font-mono text-xs uppercase tracking-wider theme-muted">
             Davao del Sur State College (DSSC)
           </p>
-          <p class="theme-muted text-sm sm:text-base leading-relaxed">
+          <p id="journeyDescription" class="theme-muted text-sm sm:text-base leading-relaxed">
             3rd-year BSIT student focused on full-stack web development (Laravel, React, MySQL), machine learning (Python, Scikit-learn), and networking—developing the Web-Based Mt. Apo Tour Reservation System with K-Means Joiner Grouping Decision Support as my capstone project.
           </p>
-          <div class="pt-2 flex flex-wrap gap-2">
+          <div id="journeyTags" class="pt-2 flex flex-wrap gap-2">
             <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">CAPSTONE LEAD DEVELOPER</span>
             <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">FULL-STACK &amp; AI/ML</span>
             <span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">NETWORKING</span>
@@ -1326,31 +1632,51 @@
         </div>
 
         <div class="lg:col-span-6">
-          <div class="theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b theme-border">
+          <div class="spotlight-card theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b theme-border">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/50"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/25"></span>
+                <button type="button" data-journey-stage="0" aria-label="Stage 1: College" class="journey-dot w-5 h-2 rounded-full theme-cta transition-all cursor-pointer"></button>
+                <button type="button" data-journey-stage="1" aria-label="Stage 2: Systems" class="journey-dot w-2 h-2 rounded-full bg-zinc-500/45 transition-all cursor-pointer"></button>
+                <button type="button" data-journey-stage="2" aria-label="Stage 3: Senior High School" class="journey-dot w-2 h-2 rounded-full bg-zinc-500/45 transition-all cursor-pointer"></button>
               </div>
-              <span class="font-mono text-[10px] tracking-widest uppercase theme-muted">DSSC • BSIT CURRICULUM</span>
+              <div class="flex items-center gap-2">
+                <span id="journeyPanelLabel" class="font-mono text-[10px] tracking-widest uppercase theme-muted">DSSC • BSIT CURRICULUM</span>
+                <button type="button" id="journeyPrevBtn" aria-label="Previous stage" class="w-6 h-6 rounded-md theme-elevated border flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+                  <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" id="journeyNextBtn" aria-label="Next stage" class="w-6 h-6 rounded-md theme-elevated border flex items-center justify-center hover:scale-105 transition-transform cursor-pointer">
+                  <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="theme-elevated border rounded-xl p-4">
-                <span class="font-mono text-[10px] theme-muted">CAPSTONE</span>
-                <p class="text-sm font-bold mt-1">K-Means Joiner Grouping</p>
+            <div id="journeyCardsGrid" class="journey-fade grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="theme-elevated border rounded-xl p-4 hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] theme-muted">CAPSTONE</span>
+                  <span class="w-6 h-6 rounded-md border badge-emerald flex items-center justify-center"><i data-lucide="compass" class="w-3.5 h-3.5"></i></span>
+                </div>
+                <p class="text-sm font-bold">K-Means Joiner Grouping</p>
               </div>
-              <div class="theme-elevated border rounded-xl p-4">
-                <span class="font-mono text-[10px] theme-muted">SYSTEMS</span>
-                <p class="text-sm font-bold mt-1">Laravel 13 POS &amp; Inventory</p>
+              <div class="theme-elevated border rounded-xl p-4 hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] theme-muted">SYSTEMS</span>
+                  <span class="w-6 h-6 rounded-md border badge-amber flex items-center justify-center"><i data-lucide="server" class="w-3.5 h-3.5"></i></span>
+                </div>
+                <p class="text-sm font-bold">Laravel 13 POS &amp; Inventory</p>
               </div>
-              <div class="theme-elevated border rounded-xl p-4">
-                <span class="font-mono text-[10px] theme-muted">DATA MINING</span>
-                <p class="text-sm font-bold mt-1">Scikit-learn &amp; Python</p>
+              <div class="theme-elevated border rounded-xl p-4 hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] theme-muted">DATA MINING</span>
+                  <span class="w-6 h-6 rounded-md border badge-violet flex items-center justify-center"><i data-lucide="cpu" class="w-3.5 h-3.5"></i></span>
+                </div>
+                <p class="text-sm font-bold">Scikit-learn &amp; Python</p>
               </div>
-              <div class="theme-elevated border rounded-xl p-4">
-                <span class="font-mono text-[10px] theme-muted">UI/UX</span>
-                <p class="text-sm font-bold mt-1">Figma &amp; Design Systems</p>
+              <div class="theme-elevated border rounded-xl p-4 hover:-translate-y-0.5 transition-transform">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-mono text-[10px] theme-muted">UI/UX</span>
+                  <span class="w-6 h-6 rounded-md border badge-sky flex items-center justify-center"><i data-lucide="layers" class="w-3.5 h-3.5"></i></span>
+                </div>
+                <p class="text-sm font-bold">Figma &amp; Design Systems</p>
               </div>
             </div>
           </div>
@@ -1360,10 +1686,10 @@
       <!-- Alternating Row 2: Visual Frame Left, Text Right -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-6 order-2 lg:order-1">
-          <div class="theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="spotlight-card theme-card border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
             <div class="flex items-center justify-between pb-4 mb-4 border-b theme-border">
               <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/70"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/50"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-zinc-500/25"></span>
               </div>
@@ -1375,14 +1701,18 @@
                   <p class="text-sm font-bold">Mathematics &amp; Analytical Reasoning</p>
                   <p class="font-mono text-[11px] theme-muted mt-0.5">Algebra, statistics &amp; problem-solving rigor</p>
                 </div>
-                <i data-lucide="calculator" class="w-4 h-4 theme-muted"></i>
+                <span class="w-8 h-8 rounded-lg border badge-sky flex items-center justify-center shrink-0">
+                  <i data-lucide="calculator" class="w-4 h-4"></i>
+                </span>
               </div>
               <div class="theme-elevated border rounded-xl p-4 flex items-center justify-between">
                 <div>
                   <p class="text-sm font-bold">Science &amp; Computing Foundations</p>
                   <p class="font-mono text-[11px] theme-muted mt-0.5">STEM curriculum, research &amp; basic computing</p>
                 </div>
-                <i data-lucide="atom" class="w-4 h-4 theme-muted"></i>
+                <span class="w-8 h-8 rounded-lg border badge-emerald flex items-center justify-center shrink-0">
+                  <i data-lucide="atom" class="w-4 h-4"></i>
+                </span>
               </div>
             </div>
           </div>
@@ -1417,6 +1747,10 @@
       
       <!-- Left Column: Stacked Giant Display Headline -->
       <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border badge-emerald mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-[10px] tracking-[0.18em] uppercase">OPEN TO INTERNSHIPS &amp; WEB PROJECTS</span>
+        </div>
         <p class="font-mono text-[11px] tracking-[0.24em] uppercase theme-muted mb-4">GET IN TOUCH</p>
         <h2 class="text-5xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter leading-[0.94] uppercase">
           LET'S<br />
@@ -1427,19 +1761,19 @@
           Open to web development collaborations, capstone feedback, and entry-level opportunities.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+          <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:-translate-y-0.5 hover:scale-[1.02] transition-all">
             <span>GITHUB PROFILE</span>
             <span>→</span>
           </a>
-          <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+          <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="theme-card border px-6 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:-translate-y-0.5 hover:scale-[1.02] transition-all">
             <span>FACEBOOK</span>
             <span>→</span>
           </a>
-          <button id="copyEmailBtn" type="button" data-email="nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all cursor-pointer">
+          <button id="copyEmailBtn" type="button" data-email="nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:-translate-y-0.5 hover:scale-[1.02] transition-all cursor-pointer">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span id="copyEmailLabel">COPY EMAIL</span>
           </button>
-          <a href="mailto:nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:scale-[1.02] transition-all">
+          <a href="mailto:nemenzojeremyy@gmail.com" class="theme-elevated border px-5 py-3.5 rounded-xl font-mono text-xs tracking-wider uppercase font-semibold inline-flex items-center gap-2 hover:-translate-y-0.5 hover:scale-[1.02] transition-all">
             <i data-lucide="mail" class="w-3.5 h-3.5"></i>
             <span>nemenzojeremyy@gmail.com</span>
           </a>
@@ -1448,9 +1782,9 @@
 
       <!-- Right Column: 3 Numbered Contact Cards + Send Me A Message CTA -->
       <div class="lg:col-span-5 flex flex-col gap-3.5">
-        <div class="theme-card border rounded-2xl p-5 flex items-center justify-between">
+        <div class="spotlight-card theme-card border rounded-2xl p-5 flex items-center justify-between">
           <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl border badge-emerald flex items-center justify-center shrink-0">
               <i data-lucide="map-pin" class="w-4 h-4"></i>
             </div>
             <div>
@@ -1461,9 +1795,9 @@
           <span class="font-mono text-xs theme-muted">01</span>
         </div>
 
-        <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
+        <a href="https://github.com/notjer00" target="_blank" rel="noopener noreferrer" class="spotlight-card theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
           <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl border badge-violet flex items-center justify-center shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
             </div>
             <div>
@@ -1471,12 +1805,12 @@
               <span class="text-sm font-semibold group-hover:underline">github.com/notjer00</span>
             </div>
           </div>
-          <span class="font-mono text-xs theme-muted">02</span>
+          <span class="font-mono text-xs theme-muted group-hover:translate-x-0.5 transition-transform">02 ↗</span>
         </a>
 
-        <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
+        <a href="https://www.facebook.com/jeremy.nemenzo.16/" target="_blank" rel="noopener noreferrer" class="spotlight-card theme-card border rounded-2xl p-5 flex items-center justify-between hover:-translate-y-0.5 transition-all group">
           <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl theme-elevated border flex items-center justify-center shrink-0">
+            <div class="w-10 h-10 rounded-xl border badge-sky flex items-center justify-center shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </div>
             <div>
@@ -1484,7 +1818,7 @@
               <span class="text-sm font-semibold group-hover:underline">facebook.com/jeremy.nemenzo.16</span>
             </div>
           </div>
-          <span class="font-mono text-xs theme-muted">03</span>
+          <span class="font-mono text-xs theme-muted group-hover:translate-x-0.5 transition-transform">03 ↗</span>
         </a>
 
         <button id="openMessageWindowBtn" aria-controls="macMessageWindow" aria-expanded="false" class="mt-2 w-full theme-cta py-4 px-6 rounded-2xl font-mono text-xs tracking-[0.18em] uppercase font-bold flex items-center justify-center gap-2 shadow-lg cursor-pointer">
@@ -1612,7 +1946,7 @@
         <div class="archive-card theme-card border rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between" data-category="technical">
           <span class="absolute -bottom-4 right-4 font-mono text-8xl font-extrabold opacity-[0.06] pointer-events-none select-none">00</span>
 
-            <!-- Screenshot thumbnail -->
+          <!-- Screenshot thumbnail -->
           <div class="design-card-thumb theme-elevated border rounded-2xl overflow-hidden mb-6 relative">
             <img
               src="assets/smart-dustbin.png"
@@ -3123,6 +3457,205 @@
         closeArchiveOverlay();
       }
     });
+
+    // ==================== 12. ACTIVE NAVBAR TRACKER, JOURNEY SWITCHER & SPOTLIGHT ====================
+    (function initEditorialEnhancements() {
+      // A. Active Navbar Link Highlight on Scroll
+      const navLinks = Array.from(document.querySelectorAll('.nav-link[data-nav-section]'));
+      const navSections = navLinks
+        .map((link) => ({ link, el: document.getElementById(link.dataset.navSection) }))
+        .filter((item) => item.el);
+
+      if (navSections.length) {
+        const updateActiveNav = () => {
+          const triggerY = window.scrollY + window.innerHeight * 0.35;
+          let activeId = '';
+          navSections.forEach(({ el }) => {
+            if (triggerY >= el.offsetTop) activeId = el.id;
+          });
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-active', link.dataset.navSection === activeId);
+          });
+        };
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+      }
+
+      // B. Trait Card Badge & Counter Sync
+      const traitBtn = document.getElementById('traitCycleBtn');
+      const traitBadge = document.getElementById('traitBadge');
+      const traitCounter = document.getElementById('traitCounter');
+      const traitMeta = [
+        { label: 'CORE STRENGTH', cls: 'badge-sky' },
+        { label: 'PRECISION', cls: 'badge-violet' },
+        { label: 'EXECUTION', cls: 'badge-emerald' },
+        { label: 'ARCHITECTURE', cls: 'badge-amber' },
+        { label: 'DISCOVERY', cls: 'badge-sky' }
+      ];
+      if (traitBtn && traitBadge && traitCounter) {
+        traitBtn.addEventListener('click', () => {
+          window.setTimeout(() => {
+            const meta = traitMeta[currentTraitIndex % traitMeta.length];
+            traitBadge.textContent = meta.label;
+            traitBadge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border ${meta.cls} font-mono text-[9px] uppercase tracking-wider mb-3`;
+            traitCounter.textContent = `${currentTraitIndex + 1} / ${traitsList.length}`;
+          }, 200);
+        });
+      }
+
+      // C. Interactive 3-Stage Education & Technical Journey Switcher
+      const journeyStages = [
+        {
+          period: '2024 — PRESENT',
+          location: 'Digos City, Davao del Sur',
+          title: 'Bachelor of Science in Information Technology (BSIT)',
+          subtitle: 'Davao del Sur State College (DSSC)',
+          description: '3rd-year BSIT student focused on full-stack web development (Laravel, React, MySQL), machine learning (Python, Scikit-learn), and networking—developing the Web-Based Mt. Apo Tour Reservation System with K-Means Joiner Grouping Decision Support as my capstone project.',
+          panelLabel: 'DSSC • BSIT CURRICULUM',
+          tags: ['CAPSTONE LEAD DEVELOPER', 'FULL-STACK & AI/ML', 'NETWORKING'],
+          cards: [
+            { tag: 'CAPSTONE', title: 'K-Means Joiner Grouping', icon: 'compass', badge: 'badge-emerald' },
+            { tag: 'SYSTEMS', title: 'Laravel 13 POS & Inventory', icon: 'server', badge: 'badge-amber' },
+            { tag: 'DATA MINING', title: 'Scikit-learn & Python', icon: 'cpu', badge: 'badge-violet' },
+            { tag: 'UI/UX', title: 'Figma & Design Systems', icon: 'layers', badge: 'badge-sky' }
+          ]
+        },
+        {
+          period: '2025 — 2026',
+          location: 'Digos City, Davao del Sur',
+          title: 'Full-Stack Web Engineering & Interface Prototyping',
+          subtitle: 'Production Systems & Multi-Screen UI/UX',
+          description: 'Built and deployed full-stack applications with 3-tier role-based access control, normalized MySQL schemas, and interactive Figma design systems—combining Laravel 13, React, Inertia.js, and responsive Tailwind CSS interfaces.',
+          panelLabel: 'SYSTEMS & UI/UX OUTPUTS',
+          tags: ['LARAVEL 13 + REACT', '3-TIER RBAC', 'FIGMA PROTOTYPING'],
+          cards: [
+            { tag: 'FULL-STACK', title: 'ELEVATION POS & Inventory', icon: 'shopping-bag', badge: 'badge-amber' },
+            { tag: 'PORTAL UI', title: 'LTO LTMS Figma Redesign', icon: 'layout', badge: 'badge-sky' },
+            { tag: 'DATABASE', title: 'Normalized MySQL Schemas', icon: 'database', badge: 'badge-emerald' },
+            { tag: 'WORKFLOW', title: 'Git & GitHub Pages Deploy', icon: 'git-branch', badge: 'badge-violet' }
+          ]
+        },
+        {
+          period: '2022 — 2024',
+          location: 'Digos City, Davao del Sur',
+          title: 'Senior High School STEM Capstone & Foundations',
+          subtitle: 'Polytechnic College of Davao del Sur, Inc.',
+          description: 'Completed the STEM track with a focus on analytical problem-solving and embedded prototyping—building an Arduino Uno Automatic Object-Sensing Smart Dustbin using ultrasonic distance sensing and servo actuation for our Grade 12 Research Capstone.',
+          panelLabel: 'GRADE 12 STEM CAPSTONE',
+          tags: ['ARDUINO UNO', 'HC-SR04 + SG90 SERVO', 'GRADE 12 RESEARCH'],
+          cards: [
+            { tag: 'HARDWARE', title: 'Arduino Smart Dustbin', icon: 'cpu', badge: 'badge-emerald' },
+            { tag: 'SENSORS', title: 'HC-SR04 + SG90 Actuation', icon: 'radio', badge: 'badge-sky' },
+            { tag: 'FIRMWARE', title: 'C++ Microcontroller Logic', icon: 'code-2', badge: 'badge-amber' },
+            { tag: 'DEFENSE', title: 'Grade 12 Research Capstone', icon: 'award', badge: 'badge-violet' }
+          ]
+        }
+      ];
+
+      let activeJourneyIdx = 0;
+      const journeyLeftPanel = document.getElementById('journeyLeftPanel');
+      const journeyCardsGrid = document.getElementById('journeyCardsGrid');
+      const journeyPeriodBadge = document.getElementById('journeyPeriodBadge');
+      const journeyLocationText = document.getElementById('journeyLocationText');
+      const journeyTitle = document.getElementById('journeyTitle');
+      const journeySubtitle = document.getElementById('journeySubtitle');
+      const journeyDescription = document.getElementById('journeyDescription');
+      const journeyTags = document.getElementById('journeyTags');
+      const journeyPanelLabel = document.getElementById('journeyPanelLabel');
+      const journeyTabs = document.querySelectorAll('.journey-tab');
+      const journeyDots = document.querySelectorAll('.journey-dot');
+      const journeyPrevBtn = document.getElementById('journeyPrevBtn');
+      const journeyNextBtn = document.getElementById('journeyNextBtn');
+
+      function renderJourneyStage(idx, animate = true) {
+        const total = journeyStages.length;
+        activeJourneyIdx = ((idx % total) + total) % total;
+        const stage = journeyStages[activeJourneyIdx];
+
+        journeyTabs.forEach((tab, i) => {
+          const isCurrent = i === activeJourneyIdx;
+          tab.classList.toggle('theme-cta', isCurrent);
+          tab.classList.toggle('theme-muted', !isCurrent);
+        });
+
+        journeyDots.forEach((dot, i) => {
+          dot.className = i === activeJourneyIdx
+            ? 'journey-dot w-5 h-2 rounded-full theme-cta transition-all cursor-pointer'
+            : 'journey-dot w-2 h-2 rounded-full bg-zinc-500/45 transition-all cursor-pointer';
+        });
+
+        const applyContent = () => {
+          if (journeyPeriodBadge) journeyPeriodBadge.textContent = stage.period;
+          if (journeyLocationText) journeyLocationText.textContent = stage.location;
+          if (journeyTitle) journeyTitle.textContent = stage.title;
+          if (journeySubtitle) journeySubtitle.textContent = stage.subtitle;
+          if (journeyDescription) journeyDescription.textContent = stage.description;
+          if (journeyPanelLabel) journeyPanelLabel.textContent = stage.panelLabel;
+
+          if (journeyTags) {
+            journeyTags.innerHTML = stage.tags
+              .map((tag) => `<span class="font-mono text-[10px] uppercase tracking-wider px-3 py-1.5 rounded-lg theme-card border">${tag}</span>`)
+              .join('');
+          }
+
+          if (journeyCardsGrid) {
+            journeyCardsGrid.innerHTML = stage.cards
+              .map((card) => `
+                <div class="theme-elevated border rounded-xl p-4 hover:-translate-y-0.5 transition-transform">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-[10px] theme-muted">${card.tag}</span>
+                    <span class="w-6 h-6 rounded-md border ${card.badge} flex items-center justify-center">
+                      <i data-lucide="${card.icon}" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                  <p class="text-sm font-bold">${card.title}</p>
+                </div>
+              `)
+              .join('');
+          }
+
+          if (window.lucide) {
+            try { lucide.createIcons(); } catch (err) { /* ignore */ }
+          }
+
+          if (journeyLeftPanel) journeyLeftPanel.classList.remove('is-swapping');
+          if (journeyCardsGrid) journeyCardsGrid.classList.remove('is-swapping');
+        };
+
+        if (animate && !motionQuery.matches && journeyLeftPanel && journeyCardsGrid) {
+          journeyLeftPanel.classList.add('is-swapping');
+          journeyCardsGrid.classList.add('is-swapping');
+          window.setTimeout(applyContent, 160);
+        } else {
+          applyContent();
+        }
+      }
+
+      document.querySelectorAll('[data-journey-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const stageIdx = parseInt(btn.getAttribute('data-journey-stage') || '0', 10);
+          renderJourneyStage(stageIdx, true);
+        });
+      });
+
+      if (journeyPrevBtn) {
+        journeyPrevBtn.addEventListener('click', () => renderJourneyStage(activeJourneyIdx - 1, true));
+      }
+      if (journeyNextBtn) {
+        journeyNextBtn.addEventListener('click', () => renderJourneyStage(activeJourneyIdx + 1, true));
+      }
+
+      // D. Restrained Cursor Spotlight Glow across Cards
+      if (!motionQuery.matches) {
+        document.querySelectorAll('.spotlight-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+    })();
 
     // ==================== SCROLL-TRIGGERED TYPEWRITER HEADINGS ====================
     (function initTypewriterHeadings() {
